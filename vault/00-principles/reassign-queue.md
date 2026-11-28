@@ -14,22 +14,14 @@
 
 ## 대기 중
 
-(25번은 2026-11-26 `auto-dash-r67/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — 재게이트 10/10 클린. 아래 참조). 24번은 2026-11-21 `auto-dash-r64/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 그 수정이 다른 완성도 원칙을 희생시켜 판정 3위/차하위로 승격 실패 — 상세는 [[questions-queue]] Q77). 23번은 2026-11-18 `auto-dash-r63/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 판정 2:1 no-winner로 승격 실패). 22번[목록상 "21. auto-dash-r56/b"]은 2026-11-11 `auto-dash-r57/a`로 소진되어 아래 아카이브로 이동했다. 20번은 2026-11-07 `auto-dash-r56/a`로 소진되어 아래 아카이브로 이동했다. 21번은 2026-11-05 `auto-landing-r48/a`로 소진되어 아래 아카이브로 이동했다. 19번은 2026-11-01 `auto-dash-r54/a`로 소진되어 아래 아카이브로 이동했다. 18번은 2026-10-30 `auto-landing-r44/a`로 소진되어 아래 아카이브로 이동했다. 17번은 2026-10-28 `auto-dash-r51/a`로 소진되어 아래 아카이브로 이동했다. 16번은 2026-10-25 `auto-landing-r41/a`로 소진되어 아래 아카이브로 이동했다. 15번은 2026-10-17 `auto-dash-r42/a`로 소진되어 아래 아카이브로 이동했다.)
+(26번은 2026-11-28 `auto-dash-r68/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — useState 미러링 패턴으로 교체 후 재게이트 10/10 클린. 아래 참조). 25번은 2026-11-26 `auto-dash-r67/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — 재게이트 10/10 클린. 아래 참조). 24번은 2026-11-21 `auto-dash-r64/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 그 수정이 다른 완성도 원칙을 희생시켜 판정 3위/차하위로 승격 실패 — 상세는 [[questions-queue]] Q77). 23번은 2026-11-18 `auto-dash-r63/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 판정 2:1 no-winner로 승격 실패). 22번[목록상 "21. auto-dash-r56/b"]은 2026-11-11 `auto-dash-r57/a`로 소진되어 아래 아카이브로 이동했다. 20번은 2026-11-07 `auto-dash-r56/a`로 소진되어 아래 아카이브로 이동했다. 21번은 2026-11-05 `auto-landing-r48/a`로 소진되어 아래 아카이브로 이동했다. 19번은 2026-11-01 `auto-dash-r54/a`로 소진되어 아래 아카이브로 이동했다. 18번은 2026-10-30 `auto-landing-r44/a`로 소진되어 아래 아카이브로 이동했다. 17번은 2026-10-28 `auto-dash-r51/a`로 소진되어 아래 아카이브로 이동했다. 16번은 2026-10-25 `auto-landing-r41/a`로 소진되어 아래 아카이브로 이동했다. 15번은 2026-10-17 `auto-dash-r42/a`로 소진되어 아래 아카이브로 이동했다.)
 
-### 26. `auto-dash-r67/b` — "Tendril" vendor dependency/concentration-risk network console, 3-ring radial node-link graph + adjacency-table fallback, dark/violet/`--font-display-mono` (target: dash)
+### 27. `auto-dash-r68/b` — "Relay" workflow-automation run console, feed-centric (live run feed hero + severity-breakdown panel + workflow table + run-detail inspector), light/blue/`--font-display-wide` (target: dash)
 
-- **탈락 사유**: 1차 하드게이트 `types` TS2304(`useEffect` 참조 but 미import) + `lint` `react-hooks/refs` ×2(`GraphView.tsx:67-73`, `ref.current`를 렌더 중 읽고/쓰는 방식으로 `rovingId`를 `pinnedId`에 동기화). 1-fix로 깨진 `useEffect` 참조를 제거하고 **같은 동기화를 `useRef` 기반 렌더-중-비교 패턴으로 재구현**했으나, 그 패턴 자체가 정확히 `react-hooks/refs`가 금지하는 것이었다("Cannot access/update ref value during render") — 재게이트에서 동일 룰로 2차 탈락. a11y 100/perf 88/sweep/static/console은 1·2차 모두 클린 — 순수 구현 실수, 폼 자체의 결함 아님.
-- **재배정 시 반드시 명시할 지시**: 이 레포 카탈로그에 이미 있는 **린트 통과 패턴**을 그대로 쓸 것 — `useRef`가 아니라 **`useState`로 이전 prop 값을 미러링**하고 렌더 중 비교한다(`app/src/app/dash/d37/CommandPalette.tsx:39-43`가 실제로 통과하는 예):
-  ```tsx
-  const [prevPinnedId, setPrevPinnedId] = useState(pinnedId);
-  if (prevPinnedId !== pinnedId) {
-    setPrevPinnedId(pinnedId);
-    setRovingId(pinnedId);
-  }
-  ```
-  `ref.current`를 렌더 바디 안에서 읽거나 쓰지 않는다(이펙트·이벤트 핸들러 밖에서는 전부 금지) — `useEffect`로 되돌리지도 않는다(그쪽은 처음에 `react-hooks/set-state-in-effect`로 걸렸던 자리다).
-- **형태가 왜 살아 있나**: 3-링 방사형 노드-링크 그래프 + 완전 동등한 adjacency-table 폴백(정렬/필터/"concentration risk만" 토글 포함), 38노드(≤100 SVG 임계 내), risk를 색+모양+보더스타일+상시텍스트 4중 인코딩, 두 독립 스코프 선택(pin→Inspector만 / 카테고리 스트립 hover→로컬상태만)은 전부 무위반이었다 — 벤더 종속성/집중위험 그래프라는 도메인과 매크로버킷(이 카탈로그에 오랫동안 없던 네트워크-그래프 중심) 자체는 하드게이트를 한 번도 어기지 않았다.
-- 등재: 2026-11-26 · 출처 `vault/20-generations/2026-11-26-auto-dash-r67/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r67/b/`
+- **탈락 사유**: 1차 하드게이트 `a11y`(`label-content-name-mismatch` 계정메뉴 · `target-size` 테이블 헤더 정렬버튼) + `sweep`(`table-overflow` 1280~1680px 6~19건 · `page-overflow` 390px 8px) + `focus`(커맨드팔레트 6건 미표시) 복합 실패. 1-fix가 a11y·sweep table-overflow·focus는 전부 정확히 해소했으나(AppShell.tsx·CommandPalette.tsx·WorkflowTable.tsx 수정), **`page-overflow` 390px 8px는 잘못 진단**됐다 — 수정자는 WorkflowTable의 좁은 열 bleed가 원인이라 보고 거기만 고쳤지만, 재게이트에서도 동일하게 8px 재실패. 오케스트레이터가 Playwright로 직접 재측정해 **진짜 원인은 헤더(`AppShell.tsx:187-197`)의 검색 버튼**임을 확인했다 — `flex-1`만 걸려 있고 `min-w-0`이 없어, 내용 기반 최소폭이 가용폭보다 넓어 충분히 줄어들지 못하고 우측 아이콘 클러스터(Bell+Account, 96px)를 뷰포트 밖 398px까지 밀어낸다(실측: `.ml-auto` 클러스터 `right:398, width:96`).
+- **재배정 시 반드시 명시할 지시**: 헤더의 검색 버튼(`<button onClick={onOpenPalette}>` 블록, 390px 기준 햄버거와 우측 아이콘 클러스터 사이의 `flex-1` 아이템)에 **`min-w-0`을 추가**한다(`className`에 `flex-1` 바로 옆). 그 버튼 내부의 `<span className="truncate">`가 실제로 줄어들려면 조상 flex 아이템도 `min-w-0`이어야 한다 — `flex-1`만으로는 content-based intrinsic 최소폭이 유지되어 축소되지 않는다. 다른 파일은 1차 수정에서 이미 정확히 고쳐졌으므로 건드리지 않는다.
+- **형태가 왜 살아 있나**: 중앙 라이브 실행 피드(히어로) + 좌측 독립 2위젯(자기 기간토글을 가진 Severity Breakdown, 자기 필터를 가진 Workflow 테이블) + 우측 독립 2상태(ephemeral QuickPeek / 영속 pin 기반 RunDetailInspector) — feed-centric 매크로버킷(최근 라운드에 과소사용)과 선택-파급 다축 분리(클릭=pin→Inspector만, hover=ephemeral→QuickPeek만, 서로 비연동 명시 주석)는 전부 무위반이었다. 순수 구현 실수(헤더 한 줄) + 1차 수정자의 오진단일 뿐, 폼 자체의 결함 아님.
+- 등재: 2026-11-28 · 출처 `vault/20-generations/2026-11-28-auto-dash-r68/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r68/b/`
 
 > **같은 라운드에서 candidate c("Ledgerflow", 구독 빌링/매출 콘솔, hero+인라인스탯)도 동시에 탈락했으나 큐에 등재하지 않았다** — 사유가 1-fix로 완전히 해소되지 않은 **미확정 수화(hydration) 불일치**(13건 동일 에러, 원인 미특정)라 "가장 단일하게 진단되는" 기준(위 `auto-dash-r55` 선례와 동일 처리)에 못 미친다. 1-fix에서 `react-hooks/immutability` 위반(러닝토탈 누적 변수의 렌더 중 재할당)은 확실히 해소됐으나 그것이 수화 불일치의 원인인지는 확인되지 않았다 — 재게이트에서 13건 그대로 재현. 소스·컨셉은 `app/src/app/dash-evolve/r67/c/`·`candidates/c.md`에 보존되어 있어 이후 Bash/게이트 접근이 있는 라운드가 실제 바이섹션으로 재진단할 수 있다.
 
@@ -40,6 +32,14 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 26. `auto-dash-r67/b` — "Tendril" vendor dependency/concentration-risk network console, 3-ring radial node-link graph + adjacency-table fallback, dark/violet/`--font-display-mono` (target: dash)
+
+- **탈락 사유(원 등재)**: 1차 하드게이트 `types` TS2304(`useEffect` 참조 but 미import) + `lint` `react-hooks/refs` ×2(`GraphView.tsx:67-73`, `ref.current`를 렌더 중 읽고/쓰는 방식으로 `rovingId`를 `pinnedId`에 동기화). 1-fix로 깨진 `useEffect` 참조를 제거하고 **같은 동기화를 `useRef` 기반 렌더-중-비교 패턴으로 재구현**했으나, 그 패턴 자체가 정확히 `react-hooks/refs`가 금지하는 것이었다("Cannot access/update ref value during render") — 재게이트에서 동일 룰로 2차 탈락. a11y 100/perf 88/sweep/static/console은 1·2차 모두 클린 — 순수 구현 실수, 폼 자체의 결함 아님.
+- **재배정 시 명시한 지시**: `useRef`가 아니라 **`useState`로 이전 prop 값을 미러링**하고 렌더 중 비교(`app/src/app/dash/d37/CommandPalette.tsx:39-43` 패턴).
+- **형태가 왜 살아 있었나**: 3-링 방사형 노드-링크 그래프 + 완전 동등한 adjacency-table 폴백, 38노드, risk 4중 인코딩, 두 독립 스코프 선택은 전부 무위반 — 순수 구현 실수.
+- **처리**: 소진 — 2026-11-28 `auto-dash-r68/a`("Tendril", 동일 형태)로 재배정, 처방(useState 미러링)을 그대로 따라 재게이트 10/10 클린. 재배정 처방이 1회 만에 정확히 성공한 사례.
+- 등재: 2026-11-26 · 출처 `vault/20-generations/2026-11-26-auto-dash-r67/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r67/b/`
 
 ### 25. `auto-dash-r66/b` — "Siteframe" clinical-trial site-visit scheduling console, calendar/board-centric (heatmap calendar + visit board), light/lime/`--font-display-grotesk` (target: dash)
 
