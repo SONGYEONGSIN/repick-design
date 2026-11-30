@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import AccountDeletionRequestScreen from "./evolve/r64/a/AccountDeletionRequestScreen";
+import SendBalanceScreen from "./evolve/r64/b/SendBalanceScreen";
+import AutoRelistRulesScreen from "./evolve/r64/c/AutoRelistRulesScreen";
 import SavedAddressesScreen from "./evolve/r63/a/SavedAddressesScreen";
 import RequestDataExportScreen from "./evolve/r63/b/RequestDataExportScreen";
 import { ReferralProgramScreen } from "./evolve/r63/c/ReferralProgramScreen";
@@ -285,6 +288,9 @@ const COMPONENTS = {
   "evolve-r59-a": EvolveR59A,
   "evolve-r59-b": EvolveR59B,
   "evolve-r59-c": EvolveR59C,
+  "evolve-r64-a": AccountDeletionRequestScreen,
+  "evolve-r64-b": SendBalanceScreen,
+  "evolve-r64-c": AutoRelistRulesScreen,
 } as const satisfies Record<string, ComponentType>;
 
 export type ScreenSlug = keyof typeof COMPONENTS;

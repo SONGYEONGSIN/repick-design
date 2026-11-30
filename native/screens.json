@@ -1,4 +1,13 @@
 {
+  "evolve-r64-a": {
+    "check": "Delete Your Account"
+  },
+  "evolve-r64-b": {
+    "check": "Send Balance to a User"
+  },
+  "evolve-r64-c": {
+    "check": "Automatic Relisting Rules"
+  },
   "evolve-r63-a": {
     "check": "Saved Shipping Addresses"
   },
