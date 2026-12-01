@@ -95,6 +95,7 @@ export function Workspace() {
               >
                 Filtered to {focusedTeam.name}
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">— click to clear this filter</span>
               </button>
             ) : null}
           </div>
@@ -113,12 +114,13 @@ export function Workspace() {
         </div>
       </div>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onSelectTeam={setFocusedTeamId}
-        onSelectView={setView}
-      />
+      {paletteOpen ? (
+        <CommandPalette
+          onClose={() => setPaletteOpen(false)}
+          onSelectTeam={setFocusedTeamId}
+          onSelectView={setView}
+        />
+      ) : null}
     </AppShell>
   );
 }

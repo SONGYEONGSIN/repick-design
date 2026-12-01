@@ -24,12 +24,10 @@ interface PaletteAction {
 }
 
 export function CommandPalette({
-  open,
   onClose,
   onSelectTeam,
   onSelectView,
 }: {
-  open: boolean;
   onClose: () => void;
   onSelectTeam: (teamId: string | null) => void;
   onSelectView: (view: ViewDimension) => void;
@@ -82,21 +80,17 @@ export function CommandPalette({
     return actions.filter((a) => a.label.toLowerCase().includes(q));
   }, [actions, query]);
 
+  // The parent only mounts this component while the palette is open (see Workspace.tsx), so a
+  // fresh mount already starts with empty `query`/`index` state — no reset-on-open effect needed.
+  // This effect just moves focus into the input once that fresh mount has painted.
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setIndex(0);
-      // Focus the input once the dialog has mounted.
-      const id = window.setTimeout(() => inputRef.current?.focus(), 0);
-      return () => window.clearTimeout(id);
-    }
-  }, [open]);
+    const id = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
-  useEffect(() => {
-    setIndex(0);
-  }, [query]);
-
-  if (!open) return null;
+  // `index` only ever needs to track the current list; clamping it at read time (rather than
+  // resetting it from an effect keyed on `query`) keeps the highlight valid with no extra render.
+  const safeIndex = Math.min(index, Math.max(filtered.length - 1, 0));
 
   function commit(action: PaletteAction | undefined) {
     if (!action) return;
@@ -123,7 +117,7 @@ export function CommandPalette({
             setIndex((i) => Math.max(i - 1, 0));
           } else if (e.key === "Enter") {
             e.preventDefault();
-            commit(filtered[index]);
+            commit(filtered[safeIndex]);
           }
         }}
       >
@@ -133,10 +127,13 @@ export function CommandPalette({
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setIndex(0);
+            }}
             placeholder="Jump to a view or cost center…"
             aria-label="Command palette search"
-            className="h-12 w-full border-0 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none"
+            className="h-12 w-full rounded-md border-0 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-500 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700"
           />
           <kbd className="flex-shrink-0 rounded border border-zinc-300 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500">Esc</kbd>
         </div>
@@ -149,7 +146,7 @@ export function CommandPalette({
               // Arrow keys move this highlight and Enter activates it; every row is also a real,
               // independently focusable button, so plain Tab + Enter and a mouse click both work
               // without relying on any roving-tabindex listbox pattern.
-              const isActive = i === index;
+              const isActive = i === safeIndex;
               const showGroupLabel = i === 0 || filtered[i - 1].group !== action.group;
               return (
                 <li key={action.id}>
