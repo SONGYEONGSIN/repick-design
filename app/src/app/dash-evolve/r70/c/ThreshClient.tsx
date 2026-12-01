@@ -43,13 +43,14 @@ export default function ThreshClient() {
   const [arrivedId, setArrivedId] = useState<string | null>(null);
   const timeouts = useRef<number[]>([]);
   useEffect(() => {
+    // Capture the ref's current array reference now, inside the effect body. The array itself is
+    // only ever pushed to (never reassigned), so this captured reference stays valid for the
+    // cleanup below without needing to read `timeouts.current` again at unmount time.
+    const timeoutsAtMount = timeouts.current;
     return () => {
-      timeouts.current.forEach((t) => window.clearTimeout(t));
+      timeoutsAtMount.forEach((t) => window.clearTimeout(t));
     };
   }, []);
-
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   function handleAdvance(id: string) {
     const candidate = candidates.find((c) => c.id === id);
@@ -145,11 +146,7 @@ export default function ThreshClient() {
         <Topbar onOpenPalette={() => setPaletteOpen(true)} onOpenMobileNav={() => setMobileNavOpen(true)} />
 
         <main id="main-content" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div
-            className={`mx-auto flex w-full min-w-0 max-w-[1660px] flex-col gap-6 transition-all duration-300 motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
-              mounted ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
-            }`}
-          >
+          <div className="mx-auto flex w-full min-w-0 max-w-[1660px] flex-col gap-6">
             <div>
               <h1 className="text-2xl font-semibold text-zinc-50 sm:text-[26px]">Hiring pipeline</h1>
               <p className="mt-1 text-sm font-normal text-zinc-400">

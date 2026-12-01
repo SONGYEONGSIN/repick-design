@@ -252,7 +252,6 @@ export function AppShell({
             <div className="relative">
               <button
                 type="button"
-                aria-label="Account menu"
                 aria-haspopup="menu"
                 aria-expanded={headerMenuOpen}
                 onClick={() => {
@@ -262,6 +261,7 @@ export function AppShell({
                 className="flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               >
                 NR
+                <span className="sr-only"> — Account menu</span>
               </button>
               {headerMenuOpen ? (
                 <ul role="menu" aria-label="Account" className="absolute right-0 top-[52px] z-30 w-44 rounded-lg border border-zinc-200 bg-white py-1 shadow-md">

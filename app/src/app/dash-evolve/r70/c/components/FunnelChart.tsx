@@ -144,11 +144,14 @@ export function FunnelChart({ stats }: { stats: FunnelStat[] }) {
                   onMouseLeave={() => setActiveId((cur) => (cur === s.stage.id ? null : cur))}
                   onFocus={() => setActiveId(s.stage.id)}
                   onBlur={() => setActiveId((cur) => (cur === s.stage.id ? null : cur))}
-                  aria-label={buildAriaLabel(s, i, stats)}
                   className={`${FOCUS_RING_CLASS} ${TRANSITION} flex min-w-0 flex-col items-start gap-1 rounded-xl border px-2 py-2.5 text-left sm:px-3 sm:py-3 ${
                     active ? "border-rose-400/40 bg-rose-400/10" : "border-white/10 bg-white/5 hover:border-white/20"
                   }`}
                 >
+                  {/* No separate `aria-label` here on purpose: this button already has visible
+                     text (stage name, count, conversion line), so the accessible name is just that
+                     visible content, with one `sr-only` span of extra detail appended after it —
+                     never a replacement sentence that could stop containing the visible text. */}
                   <span className="truncate text-[10px] font-medium uppercase tracking-[0.06em] text-zinc-400 sm:text-[11px]">
                     {s.stage.label}
                   </span>
@@ -156,6 +159,7 @@ export function FunnelChart({ stats }: { stats: FunnelStat[] }) {
                   <span className="truncate text-[10px] font-normal tabular-nums text-rose-400 sm:text-[11px]">
                     {i === 0 ? "Starting volume" : `${formatPercent(s.pctOfPrevious)} conv.`}
                   </span>
+                  <span className="sr-only">{" "}{buildAriaLabel(s, i, stats)}</span>
                 </button>
               );
             })}
