@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import CoSellerTeamAccessScreen from "./evolve/r65/b/CoSellerTeamAccessScreen";
+import RepairServiceRequestScreen from "./evolve/r65/a/RepairServiceRequestScreen";
 import AccountDeletionRequestScreen from "./evolve/r64/a/AccountDeletionRequestScreen";
 import SendBalanceScreen from "./evolve/r64/b/SendBalanceScreen";
 import AutoRelistRulesScreen from "./evolve/r64/c/AutoRelistRulesScreen";
@@ -144,6 +146,7 @@ import EvolveR42C from "./evolve/r42/c/SplitPayPlanSelectorScreen";
 import EvolveR43A from "./evolve/r43/a/GroupBuyRosterScreen";
 import EvolveR43B from "./evolve/r43/b/ReturnWindowExtensionScreen";
 import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
+import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
 
 const COMPONENTS = {
   "evolve-r63-a": SavedAddressesScreen,
@@ -288,6 +291,9 @@ const COMPONENTS = {
   "evolve-r59-a": EvolveR59A,
   "evolve-r59-b": EvolveR59B,
   "evolve-r59-c": EvolveR59C,
+  "evolve-r65-a": RepairServiceRequestScreen,
+  "evolve-r65-b": CoSellerTeamAccessScreen,
+  "evolve-r65-c": SustainabilityImpactScreen,
   "evolve-r64-a": AccountDeletionRequestScreen,
   "evolve-r64-b": SendBalanceScreen,
   "evolve-r64-c": AutoRelistRulesScreen,
