@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Layers, Server, CreditCard, TrendingUp, Database, Smartphone, Search } from "lucide-react";
-import type { ComponentType } from "react";
+import type { LucideIcon } from "lucide-react";
 import { TEAMS, TEAM_HISTORY, GRAND_TOTAL, GRAND_DELTA_PCT, formatCompactUSD, formatPct, teamTotal, teamPriorTotal } from "../data";
 import { Sparkline } from "./Sparkline";
 
-const TEAM_ICON: Record<string, ComponentType<{ className?: string }>> = {
+const TEAM_ICON: Record<string, LucideIcon> = {
   platform: Server,
   payments: CreditCard,
   growth: TrendingUp,

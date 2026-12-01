@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Layers, Server, CreditCard, TrendingUp, Database, Smartphone, Search as SearchIcon, LayoutGrid } from "lucide-react";
-import type { ComponentType } from "react";
+import type { LucideIcon } from "lucide-react";
 import { TEAMS, formatCompactUSD, teamTotal, GRAND_TOTAL, type ViewDimension } from "../data";
 
-const TEAM_ICON: Record<string, ComponentType<{ className?: string }>> = {
+const TEAM_ICON: Record<string, LucideIcon> = {
   platform: Server,
   payments: CreditCard,
   growth: TrendingUp,
@@ -19,7 +19,7 @@ interface PaletteAction {
   group: "View" | "Cost center";
   label: string;
   hint: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   run: () => void;
 }
 
@@ -150,8 +150,14 @@ export function CommandPalette({
               // independently focusable button, so plain Tab + Enter and a mouse click both work
               // without relying on any roving-tabindex listbox pattern.
               const isActive = i === index;
+              const showGroupLabel = i === 0 || filtered[i - 1].group !== action.group;
               return (
                 <li key={action.id}>
+                  {showGroupLabel ? (
+                    <p className={`px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-zinc-500 ${i === 0 ? "pt-1" : "pt-3"}`}>
+                      {action.group}
+                    </p>
+                  ) : null}
                   <button
                     type="button"
                     onMouseEnter={() => setIndex(i)}
