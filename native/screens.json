@@ -1,4 +1,7 @@
 {
+  "evolve-r65-a": {
+    "check": "Request a Repair Service Before Relisting"
+  },
   "evolve-r65-b": {
     "check": "Manage Co-Seller Team Access"
   },
