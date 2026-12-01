@@ -20,7 +20,7 @@ function DeltaTag({ pct }: { pct: number }) {
   const decreased = pct < 0;
   const Icon = decreased ? ArrowDown : ArrowUp;
   return (
-    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular-nums ${decreased ? "text-emerald-700" : "text-zinc-600"}`}>
+    <span className={`inline-flex flex-shrink-0 items-center gap-0.5 text-xs font-medium tabular-nums ${decreased ? "text-emerald-700" : "text-zinc-600"}`}>
       <Icon className="h-3 w-3" aria-hidden="true" />
       {formatPct(Math.abs(pct))}
     </span>
@@ -35,7 +35,7 @@ export function CostCenterRail({
   onSelect: (teamId: string | null) => void;
 }) {
   return (
-    <nav aria-label="Cost centers" className="lg:w-[320px] lg:flex-shrink-0">
+    <nav aria-label="Cost centers" className="min-w-0 lg:w-[320px] lg:flex-shrink-0">
       <h2 className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500">
         Cost centers
       </h2>
@@ -56,8 +56,8 @@ export function CostCenterRail({
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-zinc-900">All cost centers</span>
-              <span className="mt-0.5 flex items-center gap-2">
-                <span className="text-sm font-semibold tabular-nums text-zinc-900">{formatCompactUSD(GRAND_TOTAL)}</span>
+              <span className="mt-0.5 flex flex-wrap items-center gap-2">
+                <span className="flex-shrink-0 text-sm font-semibold tabular-nums text-zinc-900">{formatCompactUSD(GRAND_TOTAL)}</span>
                 <DeltaTag pct={GRAND_DELTA_PCT} />
               </span>
             </span>
@@ -86,8 +86,8 @@ export function CostCenterRail({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-zinc-900">{team.name}</span>
-                  <span className="mt-0.5 flex items-center gap-2">
-                    <span className="text-sm font-semibold tabular-nums text-zinc-900">{formatCompactUSD(amount)}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-2">
+                    <span className="flex-shrink-0 text-sm font-semibold tabular-nums text-zinc-900">{formatCompactUSD(amount)}</span>
                     <DeltaTag pct={deltaPct} />
                   </span>
                 </span>

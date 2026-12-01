@@ -182,7 +182,7 @@ export function Treemap({ dimension, teamId }: { dimension: ViewDimension; teamI
                   className={`absolute inset-y-0 left-0 ${item.merged ? "bg-zinc-100" : "bg-emerald-100"}`}
                   style={{ width: `${Math.round(share * 10000) / 100}%` }}
                 />
-                <span className="relative z-10 truncate text-sm font-medium text-zinc-900">{item.short}</span>
+                <span className="relative z-10 min-w-0 truncate text-sm font-medium text-zinc-900">{item.short}</span>
                 <span className="relative z-10 flex-shrink-0 pl-2 text-sm font-semibold tabular-nums text-zinc-900">
                   {formatCompactUSD(item.amount)}
                 </span>

@@ -244,18 +244,18 @@ export function BreakdownTable({ teamId }: { teamId: string | null }) {
               const region = regionOf(row);
               return (
                 <li key={row.key} className="rounded-lg border border-zinc-200 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium text-zinc-900">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="min-w-0 truncate text-sm font-medium text-zinc-900">
                       {team.short} · {service.short}
                     </span>
-                    <span className="whitespace-nowrap text-sm font-semibold tabular-nums text-zinc-900">
+                    <span className="flex-shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-zinc-900">
                       {formatUSD(row.amount)}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-xs text-zinc-600">{region.short}</span>
-                    <div className="flex items-center gap-2">
-                      <span className={`inline-flex items-center gap-0.5 text-xs tabular-nums ${row.deltaPct < 0 ? "text-emerald-700" : "text-zinc-600"}`}>
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex-shrink-0 text-xs text-zinc-600">{region.short}</span>
+                    <div className="flex flex-shrink-0 items-center gap-2">
+                      <span className={`inline-flex flex-shrink-0 items-center gap-0.5 text-xs tabular-nums ${row.deltaPct < 0 ? "text-emerald-700" : "text-zinc-600"}`}>
                         {row.deltaPct < 0 ? <ArrowDown className="h-3 w-3" aria-hidden="true" /> : <ArrowUp className="h-3 w-3" aria-hidden="true" />}
                         {formatPct(Math.abs(row.deltaPct))}
                       </span>

@@ -198,10 +198,10 @@ export function AppShell({
           <button
             type="button"
             onClick={onOpenPalette}
-            className="flex h-[44px] max-w-sm flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="flex h-[44px] min-w-0 max-w-sm flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             <Search className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-            <span className="truncate">Search views, cost centers…</span>
+            <span className="min-w-0 truncate">Search views, cost centers…</span>
             <kbd className="ml-auto hidden flex-shrink-0 items-center gap-0.5 rounded border border-zinc-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 sm:flex">
               ⌘K
             </kbd>
