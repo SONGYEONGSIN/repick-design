@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { ArrowUp, ArrowDown, ArrowUpDown, Pin, PinOff } from "lucide-react";
+import { InitialsAvatar } from "./avatar";
 import { FOCUS_RING_CARD } from "./ui";
 import {
   TARGET_CONVERSION_PCT,
@@ -251,13 +251,7 @@ export function CohortTable({ cohorts, periodAvgConversionPct, pinnedWeek, onPin
                       const owner = OWNERS[r.ownerIndex];
                       return (
                         <span className="flex min-w-0 items-center gap-2">
-                          <Image
-                            src={`https://picsum.photos/seed/${owner.avatarSeed}/48/48`}
-                            alt=""
-                            width={20}
-                            height={20}
-                            className="h-5 w-5 shrink-0 rounded-full"
-                          />
+                          <InitialsAvatar name={owner.name} size={20} />
                           <span className="block min-w-0 truncate whitespace-nowrap text-zinc-300">{owner.name}</span>
                         </span>
                       );

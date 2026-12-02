@@ -66,7 +66,7 @@ export function Funnel({ totals, focusedStage, onFocusStage }: FunnelProps) {
       </div>
 
       <div className="px-5 py-5 sm:px-6">
-        <ol className="space-y-0">
+        <ol className="space-y-1">
           {STAGE_ORDER.map((stage, i) => {
             const count = totals[i];
             const nextCount = i < STAGE_ORDER.length - 1 ? totals[i + 1] : count;
@@ -96,22 +96,22 @@ export function Funnel({ totals, focusedStage, onFocusStage }: FunnelProps) {
                     isFocused ? "bg-amber-400/10" : "hover:bg-zinc-800/60"
                   }`}
                 >
-                  <div className="mb-2 flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <span className="min-w-0 truncate text-sm font-medium text-zinc-200">
+                  <div className="mb-2 flex flex-col gap-1 sm:min-w-0 sm:flex-row sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-0">
+                    <span className="flex min-w-0 items-center text-sm font-medium text-zinc-200">
                       <span
-                        className={`mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                        className={`mr-2 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold leading-none ${
                           isFocused ? "bg-amber-400 text-zinc-950" : "bg-zinc-800 text-zinc-400"
                         }`}
                       >
                         {i + 1}
                       </span>
-                      {STAGE_LABEL[stage]}
+                      <span className="truncate">{STAGE_LABEL[stage]}</span>
                     </span>
-                    <span className="shrink-0 text-xl font-bold tabular-nums text-zinc-50 sm:text-2xl">{formatCount(count)}</span>
+                    <span className="shrink-0 text-lg font-bold tabular-nums text-zinc-50 sm:text-2xl">{formatCount(count)}</span>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-10 flex-1 overflow-hidden rounded-md bg-zinc-800 sm:h-12">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                    <div className="relative h-10 w-full overflow-hidden rounded-md bg-zinc-800 sm:h-12 sm:flex-1">
                       <div
                         className={`absolute inset-y-0 left-0 right-0 motion-reduce:transition-none ${
                           isFocused || isHovered ? "bg-amber-400" : "bg-amber-400/70"
@@ -119,14 +119,14 @@ export function Funnel({ totals, focusedStage, onFocusStage }: FunnelProps) {
                         style={{ clipPath }}
                       />
                     </div>
-                    <span className="w-16 shrink-0 text-right text-xs tabular-nums text-zinc-400 sm:w-20 sm:text-sm">
+                    <span className="block text-right text-xs tabular-nums text-zinc-400 sm:w-16 sm:shrink-0 sm:text-sm md:w-20">
                       {formatPct(pctOfTop, 1)}
                     </span>
                   </div>
                 </button>
 
                 {dropCount !== null && dropPct !== null && (
-                  <div className="flex items-center justify-center gap-2 py-1.5 text-xs text-zinc-400">
+                  <div className="flex items-center justify-center gap-2 py-2 text-xs text-zinc-400">
                     <ChevronDown className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
                     <span className="tabular-nums">
                       {formatCount(dropCount)} dropped off ({formatPct(dropPct, 1)})

@@ -33,15 +33,9 @@ export interface WeekCohort {
 
 export interface Owner {
   name: string;
-  /** Seed for a stable, deterministic picsum.photos avatar — no two owners share a seed. */
-  avatarSeed: string;
 }
 
-export const OWNERS: Owner[] = [
-  { name: "Jordan Pierce", avatarSeed: "pathlight-jordan" },
-  { name: "Maya Lindqvist", avatarSeed: "pathlight-maya" },
-  { name: "Theo Bannister", avatarSeed: "pathlight-theo" },
-];
+export const OWNERS: Owner[] = [{ name: "Jordan Pierce" }, { name: "Maya Lindqvist" }, { name: "Theo Bannister" }];
 
 // 12 consecutive Monday-start weeks, oldest first, all fully elapsed before today (2026-12-02).
 // Every row is non-increasing left to right (signedUp >= verified >= onboarded >= activated >= paid).
