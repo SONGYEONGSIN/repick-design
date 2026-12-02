@@ -200,12 +200,12 @@ export default function Workbench() {
                             onClick={() => setPeriod(p)}
                             aria-pressed={period === p}
                             className={[
-                              "rounded-md px-2.5 py-1.5 text-[11.5px] font-medium transition-colors motion-reduce:transition-none",
+                              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-[11.5px] font-medium transition-colors motion-reduce:transition-none",
                               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400 focus-visible:outline-offset-2",
                               period === p ? "bg-rose-500/20 text-rose-300" : "text-zinc-400 hover:text-zinc-200",
                             ].join(" ")}
                           >
-                            {p === "quarter" ? "Current quarter" : "Trailing 12 months"}
+                            {p === "quarter" ? "Quarter" : "Trailing 12mo"}
                           </button>
                         ))}
                       </div>

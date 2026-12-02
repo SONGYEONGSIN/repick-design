@@ -84,7 +84,7 @@ export function LeftRail({ cases, period, onSetPeriod, categoryFilter, onSetCate
               {newInPeriod}
             </span>
           </div>
-          <div className="mt-3 flex h-16 items-end gap-1.5" role="img" aria-label="Daily case volume, last 7 days">
+          <div className="mt-3 flex h-16 items-end gap-1.5" role="group" aria-label="Daily case volume, last 7 days">
             {volume.map((v, i) => {
               const inWindow = period === "24h" ? i === volume.length - 1 : true;
               const dimmed = inWindowDays <= 1 ? !inWindow : false;

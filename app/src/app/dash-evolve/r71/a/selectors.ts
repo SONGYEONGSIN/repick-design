@@ -2,7 +2,6 @@
 // computed here from the same `cases` array the feed and detail panel render from. Nothing is a
 // separately-authored placeholder number.
 import {
-  CASES,
   CaseItem,
   Category,
   NOW,
@@ -84,6 +83,3 @@ export function dailyVolume(cases: CaseItem[], days = 7): { key: string; label: 
   return buckets;
 }
 
-export function casesForCustomer(customerId: string): CaseItem[] {
-  return CASES.filter((c) => c.customerId === customerId);
-}
