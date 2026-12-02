@@ -42,6 +42,7 @@ export default function Topbar({
         <button
           type="button"
           onClick={onOpenNewReview}
+          aria-label="New review"
           className="flex h-11 items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 text-[12.5px] font-medium text-white transition-colors motion-reduce:transition-none hover:bg-rose-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300 focus-visible:outline-offset-2"
         >
           <Plus className="size-4" aria-hidden="true" />

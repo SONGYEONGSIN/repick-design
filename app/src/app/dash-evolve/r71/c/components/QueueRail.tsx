@@ -133,13 +133,13 @@ export default function QueueRail({
                 type="button"
                 onClick={() => onSelect(r.id)}
                 aria-current={selected ? "true" : undefined}
-                aria-label={`${r.vendor}, ${r.tier} tier, ${r.status}, ${r.daysOpen} of ${SLA_TARGET_DAYS[r.tier]} days`}
                 className={[
                   "flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-left transition-colors motion-reduce:transition-none",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400 focus-visible:outline-offset-2",
                   selected ? "bg-rose-500/10 ring-1 ring-inset ring-rose-500/40" : "hover:bg-zinc-900",
                 ].join(" ")}
               >
+                <span className="sr-only">{r.status}, </span>
                 <span className={`size-1.5 shrink-0 rounded-full ${STATUS_DOT[r.status]}`} aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block w-full truncate whitespace-nowrap text-[12.5px] font-medium text-zinc-200">
