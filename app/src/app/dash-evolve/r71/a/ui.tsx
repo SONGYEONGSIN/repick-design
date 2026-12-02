@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Category, Severity, Status } from "./data";
@@ -87,6 +86,38 @@ export function CategoryBadge({ category, label }: { category: Category; label: 
   );
 }
 
+// Deterministic (no Math.random) generated avatar: a fixed dark swatch, chosen by a stable
+// string hash of `seed`, with the person's initials in white — no external image host involved,
+// so there is never an unrelated photo subject behind someone's name.
+const AVATAR_SWATCHES = [
+  "#0f766e", // teal-700
+  "#4338ca", // indigo-700
+  "#be123c", // rose-700
+  "#b45309", // amber-700
+  "#0369a1", // sky-700
+  "#7e22ce", // purple-700
+  "#15803d", // green-700
+  "#a21caf", // fuchsia-700
+];
+
+function hashSeed(value: string): number {
+  let hash = 0;
+  for (let i = 0; i < value.length; i++) {
+    hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+function initialsOf(name: string): string {
+  return name
+    .split(" ")
+    .map((p) => p[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
 export function Avatar({
   seed,
   name,
@@ -96,15 +127,30 @@ export function Avatar({
   name: string;
   size?: number;
 }) {
+  const swatch = AVATAR_SWATCHES[hashSeed(seed) % AVATAR_SWATCHES.length];
   return (
-    <Image
-      src={`https://picsum.photos/seed/${seed}/${size * 2}/${size * 2}`}
-      alt={name}
+    <svg
       width={size}
       height={size}
-      className="shrink-0 rounded-full ring-1 ring-zinc-200 object-cover"
-      unoptimized
-    />
+      viewBox="0 0 40 40"
+      role="img"
+      aria-label={name}
+      className="shrink-0 rounded-full ring-1 ring-zinc-200"
+    >
+      <rect width="40" height="40" rx="20" fill={swatch} />
+      <text
+        x="20"
+        y="21"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize="16"
+        fontWeight="600"
+        fontFamily="var(--font-sans)"
+        fill="#ffffff"
+      >
+        {initialsOf(name)}
+      </text>
+    </svg>
   );
 }
 

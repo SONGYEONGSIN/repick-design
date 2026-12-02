@@ -96,7 +96,7 @@ function SidebarContent({
             type="button"
             aria-label="Close navigation"
             onClick={onClose}
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 ${FOCUS_RING}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 ${FOCUS_RING}`}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

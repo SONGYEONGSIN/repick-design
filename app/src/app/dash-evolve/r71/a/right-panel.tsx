@@ -15,7 +15,6 @@ import {
   CaseItem,
   STATUS_LABEL,
   Status,
-  analystById,
   buildTimeline,
   isBreached,
   slaDueAt,
@@ -92,10 +91,12 @@ export function RightPanel({ cases, focused, onFocus, onUpdateStatus, onUpdateAs
             <dt className="flex items-center gap-1 text-xs text-zinc-500">
               <Gauge className="h-3.5 w-3.5" aria-hidden="true" /> Risk score
             </dt>
-            <dd className={`mt-1 text-lg font-semibold tabular-nums ${risk.text}`}>{focused.riskScore}</dd>
-            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100" aria-hidden="true">
-              <div className={`h-full rounded-full ${risk.bar}`} style={{ width: `${focused.riskScore}%` }} />
-            </div>
+            <dd className={`mt-1 text-lg font-semibold tabular-nums ${risk.text}`}>
+              {focused.riskScore}
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100" aria-hidden="true">
+                <div className={`h-full rounded-full ${risk.bar}`} style={{ width: `${focused.riskScore}%` }} />
+              </div>
+            </dd>
           </div>
           <div>
             <dt className="flex items-center gap-1 text-xs text-zinc-500">
@@ -103,8 +104,10 @@ export function RightPanel({ cases, focused, onFocus, onUpdateStatus, onUpdateAs
             </dt>
             <dd className={`mt-1 text-lg font-semibold tabular-nums ${breached ? "text-rose-700" : "text-zinc-900"}`}>
               {formatDueIn(slaDueAt(focused))}
+              <span className="mt-1 block text-xs font-normal text-zinc-500">
+                Due {formatAbsolute(slaDueAt(focused))}
+              </span>
             </dd>
-            <p className="mt-1 text-xs text-zinc-500">Due {formatAbsolute(slaDueAt(focused))}</p>
           </div>
           {typeof focused.amountUsd === "number" && (
             <div>

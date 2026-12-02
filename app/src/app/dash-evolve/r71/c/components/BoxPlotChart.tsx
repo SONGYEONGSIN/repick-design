@@ -3,9 +3,15 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { type Period, type Tier, computeTierStats } from "../lib/data";
 
-const VB_W = 680;
+// VB_W doubles as the SVG's actual pixel width (see the `width={VB_W}` prop below), so it must
+// fit inside the card's content box at the narrowest *desktop* widths the gate checks (it found
+// 31-47px of table-overflow at 1264-1280px with the previous 680 value: sidebar 240 + rail 300 +
+// canvas padding 48 + card padding 40 leaves ~634-650px there) — not just look right at 1920.
+// Narrower than that, the chart's own local horizontal scroll (see the overflow-x-auto wrapper
+// below) takes over, which is intended for mobile.
+const VB_W = 560;
 const PLOT_LEFT = 150;
-const PLOT_RIGHT = 656;
+const PLOT_RIGHT = 536;
 const PLOT_TOP = 40;
 const ROW_H = 58;
 const ROW_GAP = 14;

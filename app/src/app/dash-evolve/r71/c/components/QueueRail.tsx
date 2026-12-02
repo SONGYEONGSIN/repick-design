@@ -68,7 +68,7 @@ export default function QueueRail({
   }
 
   return (
-    <div className="flex h-full min-w-0 flex-col">
+    <div className="flex h-full w-full min-w-0 flex-col">
       <div className="shrink-0 border-b border-zinc-800 px-4 pt-4 pb-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-[13px] font-semibold text-zinc-100">Review queue</h2>

@@ -71,7 +71,7 @@ export function Topbar({
       <button
         type="button"
         onClick={onOpenPalette}
-        className={`ml-0 flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-left text-sm text-zinc-500 hover:bg-zinc-100 md:ml-4 md:max-w-sm ${FOCUS_RING}`}
+        className={`ml-0 flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-left text-sm text-zinc-500 hover:bg-zinc-100 hover:text-zinc-600 md:ml-4 md:max-w-sm ${FOCUS_RING}`}
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate">Search cases, customers…</span>
@@ -84,6 +84,7 @@ export function Topbar({
         <button
           type="button"
           onClick={onOpenCreate}
+          aria-label="New escalation"
           className={`flex h-11 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 motion-reduce:transition-none ${FOCUS_RING}`}
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +168,10 @@ export function Topbar({
             }}
             className={`flex h-11 items-center gap-1.5 rounded-lg border border-zinc-200 pl-1 pr-2 hover:bg-zinc-50 ${FOCUS_RING}`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-700">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-200 text-xs font-semibold text-zinc-700"
+            >
               JP
             </span>
             <ChevronDown className="h-4 w-4 text-zinc-400" aria-hidden="true" />

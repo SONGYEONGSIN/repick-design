@@ -143,7 +143,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-screen min-w-0 overflow-hidden bg-zinc-50">
-      <div aria-hidden={accountStub ? true : undefined} className="contents">
+      <div aria-hidden={accountStub ? true : undefined} inert={accountStub ? true : undefined} className="contents">
       <DesktopSidebar {...sidebarProps} />
       <MobileSidebarDrawer {...sidebarProps} open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
 

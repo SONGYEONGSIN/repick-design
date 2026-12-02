@@ -116,9 +116,13 @@ export default function Workbench() {
               </button>
             </main>
           ) : (
-            <div className="flex min-h-0 flex-1">
+            <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
               {/* mobile view switch — the three-way layout collapses to one panel at a time below lg,
-                  with the inspector drawer becoming a full-screen overlay reachable from either. */}
+                  with the inspector drawer becoming a full-screen overlay reachable from either.
+                  The parent row above is flex-col below lg (this bar stacks above whichever panel
+                  is visible) and flex-row at lg+ (rail/canvas/drawer sit side by side) — without
+                  that direction switch, a 100%-width panel placed next to this bar in a row would
+                  overflow the viewport on mobile. */}
               <div className="flex shrink-0 gap-1 border-b border-zinc-800 p-2 lg:hidden" role="group" aria-label="Switch panel">
                 {(["queue", "canvas"] as const).map((v) => (
                   <button
@@ -137,7 +141,7 @@ export default function Workbench() {
                 ))}
               </div>
 
-              <div className={`${mobileView === "queue" ? "flex" : "hidden"} min-w-0 w-full shrink-0 border-r border-zinc-800 lg:flex lg:w-[300px]`}>
+              <div className={`${mobileView === "queue" ? "flex" : "hidden"} min-h-0 min-w-0 w-full flex-1 border-r border-zinc-800 lg:flex lg:w-[300px] lg:flex-none`}>
                 <QueueRail focusedId={focusedReviewId} onSelect={selectReview} />
               </div>
 

@@ -67,7 +67,7 @@ export function NewEscalationPanel({ open, onClose, onCreate }: NewEscalationPan
             type="button"
             aria-label="Close"
             onClick={onClose}
-            className={`flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 ${FOCUS_RING}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 ${FOCUS_RING}`}
           >
             <X className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>

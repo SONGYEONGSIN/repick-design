@@ -70,7 +70,7 @@ export default function AccountMenu({
           onClick={toggle}
           aria-expanded={open}
           aria-haspopup="menu"
-          aria-label="Account menu"
+          aria-label={`${CURRENT_USER.initials} account menu`}
           className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-500/20 text-[11.5px] font-medium text-rose-300 transition-colors motion-reduce:transition-none hover:bg-rose-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400 focus-visible:outline-offset-2"
         >
           {CURRENT_USER.initials}

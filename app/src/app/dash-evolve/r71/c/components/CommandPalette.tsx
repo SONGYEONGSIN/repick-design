@@ -55,18 +55,29 @@ export default function CommandPalette({
     return [...navMatches, ...reviewMatches].slice(0, 8);
   }, [query]);
 
-  useEffect(() => {
+  // "Adjust state when a prop changes" pattern (React's own escape hatch for this): a plain
+  // conditional set-state during render, not inside an effect, so opening the palette resets its
+  // search without tripping react-hooks/set-state-in-effect.
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
     if (open) {
       setQuery("");
       setHighlighted(0);
-      const t = window.setTimeout(() => inputRef.current?.focus(), 0);
-      return () => window.clearTimeout(t);
     }
-  }, [open]);
+  }
 
+  // `highlighted` only needs to persist across arrow-key presses; once the result list changes
+  // shape (new query) it's clamped back into range here, at render time, rather than written back
+  // via a `[query]`-keyed effect.
+  const safeHighlighted = items.length === 0 ? 0 : Math.min(highlighted, items.length - 1);
+
+  // Focusing the input is a DOM side effect (not a state update), so it stays in an effect.
   useEffect(() => {
-    setHighlighted(0);
-  }, [query]);
+    if (!open) return;
+    const t = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => window.clearTimeout(t);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,20 +87,20 @@ export default function CommandPalette({
         onClose();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setHighlighted((h) => Math.min(h + 1, items.length - 1));
+        setHighlighted((h) => Math.min(Math.max(h, 0) + 1, items.length - 1));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setHighlighted((h) => Math.max(h - 1, 0));
       } else if (e.key === "Enter") {
         e.preventDefault();
-        const item = items[highlighted];
+        const item = items[safeHighlighted];
         if (item) select(item);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, items, highlighted]);
+  }, [open, items, safeHighlighted]);
 
   function select(item: Item) {
     if (item.kind === "nav") onNavigate(item.id);
@@ -135,13 +146,13 @@ export default function CommandPalette({
               <button
                 type="button"
                 role="option"
-                aria-selected={i === highlighted}
+                aria-selected={i === safeHighlighted}
                 onMouseEnter={() => setHighlighted(i)}
                 onClick={() => select(item)}
                 className={[
                   "flex w-full min-w-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors motion-reduce:transition-none",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400 focus-visible:outline-offset-2",
-                  i === highlighted ? "bg-rose-500/15" : "hover:bg-zinc-800/60",
+                  i === safeHighlighted ? "bg-rose-500/15" : "hover:bg-zinc-800/60",
                 ].join(" ")}
               >
                 {item.kind === "nav" ? (

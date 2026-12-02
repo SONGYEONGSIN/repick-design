@@ -19,19 +19,30 @@ type Entry =
   | { kind: "case"; id: string; label: string; sub: string }
   | { kind: "action"; id: string; label: string; sub: string; run: () => void };
 
-export function CommandPalette({ open, cases, onClose, onSelectCase, onSetSeverity, onSetPeriod }: CommandPaletteProps) {
+// Wrapper owns no state of its own: while closed it renders nothing, so the dialog below is fully
+// unmounted and re-mounts with fresh initial state (query "", activeIndex 0) the next time it
+// opens — no effect is needed to reset anything on an `open` transition.
+export function CommandPalette({ open, ...rest }: CommandPaletteProps) {
+  if (!open) return null;
+  return <PaletteDialog {...rest} />;
+}
+
+function PaletteDialog({
+  cases,
+  onClose,
+  onSelectCase,
+  onSetSeverity,
+  onSetPeriod,
+}: Omit<CommandPaletteProps, "open">) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Mount-only: moves focus into the freshly-mounted dialog. No setState here, so this can't
+  // trigger `react-hooks/set-state-in-effect`.
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      const t = setTimeout(() => inputRef.current?.focus(), 0);
-      return () => clearTimeout(t);
-    }
-  }, [open]);
+    inputRef.current?.focus();
+  }, []);
 
   const entries = useMemo<Entry[]>(() => {
     const actions: Entry[] = [
@@ -75,8 +86,6 @@ export function CommandPalette({ open, cases, onClose, onSelectCase, onSetSeveri
     if (!q) return all.slice(0, 8);
     return all.filter((e) => `${e.label} ${e.sub}`.toLowerCase().includes(q)).slice(0, 10);
   }, [query, cases, onSetSeverity, onSetPeriod]);
-
-  if (!open) return null;
 
   function commit(entry: Entry) {
     if (entry.kind === "case") onSelectCase(entry.id);
@@ -126,7 +135,7 @@ export function CommandPalette({ open, cases, onClose, onSelectCase, onSetSeveri
             type="button"
             aria-label="Close command palette"
             onClick={onClose}
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-100 ${FOCUS_RING}`}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 ${FOCUS_RING}`}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

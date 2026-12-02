@@ -17,13 +17,23 @@ export default function NewReviewModal({
   const [tier, setTier] = useState<Tier>("Medium");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // "Adjust state when a prop changes" pattern: a plain conditional set-state during render
+  // (not inside an effect), so opening the dialog resets its form without tripping
+  // react-hooks/set-state-in-effect.
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
     if (open) {
       setVendor("");
       setTier("Medium");
-      const t = window.setTimeout(() => inputRef.current?.focus(), 0);
-      return () => window.clearTimeout(t);
     }
+  }
+
+  // Focusing the input is a DOM side effect (not a state update), so it stays in an effect.
+  useEffect(() => {
+    if (!open) return;
+    const t = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => window.clearTimeout(t);
   }, [open]);
 
   useEffect(() => {
