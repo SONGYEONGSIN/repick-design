@@ -13,7 +13,7 @@ export default function TopNav() {
         </span>
         <a
           href="#closing-cta"
-          className="rounded-full px-3 py-1.5 text-sm font-semibold text-zinc-700 outline-none transition-colors hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          className="rounded-full px-3 py-1.5 text-sm font-semibold text-zinc-700 transition-colors hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
         >
           Sign in
         </a>

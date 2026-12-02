@@ -88,7 +88,7 @@ export function Hero(ratchet: VerificationRatchet) {
           <div className="lg:col-start-1 lg:col-span-7 lg:row-start-5">
             <a
               href="#listings"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               style={{ backgroundColor: COLOR.accent, color: "#FFFFFF", outlineColor: COLOR.accentTint }}
             >
               Browse verified listings

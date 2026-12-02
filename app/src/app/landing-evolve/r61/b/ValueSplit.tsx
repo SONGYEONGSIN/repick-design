@@ -22,7 +22,7 @@ const COLUMNS = [
     id: "sellers",
     Icon: ShieldCheck,
     title: "For sellers",
-    body: (p: ValueSplitProps) =>
+    body: () =>
       `Every stage you clear is locked in permanently for the session — pulling the scrub back to recheck an earlier step never erases a badge you already earned.`,
   },
   {

@@ -27,14 +27,15 @@ export default function ProtectBundleDevice({ variant = "full" }: ProtectBundleD
   const compact = variant === "compact";
 
   // Stacked-bar geometry. Every width is derived from `breakdown`, rounded to 2dp — nothing here
-  // is a second hand-typed number.
-  let cursor = 0;
-  const segments = ADDONS.filter((a) => toggles[a.id]).map((a) => {
-    const left = cursor;
-    const width = Number(((a.price / MAX_TOTAL) * 100).toFixed(2));
-    cursor += width;
-    return { addon: a, leftPct: Number(left.toFixed(2)), widthPct: width };
-  });
+  // is a second hand-typed number. Running left-offset is the reduce's own accumulator (not a
+  // `let` captured from the surrounding scope), so nothing outside the expression is mutated.
+  const segments = ADDONS.filter((a) => toggles[a.id]).reduce<
+    { addon: (typeof ADDONS)[number]; leftPct: number; widthPct: number }[]
+  >((acc, a) => {
+    const priorEnd = acc.length === 0 ? 0 : acc[acc.length - 1].leftPct + acc[acc.length - 1].widthPct;
+    const widthPct = Number(((a.price / MAX_TOTAL) * 100).toFixed(2));
+    return [...acc, { addon: a, leftPct: Number(priorEnd.toFixed(2)), widthPct }];
+  }, []);
   const subtotalPct = Number(((subtotal / MAX_TOTAL) * 100).toFixed(2));
   const totalPct = Number(((total / MAX_TOTAL) * 100).toFixed(2));
   const discountPct = Number(((discount / MAX_TOTAL) * 100).toFixed(2));

@@ -47,7 +47,7 @@ export function DeviceScrub({
         onChange={(e) => onScrub(Number(e.target.value))}
         aria-label="Verification pipeline scrub"
         aria-valuetext={`${liveStage.label}, position ${livePosition} of 100`}
-        className="mt-3 h-6 w-full cursor-pointer rounded-full focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="mt-3 h-6 w-full cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         style={{ accentColor: COLOR.accent, outlineColor: COLOR.accentTint }}
       />
       <p className="mt-1 text-[11px] leading-relaxed" style={{ color: COLOR.muted }}>

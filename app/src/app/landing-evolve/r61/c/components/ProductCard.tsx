@@ -67,7 +67,7 @@ export function ProductCard({
           <p className="truncate text-sm font-semibold text-zinc-900">{product.title}</p>
           <p className="text-sm text-zinc-600">
             <span className="font-semibold text-zinc-900">${product.priceAfter}</span>{" "}
-            <span className="text-zinc-400 line-through">${product.priceBefore}</span>
+            <span className="text-zinc-500 line-through">${product.priceBefore}</span>
           </p>
           {badgeRow}
         </div>
@@ -90,7 +90,7 @@ export function ProductCard({
         <p className="text-base font-semibold text-zinc-900">{product.title}</p>
         <p className="mt-0.5 text-sm text-zinc-600">
           <span className="font-semibold text-zinc-900">${product.priceAfter}</span>{" "}
-          <span className="text-zinc-400 line-through">${product.priceBefore}</span>
+          <span className="text-zinc-500 line-through">${product.priceBefore}</span>
         </p>
         <div className="mt-3">{badgeRow}</div>
 
