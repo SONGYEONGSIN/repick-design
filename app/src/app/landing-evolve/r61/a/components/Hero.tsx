@@ -30,9 +30,7 @@ export default function Hero() {
               Graded resale. Protection, done right.
             </h1>
             <p className="mt-4 max-w-[30rem] text-[17px] leading-[1.6] text-zinc-600">
-              Every device on repick is AI-matched, condition-graded, and seller-verified before it
-              ships. Toggle your own Protect Bundle below — the price updates live, and the right
-              pair of add-ons costs less than buying them apart.
+              Matched, graded, verified — then you price your own protection, live.
             </p>
             <a
               href="#product-preview"

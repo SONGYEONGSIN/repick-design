@@ -47,7 +47,7 @@ export default function ProtectBundleDevice({ variant = "full" }: ProtectBundleD
     <div
       className={
         compact
-          ? "rounded-2xl border border-zinc-200 bg-white p-4"
+          ? "rounded-2xl border border-zinc-200 bg-white p-3.5"
           : "rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8"
       }
     >
