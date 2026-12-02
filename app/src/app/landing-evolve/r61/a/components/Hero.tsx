@@ -46,7 +46,8 @@ export default function Hero() {
             <ProtectBundleDevice variant="compact" />
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-                {proofListings.length} live listings matching your filters
+                <span className="tabular-nums">{proofListings.length}</span> live listings
+                matching your filters
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2.5">
                 {proofListings.map((listing) => (

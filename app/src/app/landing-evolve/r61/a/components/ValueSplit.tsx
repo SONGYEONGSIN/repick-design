@@ -19,7 +19,8 @@ export default function ValueSplit() {
             </h3>
             <p className="mt-2 max-w-[26rem] text-sm leading-[1.6] text-zinc-600">
               A technician photographs and scores every unit against a fixed rubric — screen,
-              frame, battery health, ports — so "Grade A" means the same thing on every listing.
+              frame, battery health, ports — so &ldquo;Grade A&rdquo; means the same thing on
+              every listing.
             </p>
           </div>
           <div className="rounded-2xl border border-zinc-200 bg-white p-6">
@@ -29,7 +30,8 @@ export default function ValueSplit() {
             </h3>
             <p className="mt-2 max-w-[26rem] text-sm leading-[1.6] text-zinc-600">
               The match score and the discount percent on every card both trace back to the same
-              original retail price — never a marked-up "was" figure invented for the sale.
+              original retail price — never a marked-up &ldquo;was&rdquo; figure invented for the
+              sale.
             </p>
           </div>
           <div>

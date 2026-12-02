@@ -30,7 +30,6 @@ export default function ClosingCta() {
         <h2
           id="closing-heading"
           className="text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold tracking-[-0.02em]"
-          style={{ fontFamily: "var(--font-display-grotesk)" }}
         >
           Build your bundle, then check out.
         </h2>

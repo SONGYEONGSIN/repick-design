@@ -11,16 +11,20 @@ interface ProductCardProps {
 export default function ProductCard({ listing, variant = "full" }: ProductCardProps) {
   const pct = discountPercent(listing);
   const compact = variant === "compact";
+  // Compact badge row is two chips per line at ~75px — the full grade string ("Grade A — Like
+  // new") wraps awkwardly at that width, so the compact variant drops the sub-clause and keeps
+  // just the grade code. The full card keeps the whole string.
+  const gradeLabel = compact ? listing.grade.split("—")[0].trim() : listing.grade;
 
   const badges = (
     <ul className={compact ? "mt-2 grid grid-cols-2 gap-1" : "mt-3 flex flex-wrap gap-1.5"}>
       <li className="flex items-center gap-1 rounded-full border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
         <Sparkles aria-hidden="true" className="h-3 w-3" />
-        {listing.matchPercent}% match
+        <span className="tabular-nums">{listing.matchPercent}%</span> match
       </li>
       <li className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
         <Gauge aria-hidden="true" className="h-3 w-3" />
-        {listing.grade}
+        {gradeLabel}
       </li>
       <li className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
         <BadgeCheck aria-hidden="true" className="h-3 w-3" />
@@ -28,7 +32,7 @@ export default function ProductCard({ listing, variant = "full" }: ProductCardPr
       </li>
       <li className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
         <Percent aria-hidden="true" className="h-3 w-3" />
-        {pct}% off
+        <span className="tabular-nums">{pct}%</span> off
       </li>
     </ul>
   );
@@ -60,7 +64,7 @@ export default function ProductCard({ listing, variant = "full" }: ProductCardPr
   }
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-4">
+    <div className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-4 transition-shadow hover:border-zinc-300 hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100">
         <Image
           src={listing.image.src}

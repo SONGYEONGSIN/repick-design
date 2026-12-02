@@ -62,7 +62,7 @@ export default function ProtectBundleDevice({ variant = "full" }: ProtectBundleD
       <div
         role="group"
         aria-label="Protect Bundle add-ons"
-        className={compact ? "mt-3 flex flex-wrap gap-2" : "mt-4 grid gap-2.5 sm:grid-cols-3"}
+        className={compact ? "mt-3 flex flex-wrap gap-2" : "mt-4 grid gap-2.5"}
       >
         {ADDONS.map((addon) => {
           const on = toggles[addon.id];

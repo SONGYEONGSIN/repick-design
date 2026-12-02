@@ -15,8 +15,14 @@ export const metadata = {
 export default function Page() {
   return (
     <BundleProvider>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-900 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-emerald-700"
+      >
+        Skip to main content
+      </a>
       <TopNav />
-      <main>
+      <main id="main-content">
         <Hero />
         <ProductPreview />
         <ValueSplit />

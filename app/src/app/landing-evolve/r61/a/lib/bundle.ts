@@ -55,10 +55,6 @@ export const PAIR_DISCOUNT_AMOUNT = 8;
 export const MAX_TOTAL =
   ADDONS.reduce((sum, a) => sum + a.price, 0) - PAIR_DISCOUNT_AMOUNT;
 
-export interface BundleLine {
-  addon: Addon;
-}
-
 export interface BundleBreakdown {
   toggles: Toggles;
   /** Active add-ons, in fixed display order. */
