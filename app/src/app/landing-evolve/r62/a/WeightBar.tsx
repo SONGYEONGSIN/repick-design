@@ -20,13 +20,13 @@ export function WeightBar({
   order: FactorKey[];
   weights: Record<FactorKey, number>;
 }) {
-  let cumulative = 0;
-  const segments = order.map((key, i) => {
+  const segments = order.reduce<
+    Array<{ key: FactorKey; frac: number; start: number; color: string }>
+  >((acc, key, i) => {
     const frac = weights[key] / TOTAL_WEIGHT;
-    const start = cumulative;
-    cumulative += frac;
-    return { key, frac, start, color: RANK_SHADES[i] ?? COLOR.muted };
-  });
+    const start = acc.length ? acc[acc.length - 1].start + acc[acc.length - 1].frac : 0;
+    return [...acc, { key, frac, start, color: RANK_SHADES[i] ?? COLOR.muted }];
+  }, []);
 
   const srLabel = order
     .map((key) => `${FACTORS[key].label} ${weights[key]} of ${TOTAL_WEIGHT}`)
