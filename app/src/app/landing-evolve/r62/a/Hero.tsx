@@ -57,7 +57,7 @@ export function Hero({
           {/* h1 — mobile and lg clamp values split so the mobile scale never overflows 390px */}
           <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2">
             <h1
-              className="text-[2.05rem] sm:text-[2.3rem] lg:text-[3.3rem]"
+              className="text-[clamp(2rem,1.9rem+0.4vw,2.3rem)] lg:text-[clamp(2.6rem,0.88rem+2.7vw,3.5rem)]"
               style={{
                 fontFamily: "var(--font-display-grotesk)",
                 fontWeight: 800,
