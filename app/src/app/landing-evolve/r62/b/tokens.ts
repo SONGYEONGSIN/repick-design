@@ -25,15 +25,16 @@
 //     clear 4.5:1, so it is never used for small body/caption text — that is exactly why a second,
 //     darker tint exists below.
 //   rose-600 vs white:         4.70:1 — clears 4.5:1, so this is the ONLY color used for small
-//     (<24px) accent text, icons, and the focus-ring outline color.
-//   rose-700 vs white:         6.29:1 — reserved for the one place a filled rose chip needs an even
-//     darker accent-on-accent border (histogram legend), comfortable margin above AA.
-//   white on rose-600 fill:    4.70:1 (symmetric) — passes AA at any size; used for the primary
-//     CTA button's white label text on a rose-600 fill.
-//   zinc-900 on rose-500 fill: 4.83:1 — passes AA at any size; used for the smaller rose-500
-//     filled chips (e.g. the brush's active-range fill never carries text, but the "Range finder"
-//     eyebrow chip below the device header does, and uses dark ink here, not white, because
-//     white-on-rose-500 is only 3.67:1 and would fail small text).
+//     (<24px) accent text and icons ("AI-matched resale" / "Range finder" / "Full result" / "Why
+//     two ranges" eyebrows, all four badge icons), AND the fill of every filled CTA button.
+//   rose-700 vs white:         6.29:1 — comfortable margin above AA; used as the focus-ring
+//     outline color (`FOCUS_RING`), which sits over the page background, not over any fill.
+//   white on rose-600 fill:    4.70:1 (symmetric) — passes AA at any size; the Hero/closing CTA
+//     buttons' white label text sits on a rose-600 fill, not the lighter rose-500.
+//   zinc-900 on rose-500 fill: 4.83:1 — passes AA at any size; computed because rose-500 is a
+//     plausible fill color, even though no element on this page currently fills with rose-500 AND
+//     places text on top of it (rose-500 here is reserved for non-text fills/bars/borders and for
+//     the one piece of large decorative text below).
 //   rose-500 as a DECORATIVE large numeral (ghost number, >=24px, aria-hidden): 3.67:1 — the
 //     `color-contrast` audit does not exempt `aria-hidden` text, so this was computed and checked
 //     exactly like any other large text, not assumed safe because it is decorative.
@@ -49,14 +50,22 @@ export const MUTED = "#52525B"; // zinc-600 — 7.73:1 on BG
 export const MUTED_FAINT = "#71717A"; // zinc-500 — 4.83:1 on BG, smallest permitted caption color
 
 export const ACCENT = "#F43F5E"; // rose-500 — 3.67:1 on BG; large/bold text + all non-text fills
-export const ACCENT_TEXT = "#E11D48"; // rose-600 — 4.70:1 on BG; small text/icons/focus-ring
-export const ACCENT_RING = "#BE123C"; // rose-700 — 6.29:1 on BG; accent-on-accent border only
+export const ACCENT_TEXT = "#E11D48"; // rose-600 — 4.70:1 on BG; small text/icons; CTA fill
+export const ACCENT_RING = "#BE123C"; // rose-700 — 6.29:1 on BG; the focus-ring outline color
 export const ON_ACCENT_WHITE = "#FFFFFF"; // text on an ACCENT_TEXT (rose-600) fill: 4.70:1
-export const ON_ACCENT_DARK = "#18181B"; // text on an ACCENT (rose-500) fill: 4.83:1
+// Text on an ACCENT (rose-500) fill would be 4.83:1 (zinc-900) — computed for completeness
+// (see the contrast table in `candidates/b.md`); no element on this page currently fills with
+// ACCENT and needs text on top of it, since ACCENT is reserved for non-text fills/borders/bars
+// and large decorative text (the ghost numeral) that supplies its own color directly.
 
 // No `outline-none` anywhere on this route (it would zero `--tw-outline-style` and cancel the rule
 // below on the same element). Every interactive element — both brush handles especially — gets a
 // real painted outline on keyboard focus, not a `ring-*`/`ring-offset-*` utility.
+//
+// This is a literal class string, not a template built from `ACCENT_RING` above: Tailwind's
+// build-time scanner only generates CSS for arbitrary-value utilities it can find as literal text
+// in source, so interpolating the color in would silently produce a utility with no generated
+// rule. The hex below is kept in sync with `ACCENT_RING` by hand instead.
 export const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BE123C] focus-visible:rounded-sm";
 
