@@ -1,4 +1,13 @@
 {
+  "evolve-r66-b": {
+    "check": "Report a Suspicious Message"
+  },
+  "evolve-r66-a": {
+    "check": "Accessibility Settings"
+  },
+  "evolve-r66-c": {
+    "check": "Donate Unsold Items to Charity"
+  },
   "evolve-r65-a": {
     "check": "Request a Repair Service Before Relisting"
   },

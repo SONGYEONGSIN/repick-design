@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import ReportSuspiciousMessageScreen from "./evolve/r66/b/ReportSuspiciousMessageScreen";
+import DonateUnsoldItemsScreen from "./evolve/r66/c/DonateUnsoldItemsScreen";
+import AccessibilitySettingsScreen from "./evolve/r66/a/AccessibilitySettingsScreen";
 import CoSellerTeamAccessScreen from "./evolve/r65/b/CoSellerTeamAccessScreen";
 import RepairServiceRequestScreen from "./evolve/r65/a/RepairServiceRequestScreen";
 import AccountDeletionRequestScreen from "./evolve/r64/a/AccountDeletionRequestScreen";
@@ -149,6 +152,9 @@ import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
 import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
 
 const COMPONENTS = {
+  "evolve-r66-b": ReportSuspiciousMessageScreen,
+  "evolve-r66-c": DonateUnsoldItemsScreen,
+  "evolve-r66-a": AccessibilitySettingsScreen,
   "evolve-r63-a": SavedAddressesScreen,
   "evolve-r63-b": RequestDataExportScreen,
   "evolve-r63-c": ReferralProgramScreen,
