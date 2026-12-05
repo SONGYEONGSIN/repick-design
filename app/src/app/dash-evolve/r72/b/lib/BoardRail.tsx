@@ -90,7 +90,7 @@ export default function BoardRail({
                 setHoverLane(null);
               }}
               className={`min-w-0 rounded-xl border p-3 transition-colors ${
-                isHovered ? "border-lime-400 bg-lime-50" : "border-zinc-200 bg-white"
+                isHovered ? "border-lime-600 bg-lime-50" : "border-zinc-200 bg-white"
               }`}
             >
               <div className="mb-2 flex items-center justify-between">

@@ -175,8 +175,8 @@ export default function CalendarPane({
 
                   let cellTone = "border border-zinc-200 bg-white";
                   if (selected) cellTone = "border-2 border-zinc-900 bg-white";
-                  else if (hovered) cellTone = "border-2 border-lime-500 bg-lime-50";
-                  else if (today) cellTone = "border-2 border-lime-500 bg-white";
+                  else if (hovered) cellTone = "border-2 border-lime-600 bg-lime-50";
+                  else if (today) cellTone = "border-2 border-lime-600 bg-white";
                   else if (past) cellTone = "border border-dashed border-zinc-200 bg-zinc-50";
 
                   return (
@@ -270,7 +270,7 @@ export default function CalendarPane({
                 const past = isPast(date);
                 let tone = "border-zinc-200 bg-white";
                 if (selected) tone = "border-zinc-900 bg-white";
-                else if (today) tone = "border-lime-500 bg-white";
+                else if (today) tone = "border-lime-600 bg-white";
                 else if (past) tone = "border-dashed border-zinc-200 bg-zinc-50";
                 return (
                   <li key={date}>
