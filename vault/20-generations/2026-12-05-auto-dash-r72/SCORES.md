@@ -54,3 +54,15 @@ freeze hash (pre-gate, all candidates): `759138ade086b64650dfe9fdcab070acb45f944
 **1차 게이트 10/10 클린 — 1-fix 불필요.**
 
 → 생존 3후보 전원 (a, b, c). §4 JUDGE PANEL로 진행.
+
+## §4 JUDGE 패널 집계
+
+| 렌즈 | 1위 | 2위 | 3위 |
+|---|---|---|---|
+| 렌즈1 (브리프/프로파일 준수) | a | c | b |
+| 렌즈2 (상용 완성도) | a | b | c |
+| 렌즈3 (아키타입 차별성) | c | a | b |
+
+1위 표: a=2(렌즈1·렌즈2) · c=1(렌즈3). 3위 표: b=3(전원 일치, 사유는 부분적으로 상이 — 상세는 DECISION.md §5 delta 참조).
+
+**승자: a ("Pathlight"), 2:1.** no-winner 아님(no-winner 표 0건). 전체 판정 전문은 `DECISION.md` §4 참조.

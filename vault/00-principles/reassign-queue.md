@@ -14,15 +14,9 @@
 
 ## 대기 중
 
-### 28. `auto-dash-r71/b` — "Pathlight" PLG 전환 퍼널 콘솔, hero+단일 funnel 시각화, dark/amber/grotesk (target: dash)
+(현재 대기 중 항목 없음 — 28번은 2026-12-05 `auto-dash-r72/a`로 소진되어 아래 아카이브로 이동했다.)
 
-**탈락 사유(규칙 위반, 형태 아님)**: 1차 하드게이트 `sweep` 실패 2건(390px: `cell-overlap` 26px "Activated"↔"Paid", `page-overflow` 12px) — 1-fix가 **다른 파일을 고쳐 원인을 해소하지 못함**(수정자가 `funnel.tsx`의 헤더 행 레이아웃을 손봤으나 실제 원인은 `cohort-table.tsx`에 있었음). 재게이트 동일 실패(바이트 단위로 동일한 26px/12px) → §3 재실패 규칙으로 탈락.
-
-**정확한 원인(오케스트레이터가 직접 특정)**: `cohort-table.tsx`의 `headerCell()` 호출 목록(205-216행) 중 `verified`·`onboarded` 두 컬럼은 `hideMobile=true`로 390px에서 숨지만, **`activated`·`paid` 컬럼은 `hideMobile` 인자가 생략되어 390px에서도 그대로 노출**된다. 그 결과 390px에서 `weekStart`·`signedUp`·`activated`·`paid`·`conversion` 5개 헤더 버튼이 좁은 폭에 몰려 "Activated"·"Paid" 헤더가 겹친다(= cell-overlap 26px). 같은 테이블이 page-overflow 12px의 공동 원인일 가능성이 높다(동일 행의 폭 초과가 `document.scrollWidth`로 번짐).
-
-**배정문에 반드시 포함할 수정 지시**: `cohort-table.tsx:209` `headerCell("activated")` → `headerCell("activated", "right", true)`, `cohort-table.tsx:210` `headerCell("paid")` → `headerCell("paid", "right", true)` (기존 `verified`/`onboarded`와 동일하게 390px에서 숨김). 단, 그러면 모바일에 `weekStart`·`signedUp`·`conversion` 3열만 남아 "activated"·"paid" 열 자체가 모바일에서 안 보이게 되므로, 더 나은 해법은 **모바일 전용 카드형 대체 뷰**(브리프의 "sm:hidden/hidden sm:table-cell" 또는 카드 리스트 폴백 조항)를 추가해 5열 전부를 다른 레이아웃으로 보여주는 것이다 — 재배정 라운드가 둘 중 하나를 선택.
-
-> **같은 라운드에서 candidate a("Tern", trust & safety 에스컬레이션 피드, feed-centric, light/teal/wide)도 동시에 탈락했으나 큐에 등재하지 않았다** — 사유가 1-fix로 완전히 해소되지 않았다: a11y 100→88(1차)→96(1-fix 후, 재게이트 재실패)로, `aria-hidden-focus`는 해소됐으나 `color-contrast`·`label-content-name-mismatch` **최소 2건이 잔존**(원인 미특정 — 1-fix가 특정 엘리먼트를 고쳤다고 보고했으나 재측정에서 동일 감사가 그대로 재현되어, 수정자가 지목한 지점이 실제 위반 지점이 아니었거나 다른 위반이 추가로 남아있다). 2건 이상 겹친 복합 실패라 "가장 단일하게 진단되는" 기준(위 `auto-dash-r55`·`r67` 선례와 동일 처리)에 못 미친다. 소스·컨셉은 `app/src/app/dash-evolve/r71/a/`·`candidates/a.md`에 보존되어 있어 이후 Bash/게이트 접근이 있는 라운드가 Lighthouse axe 리포트를 직접 열어 어떤 엘리먼트가 걸리는지 특정할 수 있다.
+> **같은 라운드(r71)에서 candidate a("Tern", trust & safety 에스컬레이션 피드, feed-centric, light/teal/wide)도 동시에 탈락했으나 큐에 등재하지 않았다** — 사유가 1-fix로 완전히 해소되지 않았다: a11y 100→88(1차)→96(1-fix 후, 재게이트 재실패)로, `aria-hidden-focus`는 해소됐으나 `color-contrast`·`label-content-name-mismatch` **최소 2건이 잔존**(원인 미특정 — 1-fix가 특정 엘리먼트를 고쳤다고 보고했으나 재측정에서 동일 감사가 그대로 재현되어, 수정자가 지목한 지점이 실제 위반 지점이 아니었거나 다른 위반이 추가로 남아있다). 2건 이상 겹친 복합 실패라 "가장 단일하게 진단되는" 기준(위 `auto-dash-r55`·`r67` 선례와 동일 처리)에 못 미친다. 소스·컨셉은 `app/src/app/dash-evolve/r71/a/`·`candidates/a.md`에 보존되어 있어 이후 Bash/게이트 접근이 있는 라운드가 Lighthouse axe 리포트를 직접 열어 어떤 엘리먼트가 걸리는지 특정할 수 있다.
 
 (27번은 2026-11-29 `auto-dash-r69/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — 헤더 검색 버튼에 `min-w-0` 추가, 재게이트 10/10 클린 — 그리고 그 후보가 이번 라운드 승자(2:1, 렌즈1·렌즈2)가 됐다. 아래 참조). 26번은 2026-11-28 `auto-dash-r68/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — useState 미러링 패턴으로 교체 후 재게이트 10/10 클린. 아래 참조). 25번은 2026-11-26 `auto-dash-r67/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유 완전히 해소 — 재게이트 10/10 클린. 아래 참조). 24번은 2026-11-21 `auto-dash-r64/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 그 수정이 다른 완성도 원칙을 희생시켜 판정 3위/차하위로 승격 실패 — 상세는 [[questions-queue]] Q77). 23번은 2026-11-18 `auto-dash-r63/a`로 소진되어 아래 아카이브로 이동했다(재배정 사유는 완전히 해소됐으나 판정 2:1 no-winner로 승격 실패). 22번[목록상 "21. auto-dash-r56/b"]은 2026-11-11 `auto-dash-r57/a`로 소진되어 아래 아카이브로 이동했다. 20번은 2026-11-07 `auto-dash-r56/a`로 소진되어 아래 아카이브로 이동했다. 21번은 2026-11-05 `auto-landing-r48/a`로 소진되어 아래 아카이브로 이동했다. 19번은 2026-11-01 `auto-dash-r54/a`로 소진되어 아래 아카이브로 이동했다. 18번은 2026-10-30 `auto-landing-r44/a`로 소진되어 아래 아카이브로 이동했다. 17번은 2026-10-28 `auto-dash-r51/a`로 소진되어 아래 아카이브로 이동했다. 16번은 2026-10-25 `auto-landing-r41/a`로 소진되어 아래 아카이브로 이동했다. 15번은 2026-10-17 `auto-dash-r42/a`로 소진되어 아래 아카이브로 이동했다.)
 
@@ -35,6 +29,14 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 28. `auto-dash-r71/b` — "Pathlight" PLG 전환 퍼널 콘솔, hero+단일 funnel 시각화, dark/amber/grotesk (target: dash)
+
+- **탈락 사유(원 등재)**: 1차 하드게이트 `sweep` 실패 2건(390px: `cell-overlap` 26px "Activated"↔"Paid", `page-overflow` 12px) — 1-fix가 **다른 파일을 고쳐 원인을 해소하지 못함**(수정자가 `funnel.tsx`의 헤더 행 레이아웃을 손봤으나 실제 원인은 `cohort-table.tsx`에 있었음). 재게이트 동일 실패 → §3 재실패 규칙으로 탈락. 정확한 원인(오케스트레이터 직접 특정): `cohort-table.tsx`의 `headerCell()` 호출 목록 중 `verified`·`onboarded`는 `hideMobile=true`로 390px에서 숨지만 `activated`·`paid`는 그 인자가 생략되어 390px에서도 노출, 5개 헤더 버튼이 좁은 폭에 몰려 겹침.
+- **배정문에 명시한 지시**: `headerCell("activated"/"paid", "right", true)`로 숨기거나(모바일 3열만 남음), 더 나은 해법으로 **모바일 전용 카드형 대체 뷰**를 추가해 5열 전부를 다른 레이아웃으로 보여주는 것 — 재배정 라운드가 둘 중 하나를 선택.
+- **소진 결과 (2026-12-05, `auto-dash-r72/a`, 동일명 "Pathlight")**: **옵션 2(카드형 폴백)**를 선택 — `sm:hidden` 래퍼로 `<table>` 자체를 모바일 렌더 트리에서 제외하고(`hidden sm:block`), 전용 `CohortCardList`가 5개 스테이지 카운트 전부를 `dl > div > (dt,dd)` 그리드 카드로 렌더. 데스크톱 테이블은 `table-fixed` + `<colgroup>` % 폭 + `min-w`를 `<table>` 자체에(개별 셀 아님) 부여. 재배정 사유(쿠호트 테이블 390px `cell-overlap`)는 **1차 시도에서 완전히, 재게이트 10/10 클린으로 해소**됐다. **그리고 이 후보가 라운드 전체의 승자가 됐다**(judge 집계 2:1, 렌즈1·렌즈2가 1위; 렌즈3은 c를 1위로 뒀다) — 27번(`auto-dash-r69/a`)과 같은 "해소+승격 동시" 사례.
+- **형태가 왜 살아 있었나**: 5단계 트라페조이드 퍼널(히어로) + 12주 쿠호트 리텐션 테이블(독립 2차 분석 표면, 자체 정렬·필터·핀·모바일 폴백) — 퍼널 전용인 기존 카탈로그 작품 "Chute"(`/dash/d36`)와 명확히 구조적으로 차별화됐다(렌즈1·렌즈3 모두 확인). 순수 구현 실수(모바일 열 숨김 누락) + 1차 수정자의 오진단일 뿐, 폼 자체의 결함 아님 — 이번 라운드가 그 판단을 확증했다.
+- 등재: 2026-12-02 · 소진: 2026-12-05 · 출처(원 등재) `vault/20-generations/2026-12-02-auto-dash-r71/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r71/b/` · 출처(소진) `vault/20-generations/2026-12-05-auto-dash-r72/DECISION.md`·`SCORES.md`·소스 `app/src/app/dash-evolve/r72/a/`
 
 ### 27. `auto-dash-r68/b` — "Relay" workflow-automation run console, feed-centric (live run feed hero + severity-breakdown panel + workflow table + run-detail inspector), light/blue/`--font-display-wide` (target: dash)
 
