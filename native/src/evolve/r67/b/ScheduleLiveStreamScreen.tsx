@@ -30,8 +30,9 @@
 //     is no minimum, no "you need N more" framing, and no scheduling
 //     commitment. This screen's toggle is uncapped and the gate is a FLOOR,
 //     not a ceiling; the bar here is a scheduling state machine, not a
-//     dirty-diff save bar. All identifiers below (streamLineup*, slot*,
-//     ScheduleBand, etc.) are written fresh, not reused from either file.
+//     dirty-diff save bar. All identifiers below (StreamItemRow, SlotRow,
+//     missingReasonMessage, lineupIds, etc.) are written fresh, not reused
+//     from either file.
 //   - auction/LiveAuctionScreen.tsx is the catalog's other "live" screen,
 //     but it's a buyer-side bidding clock for a single item already
 //     broadcasting — it has no scheduling, no lineup, and no blocked-
