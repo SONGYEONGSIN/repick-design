@@ -154,6 +154,10 @@ export function Hero({
                 >
                   FIG. 01 — {flow.conditionFitPct}% CLEAR YOUR CONDITION TERMS · {flow.eligiblePct}% CLEAR BOTH
                 </p>
+                <p aria-live="polite" className="sr-only">
+                  Full catalog {flow.full}. After your condition terms, {flow.conditionFit}. Eligible for you,{" "}
+                  {flow.eligible}.
+                </p>
               </div>
             </div>
           </div>

@@ -31,7 +31,7 @@
 //   ink           #1C1917 (stone-900), L = 0.0101   on bg -> 17.49:1  (headings)
 //   fgSoft        #44403C (stone-700), L = 0.0522   on bg -> 10.27:1  (body copy)
 //   muted         #78716C (stone-500), L = 0.1690   on bg -> 4.80:1   (captions,
-//       tracked labels, the ghost numeral, decorative glyphs — sized >=12px
+//       tracked labels, the FIG. captions, the Quote glyph — sized >=12px
 //       text or >=24px graphic, clearing both the 4.5:1 small-text floor and
 //       the 3:1 large-text/graphic floor)
 //
