@@ -1,4 +1,13 @@
 {
+  "evolve-r68-a": {
+    "check": "Counter This Trade-In Quote"
+  },
+  "evolve-r68-b": {
+    "check": "Request Consolidated Shipment"
+  },
+  "evolve-r68-c": {
+    "check": "Views over this listing's lifetime"
+  },
   "evolve-r67-a": {
     "check": "Spending Limits"
   },
