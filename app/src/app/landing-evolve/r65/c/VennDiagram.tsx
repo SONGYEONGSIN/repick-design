@@ -52,7 +52,7 @@ export function VennDiagram({ countA, countB, overlapCount, labelA, labelB }: Pr
       {/* Group A — "you" */}
       <circle cx={layout.cxA} cy={layout.cyA} r={layout.rA} fill="#FFE4E6" stroke={ACCENT} strokeWidth={1.5} />
       {/* Group B — the other saved search */}
-      <circle cx={layout.cxB} cy={layout.cyB} r={layout.rB} fill="#F4F4F5" stroke="#A1A1AA" strokeWidth={1.5} />
+      <circle cx={layout.cxB} cy={layout.cyB} r={layout.rB} fill="#F4F4F5" stroke="#71717A" strokeWidth={1.5} />
       {/* Overlap — the true geometric intersection of the two circles above, painted solid */}
       <circle cx={layout.cxA} cy={layout.cyA} r={layout.rA} clipPath={`url(#${clipIdB})`} fill={ACCENT} fillOpacity={0.92} />
     </svg>

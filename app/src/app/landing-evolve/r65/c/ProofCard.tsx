@@ -32,7 +32,7 @@ export function ProofCard({ listing, isSharedMatch }: { listing: Listing | null;
   return (
     <article className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white">
       <div className="flex items-center gap-1.5 border-b border-[#E4E4E7] bg-[#FFF1F2] px-3 py-1">
-        <span className="text-[9px] font-semibold uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
           {isSharedMatch ? "In the overlap — both of you" : "Matches your filters"}
         </span>
       </div>
@@ -53,25 +53,25 @@ export function ProofCard({ listing, isSharedMatch }: { listing: Listing | null;
 
           <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1">
             <div className="flex items-baseline gap-1">
-              <dt className="text-[9px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">Match</dt>
+              <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">Match</dt>
               <dd className="text-[12px] font-extrabold tabular-nums text-[#18181B]">{listing.matchPct}%</dd>
             </div>
             <div className="flex items-baseline gap-1">
-              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
                 <BadgeCheck className="h-2.5 w-2.5" aria-hidden="true" strokeWidth={2} style={{ color: ACCENT }} />
                 Grade
               </dt>
               <dd className="text-[12px] font-extrabold text-[#18181B]">{listing.conditionLabel.split(" — ")[0]}</dd>
             </div>
             <div className="flex items-baseline gap-1">
-              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
                 <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" strokeWidth={2} style={{ color: ACCENT }} />
                 Seller
               </dt>
               <dd className="text-[12px] font-extrabold text-[#18181B]">{listing.verified ? "Verified" : "Unverified"}</dd>
             </div>
             <div className="flex items-baseline gap-1">
-              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+              <dt className="flex items-center gap-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
                 <ArrowDownRight className="h-2.5 w-2.5" aria-hidden="true" strokeWidth={2} style={{ color: ACCENT }} />
                 Price
               </dt>

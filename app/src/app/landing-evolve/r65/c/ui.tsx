@@ -6,8 +6,8 @@ import { ArrowRight } from "lucide-react";
 
 // -------------------------------------------------------------------------------------------
 // Palette — light canvas, rose accent. Computed with the real WCAG relative-luminance formula
-// (not eyeballed); the numbers below are reproduced in the concept file's "브리프에 없던 것"
-// section with the arithmetic shown.
+// (not eyeballed); the numbers below are reproduced in the concept file's brief-gaps section
+// with the arithmetic shown.
 //
 //   BG #FFFFFF, INK #18181B
 //   ACCENT      #BE123C  vs BG #FFFFFF  -> 6.28:1  text, icons, borders, focus ring, white-on-fill

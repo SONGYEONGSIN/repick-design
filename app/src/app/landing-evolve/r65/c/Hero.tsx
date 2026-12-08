@@ -47,8 +47,8 @@ export function Hero({ selectedA, selectedB, onToggleA, onToggleB, venn }: Props
               Find where your list and theirs actually agree.
             </h1>
             <p className={`mt-2 ${BODY_16}`}>
-              Pick your filters, nudge a friend&apos;s saved search, and watch real repick
-              listings move between the circles.
+              Pick your filters, nudge a friend&apos;s search, and watch real listings move
+              live.
             </p>
 
             <div className="mt-4">
@@ -76,11 +76,11 @@ export function Hero({ selectedA, selectedB, onToggleA, onToggleB, venn }: Props
                 </div>
                 <dl className="grid flex-1 grid-cols-3 gap-1.5">
                   <div className="flex flex-col">
-                    <dt className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#52525B]">Only you</dt>
+                    <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">Only you</dt>
                     <dd className="text-[16px] font-extrabold tabular-nums text-[#18181B]">{venn.uniqueA.length}</dd>
                   </div>
                   <div className="flex flex-col">
-                    <dt className="text-[9px] font-semibold uppercase tracking-[0.1em]" style={{ color: ACCENT }}>
+                    <dt className="text-[9px] font-semibold uppercase tracking-[0.12em]" style={{ color: ACCENT }}>
                       Shared
                     </dt>
                     <dd className="text-[16px] font-extrabold tabular-nums" style={{ color: ACCENT }}>
@@ -88,7 +88,7 @@ export function Hero({ selectedA, selectedB, onToggleA, onToggleB, venn }: Props
                     </dd>
                   </div>
                   <div className="flex flex-col">
-                    <dt className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#52525B]">Only them</dt>
+                    <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">Only them</dt>
                     <dd className="text-[16px] font-extrabold tabular-nums text-[#18181B]">{venn.uniqueB.length}</dd>
                   </div>
                 </dl>
