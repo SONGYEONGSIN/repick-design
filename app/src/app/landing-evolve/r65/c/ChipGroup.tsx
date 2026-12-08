@@ -14,10 +14,11 @@ type Props = {
 /**
  * One editable chip group: a fieldset whose legend is the visible group label ("Your filters" /
  * "A friend's saved search"), holding every tag in the fixed pool as a real `<button
- * aria-pressed>` — so each one is keyboard-operable by default with no extra wiring. Tags sit in
- * a single horizontally-scrolling row rather than wrapping across several lines: wrapping 14
- * chips would blow the hero's vertical budget on exactly the breakpoint (390px) where that budget
- * is tightest, while a one-line scroll strip costs the same ~34px of height at every width.
+ * aria-pressed>` — so each one is keyboard-operable by default with no extra wiring. Below `sm`
+ * (mobile, where the hero's vertical budget is tightest) tags sit in a single horizontally-
+ * scrolling row to keep height to ~34px; at `sm` and up they wrap across lines instead, because a
+ * local horizontal scroll region at desktop widths is a hard-gate violation (page-brief-core §4 —
+ * local horizontal scroll is mobile-only) and desktop has the vertical room to spare anyway.
  */
 export function ChipGroup({ legend, selected, onToggle, idPrefix, accentWash = false }: Props) {
   const atLimit = selected.length >= MAX_TAGS_PER_GROUP;
@@ -28,7 +29,7 @@ export function ChipGroup({ legend, selected, onToggle, idPrefix, accentWash = f
         {legend} <span className="font-normal tracking-normal text-[#52525B]">· up to {MAX_TAGS_PER_GROUP}</span>
       </legend>
       <div
-        className="mt-2 flex gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-2 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-x-visible sm:pb-0"
         role="group"
       >
         {TAGS.map((tag: Tag) => {
