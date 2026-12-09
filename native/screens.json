@@ -469,5 +469,14 @@
   },
   "evolve-r62-c": {
     "check": "Seller Monthly Performance Digest"
+  },
+  "evolve-r69-a": {
+    "check": "Set up direct deposit"
+  },
+  "evolve-r69-b": {
+    "check": "Annual transaction summary"
+  },
+  "evolve-r69-c": {
+    "check": "Moderate Flagged Reviews"
   }
 }
