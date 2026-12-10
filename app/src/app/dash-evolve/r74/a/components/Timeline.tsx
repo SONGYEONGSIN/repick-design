@@ -195,7 +195,6 @@ export function Timeline({
                             type="button"
                             style={{ gridColumn: `${start} / ${end + 1}`, outlineColor: ACCENT, ...toneStyle }}
                             aria-pressed={isPinned}
-                            aria-label={`${isPinned ? "Unpin" : "Pin"} ${flight.name}, ${flight.pacing}% paced, ${flight.status}`}
                             onClick={() => onTogglePin(flight.id)}
                             onMouseEnter={() => onHoverChange(flight.id)}
                             onMouseLeave={() => onHoverChange(null)}
@@ -205,6 +204,15 @@ export function Timeline({
                               flight.status === "ended" ? "border-dashed" : ""
                             }`}
                           >
+                            {/* The accessible name comes entirely from this
+                                button's own content (no aria-label), so it
+                                can never drift out of sync with what's
+                                rendered — this sr-only span just adds the
+                                pin/unpin verb and status ahead of the
+                                visible flight name + pacing badge. */}
+                            <span className="sr-only">
+                              {isPinned ? "Unpin" : "Pin"} this flight. Status: {flight.status}.{" "}
+                            </span>
                             <span className="flex min-w-0 items-center gap-1.5">
                               {isPinned ? (
                                 <Pin className="h-3 w-3 shrink-0" style={{ color: "#FDBA74" }} aria-hidden="true" />
