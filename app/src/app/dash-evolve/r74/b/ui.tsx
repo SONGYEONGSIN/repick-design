@@ -14,9 +14,12 @@ import { DISPATCHERS } from "./data";
 
 // Outline-based focus style: Tailwind v4 can render `ring` + `ring-offset` as fully transparent in
 // some combinations, so every interactive element in this folder uses a plain painted outline
-// instead, which always renders regardless of ring utilities being present elsewhere.
+// instead. `focus-visible:outline-2` alone left `outline-style` unresolved against the base
+// `outline-none` in this build, so the bare `focus-visible:outline` is included explicitly too —
+// it is the utility that actually sets `outline-style: solid`, with `-2`/`-offset-2`/`-emerald-700`
+// layered on for width, offset and color. All four together are what reliably paints.
 export const FOCUS_RING =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
+  "outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 
 export const currencyFmt = new Intl.NumberFormat("en-US", {
   style: "currency",

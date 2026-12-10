@@ -121,7 +121,7 @@ export function Topbar({
               setAccountOpen((v) => !v);
             }}
             aria-expanded={accountOpen}
-            aria-label="Account menu"
+            aria-label="MK account menu"
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-300 ${FOCUS_RING}`}
           >
             MK

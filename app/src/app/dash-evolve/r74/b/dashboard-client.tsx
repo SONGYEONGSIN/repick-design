@@ -80,17 +80,19 @@ export function DashboardClient() {
   }, []);
 
   function toggleStatus(s: LoadStatus) {
-    setCheckedStatuses((prev) => {
-      const next = new Set(prev);
-      if (next.has(s)) next.delete(s);
-      else next.add(s);
-      // Never allow every status to be unchecked — an empty board reads as a bug, not a filter.
-      return next.size === 0 ? prev : next;
-    });
+    const next = new Set(checkedStatuses);
+    if (next.has(s)) next.delete(s);
+    else next.add(s);
+    // Never allow every status to be unchecked — an empty board reads as a bug, not a filter.
+    if (next.size === 0) return;
+    // Set the "filtering" flag here, at the moment the user actually changes the filter, rather
+    // than inside the effect below that reacts to it — the effect only arms/clears the debounce
+    // timer, it never sets state synchronously in its own body.
+    setIsFiltering(true);
+    setCheckedStatuses(next);
   }
 
   useEffect(() => {
-    setIsFiltering(true);
     if (filterTimer.current) clearTimeout(filterTimer.current);
     filterTimer.current = setTimeout(() => {
       setAppliedStatuses(checkedStatuses);
@@ -99,7 +101,6 @@ export function DashboardClient() {
     return () => {
       if (filterTimer.current) clearTimeout(filterTimer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkedStatuses]);
 
   const filteredRows = useMemo(

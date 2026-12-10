@@ -46,37 +46,49 @@ type ColKey = "select" | "loadId" | "shipper" | "lane" | "carrier" | "mode" | "s
 const WEIGHTS: Record<ColKey, number> = {
   select: 4,
   loadId: 9,
-  shipper: 11,
-  lane: 16,
-  carrier: 10,
-  mode: 6,
-  status: 9,
+  shipper: 10,
+  lane: 12,
+  carrier: 9,
+  mode: 7,
+  status: 13,
   eta: 7,
   miles: 6,
   rate: 8,
-  margin: 7,
+  margin: 8,
   dispatcher: 7,
 };
 
 // Per-cell horizontal padding (px-3 = 12px each side) and the available content width this grid
-// was tuned against: a 1280px viewport minus a 240px sidebar and 24px of shell padding on each
-// side — the narrowest desktop width this page is checked at. Percentages are computed by
-// budgeting (width − total per-cell padding) across the visible columns' weights, THEN adding the
-// padding back per column and converting to a % of the full width, so the row always sums to
-// exactly 100% no matter which optional columns are toggled on or off.
+// is tuned against. The narrowest desktop width this page is checked at is a 1280px viewport, but
+// a vertical scrollbar can take ~16px of that away from the actual document width (observed at
+// 1264px/1350px — exactly 16px under 1280/1366), so the basis here assumes 1264px, minus a 240px
+// sidebar and 24px of shell padding on each side. A further fixed SLACK_PX is subtracted from the
+// budget once (not per column) so the allocated columns never add up to the full basis width,
+// leaving guaranteed breathing room instead of exactly filling it. Percentages are computed by
+// budgeting (width − total per-cell padding − slack) across the visible columns' weights, THEN
+// adding the padding back per column and converting to a % of the full width, so the row always
+// sums to exactly 100% no matter which optional columns are toggled on or off. Every cell also
+// carries `overflow-hidden` (see RowGroup) as a hard backstop so no cell's content — e.g. a status
+// badge — can ever bleed past its column and register as page-level overflow.
 const CELL_PAD_PX = 24;
-const BASIS_PX = 992;
+const SLACK_PX = 16;
+const BASIS_PX = 976;
 
 function computeColWidths(cols: ColKey[]): Record<ColKey, string> {
-  const overhead = cols.length * CELL_PAD_PX;
+  const overhead = cols.length * CELL_PAD_PX + SLACK_PX;
   const budget = Math.max(BASIS_PX - overhead, 0);
   const totalWeight = cols.reduce((sum, c) => sum + WEIGHTS[c], 0);
   const raw = cols.map((c) => {
     const px = (WEIGHTS[c] / totalWeight) * budget + CELL_PAD_PX;
     return (px / BASIS_PX) * 100;
   });
+  // The columns intentionally sum to less than 100% — (BASIS_PX − SLACK_PX) / BASIS_PX worth —
+  // so SLACK_PX of guaranteed empty margin is always left over on the right, not just rounded
+  // away. Only floating-point rounding drift is corrected onto the last column here, never the
+  // slack itself.
+  const targetTotalPct = ((BASIS_PX - SLACK_PX) / BASIS_PX) * 100;
   const rounded = raw.map((p) => Math.round(p * 100) / 100);
-  const drift = 100 - rounded.reduce((a, b) => a + b, 0);
+  const drift = targetTotalPct - rounded.reduce((a, b) => a + b, 0);
   rounded[rounded.length - 1] = Math.round((rounded[rounded.length - 1] + drift) * 100) / 100;
   const out = {} as Record<ColKey, string>;
   cols.forEach((c, i) => {
@@ -667,7 +679,7 @@ function RowGroup({
           switch (c) {
             case "select":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <button
                     type="button"
                     onClick={onToggleSelect}
@@ -683,7 +695,7 @@ function RowGroup({
               );
             case "loadId":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <button
                     type="button"
                     onClick={onToggleExpand}
@@ -709,7 +721,7 @@ function RowGroup({
               );
             case "shipper":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <span className="block w-full min-w-0 truncate text-[13px] font-normal text-zinc-700">
                     {load.shipper}
                   </span>
@@ -717,7 +729,7 @@ function RowGroup({
               );
             case "lane":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <span className="block w-full min-w-0 truncate text-[13px] font-normal text-zinc-700">
                     {load.origin} <span aria-hidden="true">→</span> {load.destination}
                   </span>
@@ -725,7 +737,7 @@ function RowGroup({
               );
             case "carrier":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <span className="block w-full min-w-0 truncate text-[13px] font-normal text-zinc-700">
                     {load.carrier}
                   </span>
@@ -733,7 +745,7 @@ function RowGroup({
               );
             case "mode":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <span className="inline-flex max-w-full items-center rounded-md bg-zinc-100 px-1.5 py-0.5 text-[11px] font-medium text-zinc-600">
                     <span className="truncate">{load.mode}</span>
                   </span>
@@ -741,19 +753,19 @@ function RowGroup({
               );
             case "status":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <StatusBadge status={load.status} />
                 </td>
               );
             case "eta":
               return (
-                <td key={c} className={`px-3 ${cellPad} whitespace-nowrap text-[13px] font-normal text-zinc-700`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden whitespace-nowrap text-[13px] font-normal text-zinc-700`}>
                   {load.etaLabel}
                 </td>
               );
             case "miles":
               return (
-                <td key={c} className={`px-3 ${cellPad} whitespace-nowrap text-right text-[13px] font-normal text-zinc-700 tabular-nums`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden whitespace-nowrap text-right text-[13px] font-normal text-zinc-700 tabular-nums`}>
                   {numberFmt.format(load.miles)}
                 </td>
               );
@@ -761,7 +773,7 @@ function RowGroup({
               return (
                 <td
                   key={c}
-                  className={`px-3 ${cellPad} whitespace-nowrap text-right text-[13px] font-medium tabular-nums ${
+                  className={`px-3 ${cellPad} overflow-hidden whitespace-nowrap text-right text-[13px] font-medium tabular-nums ${
                     isCancelled ? "text-zinc-500 line-through" : "text-zinc-900"
                   }`}
                 >
@@ -770,7 +782,7 @@ function RowGroup({
               );
             case "margin":
               return (
-                <td key={c} className={`px-3 ${cellPad} whitespace-nowrap text-right text-[13px]`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden whitespace-nowrap text-right text-[13px]`}>
                   {marginPct === null ? (
                     <span className="inline-flex items-center justify-end gap-1 font-normal text-zinc-600">
                       n/a
@@ -782,7 +794,7 @@ function RowGroup({
               );
             case "dispatcher":
               return (
-                <td key={c} className={`px-3 ${cellPad}`}>
+                <td key={c} className={`px-3 ${cellPad} overflow-hidden`}>
                   <DispatcherAvatar id={load.dispatcher} />
                 </td>
               );
