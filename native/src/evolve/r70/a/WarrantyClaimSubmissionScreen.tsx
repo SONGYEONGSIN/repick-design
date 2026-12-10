@@ -48,7 +48,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { tokens } from "../../tokens";
+import { tokens } from "../../../tokens";
 import {
   CASE_REFERENCE,
   CLAIMED_ITEM,

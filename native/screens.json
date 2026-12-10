@@ -478,5 +478,14 @@
   },
   "evolve-r69-c": {
     "check": "Moderate Flagged Reviews"
+  },
+  "evolve-r70-a": {
+    "check": "File a warranty claim"
+  },
+  "evolve-r70-b": {
+    "check": "Redeem a gift card"
+  },
+  "evolve-r70-c": {
+    "check": "Build a Bundle Offer"
   }
 }
