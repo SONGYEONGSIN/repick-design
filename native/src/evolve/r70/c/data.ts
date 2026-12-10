@@ -1,6 +1,6 @@
 // native/src/evolve/r70/c/data.ts
 //
-// Deterministic dummy data for the Bundle Deal Builder screen — a seller's
+// Deterministic dummy data for the Listing Bundle Offer screen — a seller's
 // own active listings, plus the fixed tiered-discount schedule used to price
 // a combined bundle. No Math.random / Date.now / bare new Date anywhere;
 // every number here is a literal, and every derived number is plain
@@ -74,7 +74,7 @@ export const OWN_ACTIVE_LISTINGS: readonly OwnListing[] = [
   },
 ];
 
-export const MIN_BUNDLE_SIZE = 2;
+export const MIN_ITEMS_FOR_BUNDLE = 2;
 
 // Tiered discount schedule, keyed by how many of the seller's own listings
 // are folded into the bundle. Fixed percentages, no formula that could drift

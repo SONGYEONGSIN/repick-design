@@ -1,17 +1,17 @@
-// native/src/evolve/r70/c/BundleDealBuilderScreen.tsx
+// native/src/evolve/r70/c/ListingBundleOfferScreen.tsx
 //
-// Bundle Deal Builder — a seller picks two or more of their OWN active
+// Listing Bundle Offer — a seller picks two or more of their OWN active
 // listings out of a FlatList and folds them into a single discounted
-// bundle listing. Running totals (combined individual price vs. the
+// bundle offer. Running totals (combined individual price vs. the
 // computed bundle price) update live as the selection changes; the
-// terminal "Create bundle" action only ever exists once there is
+// terminal "Confirm bundle offer" action only ever exists once there is
 // something that actually qualifies as a bundle.
 //
 // Band form (native/GENERATION.md §3, third form): a selection-count-
 // derived contextual tray, not a boolean "bar visible" flag and not the
 // blocked-workflow state machine. It does not exist at 0 selected or at 1
 // selected (one item is not a bundle, so the threshold is 2, not >0) and
-// only appears once selectedIds.size >= MIN_BUNDLE_SIZE. selectedCount is
+// only appears once selectedIds.size >= MIN_ITEMS_FOR_BUNDLE. selectedCount is
 // read straight off a Set every render — there is no separate "show tray"
 // boolean that could drift from the real selection.
 //
@@ -24,7 +24,7 @@
 // announced; crossing to 2+ is the only transition a screen reader hears.
 // There is exactly one live region on the whole screen.
 //
-// Terminal action (§4): once "Create bundle" is pressed, the confirmation
+// Terminal action (§4): once "Confirm bundle offer" is pressed, the confirmation
 // freezes a snapshot (which listings, the bundle price) taken at that
 // instant into `confirmedBundle` — it does not keep re-deriving from
 // `selectedIds`, which the seller could otherwise go on changing after the
@@ -36,7 +36,7 @@ import { View, Text, Pressable, FlatList, SafeAreaView, StyleSheet } from "react
 import { tokens } from "../../../tokens";
 import {
   OWN_ACTIVE_LISTINGS,
-  MIN_BUNDLE_SIZE,
+  MIN_ITEMS_FOR_BUNDLE,
   quoteBundle,
   wonLabel,
   type OwnListing,
@@ -49,14 +49,14 @@ type ConfirmedBundle = {
   quote: BundleQuote;
 };
 
-export function BundleDealBuilderScreen() {
+export function ListingBundleOfferScreen() {
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set());
   const [lockedIds, setLockedIds] = useState<ReadonlySet<string>>(new Set());
   const [confirmedBundle, setConfirmedBundle] = useState<ConfirmedBundle | null>(null);
   const bundleCounterRef = useRef(0);
 
   const selectedCount = selectedIds.size;
-  const trayIsOpen = selectedCount >= MIN_BUNDLE_SIZE;
+  const trayIsOpen = selectedCount >= MIN_ITEMS_FOR_BUNDLE;
 
   const selectedListings = useMemo(
     () => OWN_ACTIVE_LISTINGS.filter((listing) => selectedIds.has(listing.id)),
@@ -77,8 +77,8 @@ export function BundleDealBuilderScreen() {
     [lockedIds, confirmedBundle]
   );
 
-  const handleCreateBundle = useCallback(() => {
-    if (selectedCount < MIN_BUNDLE_SIZE) return;
+  const handleConfirmBundleOffer = useCallback(() => {
+    if (selectedCount < MIN_ITEMS_FOR_BUNDLE) return;
     const bundleNumber = bundleCounterRef.current + 1;
     bundleCounterRef.current = bundleNumber;
     setLockedIds((prev) => {
@@ -105,7 +105,7 @@ export function BundleDealBuilderScreen() {
   const announceText = useMemo(() => {
     if (confirmedBundle) {
       const { bundleNumber, listingNames, quote } = confirmedBundle;
-      return `Bundle #${bundleNumber} created from ${listingNames.length} items: ${listingNames.join(
+      return `Bundle offer #${bundleNumber} confirmed with ${listingNames.length} items: ${listingNames.join(
         ", "
       )}. Bundle price ${wonLabel(quote.bundlePriceWon)}, saving ${wonLabel(quote.savingsWon)} versus selling separately.`;
     }
@@ -123,7 +123,7 @@ export function BundleDealBuilderScreen() {
       const isLocked = lockedIds.has(item.id);
       const isSelected = selectedIds.has(item.id);
       return (
-        <ListingRow item={item} isSelected={isSelected} isLocked={isLocked} onToggle={handleToggleListing} />
+        <BundleListingRow item={item} isSelected={isSelected} isLocked={isLocked} onToggle={handleToggleListing} />
       );
     },
     [lockedIds, selectedIds, handleToggleListing]
@@ -132,11 +132,11 @@ export function BundleDealBuilderScreen() {
   const listHeader = (
     <View style={styles.headerBlock}>
       <Text accessibilityRole="header" style={styles.screenHeading}>
-        Bundle Deal Builder
+        Build a Bundle Offer
       </Text>
       <Text style={styles.screenSubhead}>
-        Combine {MIN_BUNDLE_SIZE} or more of your own active listings into one discounted bundle.
-        Pick items below — the more you add, the deeper the discount.
+        Pick {MIN_ITEMS_FOR_BUNDLE}+ of the listings below from your own closet, and we'll price them
+        together as one discounted bundle buyers can purchase in a single order.
       </Text>
     </View>
   );
@@ -174,9 +174,9 @@ export function BundleDealBuilderScreen() {
         ) : trayIsOpen ? (
           <View style={styles.trayActionRow}>
             <Pressable
-              onPress={handleCreateBundle}
+              onPress={handleConfirmBundleOffer}
               accessibilityRole="button"
-              accessibilityLabel={`Create bundle from ${selectedCount} selected items, bundle price ${wonLabel(
+              accessibilityLabel={`Confirm bundle offer for ${selectedCount} selected items, bundle price ${wonLabel(
                 liveQuote.bundlePriceWon
               )}`}
               style={({ pressed }) => [
@@ -185,7 +185,7 @@ export function BundleDealBuilderScreen() {
                 pressed && styles.createButtonPressed,
               ]}
             >
-              <Text style={styles.createButtonLabel}>Create Bundle</Text>
+              <Text style={styles.createButtonLabel}>Confirm Bundle Offer</Text>
             </Pressable>
             <Pressable
               onPress={handleResetSelection}
@@ -210,10 +210,10 @@ type RowProps = {
   onToggle: (id: string) => void;
 };
 
-function ListingRow({ item, isSelected, isLocked, onToggle }: RowProps) {
+function BundleListingRow({ item, isSelected, isLocked, onToggle }: RowProps) {
   const swatchStyle =
     item.swatchIndex === 1 ? styles.swatch1 : item.swatchIndex === 2 ? styles.swatch2 : styles.swatch3;
-  const stateLabel = isLocked ? "locked into a created bundle" : isSelected ? "selected" : "not selected";
+  const stateLabel = isLocked ? "locked into a confirmed bundle offer" : isSelected ? "selected" : "not selected";
 
   return (
     <Pressable
@@ -244,7 +244,7 @@ function ListingRow({ item, isSelected, isLocked, onToggle }: RowProps) {
         </Text>
         <View style={styles.priceLine}>
           <Text style={styles.priceLineText}>{wonLabel(item.priceWon)}</Text>
-          {isLocked ? <Text style={styles.lockedNote}>In a created bundle</Text> : null}
+          {isLocked ? <Text style={styles.lockedNote}>In a confirmed bundle</Text> : null}
         </View>
       </View>
     </Pressable>
@@ -429,4 +429,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default BundleDealBuilderScreen;
+export default ListingBundleOfferScreen;
