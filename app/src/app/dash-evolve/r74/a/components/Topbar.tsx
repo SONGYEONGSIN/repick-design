@@ -114,7 +114,12 @@ function AvatarMenu({
   }
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) close();
+      }}
+    >
       <button
         ref={triggerRef}
         type="button"

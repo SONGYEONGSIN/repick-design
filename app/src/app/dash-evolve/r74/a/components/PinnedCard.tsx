@@ -42,14 +42,14 @@ export const PinnedCard = forwardRef<HTMLButtonElement, { flight: Flight | null;
                   <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Channel
                 </dt>
-                <dd className="mt-1 truncate text-sm font-medium text-zinc-50">{channelLabel(flight.channel)}</dd>
+                <dd className="mt-1 block w-full truncate text-sm font-medium text-zinc-50">{channelLabel(flight.channel)}</dd>
               </div>
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
                   <User className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Owner
                 </dt>
-                <dd className="mt-1 truncate text-sm font-medium text-zinc-50">{flight.owner}</dd>
+                <dd className="mt-1 block w-full truncate text-sm font-medium text-zinc-50">{flight.owner}</dd>
               </div>
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">

@@ -86,7 +86,7 @@ function DetailDrawerPanel({ flight, onClose }: { flight: Flight; onClose: () =>
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
           <div>
             <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">Owner</dt>
-            <dd className="mt-1 truncate text-sm font-medium text-zinc-50">{flight.owner}</dd>
+            <dd className="mt-1 block w-full truncate text-sm font-medium text-zinc-50">{flight.owner}</dd>
           </div>
           <div>
             <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">Flight window</dt>
