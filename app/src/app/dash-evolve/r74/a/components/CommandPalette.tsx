@@ -84,7 +84,7 @@ function CommandPaletteDialog({ onClose, actions }: { onClose: () => void; actio
               setActiveIndex(0);
             }}
             placeholder="Jump to a flight, channel or view…"
-            className="h-11 w-full border-0 bg-transparent text-sm font-normal text-zinc-50 placeholder:text-zinc-500 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="h-11 w-full border-0 bg-transparent text-sm font-normal text-zinc-50 placeholder:text-zinc-400 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
             style={{ outlineColor: ACCENT }}
           />
           <kbd className="hidden shrink-0 rounded border border-white/10 bg-zinc-800 px-1.5 py-0.5 text-[11px] font-medium text-zinc-400 sm:inline">

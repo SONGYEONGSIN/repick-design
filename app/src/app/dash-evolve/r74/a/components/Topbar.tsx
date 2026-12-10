@@ -23,7 +23,12 @@ function NotificationsMenu({
   }
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) close();
+      }}
+    >
       <button
         ref={triggerRef}
         type="button"
@@ -77,7 +82,7 @@ function NotificationsMenu({
                       />
                       <span className="min-w-0 flex-1">
                         <span className={`block text-xs ${isRead ? "font-normal text-zinc-400" : "font-medium text-zinc-50"}`}>{n.text}</span>
-                        <span className="mt-0.5 block whitespace-nowrap text-[11px] font-normal text-zinc-500">{n.time}</span>
+                        <span className="mt-0.5 block whitespace-nowrap text-[11px] font-normal text-zinc-400">{n.time}</span>
                       </span>
                     </button>
                   </li>

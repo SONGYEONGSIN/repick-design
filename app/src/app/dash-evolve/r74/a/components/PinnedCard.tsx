@@ -33,10 +33,10 @@ export const PinnedCard = forwardRef<HTMLButtonElement, { flight: Flight | null;
             Click a flight bar on the schedule, or a flight's pin icon in the table, to keep its detail here.
           </p>
         ) : (
-          <>
-            <p className="mt-3 line-clamp-2 text-base font-semibold text-zinc-50">{flight.name}</p>
+          <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <p className="line-clamp-2 min-w-0 text-base font-semibold text-zinc-50 lg:w-56 lg:shrink-0">{flight.name}</p>
 
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+            <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 lg:flex-1">
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
                   <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -71,19 +71,20 @@ export const PinnedCard = forwardRef<HTMLButtonElement, { flight: Flight | null;
               </div>
             </dl>
 
-            <p className="mt-4 text-xs font-normal text-zinc-400">{flight.milestone}</p>
-
-            <button
-              ref={ref}
-              type="button"
-              onClick={onOpenDetail}
-              className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{ borderColor: `${ACCENT}4D`, color: "#FDBA74", outlineColor: ACCENT }}
-            >
-              <PanelRightOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              View full detail
-            </button>
-          </>
+            <div className="flex min-w-0 flex-col gap-3 lg:w-64 lg:shrink-0">
+              <p className="text-xs font-normal text-zinc-400">{flight.milestone}</p>
+              <button
+                ref={ref}
+                type="button"
+                onClick={onOpenDetail}
+                className="inline-flex h-9 w-fit items-center gap-2 rounded-lg border px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+                style={{ borderColor: `${ACCENT}4D`, color: "#FDBA74", outlineColor: ACCENT }}
+              >
+                <PanelRightOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                View full detail
+              </button>
+            </div>
+          </div>
         )}
       </section>
     );

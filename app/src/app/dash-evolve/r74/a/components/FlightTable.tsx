@@ -12,7 +12,7 @@ type SortKey = "budget" | "spent" | "pacing" | "ends";
 type SortDir = "asc" | "desc";
 
 function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
-  if (!active) return <ArrowUpDown className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />;
+  if (!active) return <ArrowUpDown className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />;
   return dir === "asc" ? (
     <ArrowUp className="h-3.5 w-3.5 text-zinc-50" aria-hidden="true" />
   ) : (
@@ -223,7 +223,7 @@ export function FlightTable({
                         {isPinned ? (
                           <Pin className="h-3.5 w-3.5" style={{ color: "#FDBA74" }} aria-hidden="true" />
                         ) : (
-                          <PinOff className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+                          <PinOff className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                         )}
                       </button>
                       <span className="block min-w-0 truncate font-medium text-zinc-50">{flight.name}</span>

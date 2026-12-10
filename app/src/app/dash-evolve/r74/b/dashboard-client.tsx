@@ -158,7 +158,7 @@ export function DashboardClient() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className={`flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 ${FOCUS_RING}`}
+                className={`flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 ${FOCUS_RING}`}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

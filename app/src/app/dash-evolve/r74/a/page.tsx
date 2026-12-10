@@ -93,13 +93,16 @@ export default function Page() {
   );
   const pinnedFlight = useMemo(() => flights.find((f) => f.id === pinnedId) ?? null, [flights, pinnedId]);
 
-  const unreadCount = NOTIFICATIONS.length - readIds.length;
   const toggleRead = useCallback((id: string) => {
     setReadIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   }, []);
 
   const togglePin = useCallback((id: string) => {
     setPinnedId((cur) => (cur === id ? null : id));
+    // Changing which flight is pinned always closes the detail drawer — it
+    // must be re-opened deliberately for whichever flight ends up pinned,
+    // rather than silently following a pin change while already open.
+    setDetailOpen(false);
   }, []);
 
   const cycleWorkspace = useCallback(() => {

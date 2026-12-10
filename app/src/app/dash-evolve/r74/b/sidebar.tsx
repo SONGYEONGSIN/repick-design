@@ -53,11 +53,11 @@ export function Sidebar({ onNavigate }: { onNavigate: (label: string) => void })
             <span className="block w-full truncate text-[12px] font-medium text-zinc-900">
               {workspace}
             </span>
-            <span className="block w-full truncate text-[11px] font-normal text-zinc-500">
+            <span className="block w-full truncate text-[11px] font-normal text-zinc-600">
               Workspace
             </span>
           </span>
-          <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-zinc-500" aria-hidden="true" />
+          <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
         </button>
         {workspaceMenuOpen && (
           <div
@@ -124,7 +124,7 @@ export function Sidebar({ onNavigate }: { onNavigate: (label: string) => void })
           </span>
           <span className="min-w-0">
             <span className="block w-full truncate text-[12px] font-medium text-zinc-900">Mara Kessler</span>
-            <span className="block w-full truncate text-[11px] font-normal text-zinc-500">
+            <span className="block w-full truncate text-[11px] font-normal text-zinc-600">
               Dispatch lead
             </span>
           </span>

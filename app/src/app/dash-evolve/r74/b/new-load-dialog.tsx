@@ -93,11 +93,13 @@ export function NewLoadDialog({
       onCancel={() => onOpenChange(false)}
       className="m-0 w-[min(480px,calc(100vw-2rem))] rounded-xl border border-zinc-200 bg-white p-0 shadow-xl backdrop:bg-zinc-900/30"
       style={{ position: "fixed", top: "10vh", left: "50%", transform: "translateX(-50%)" }}
-      aria-label="Create new load"
+      aria-labelledby="new-load-title"
     >
       <form onSubmit={handleSubmit}>
         <div className="border-b border-zinc-200 px-5 py-4">
-          <h2 className="text-[15px] font-semibold text-zinc-900">New load</h2>
+          <h2 id="new-load-title" className="text-[15px] font-semibold text-zinc-900">
+            New load
+          </h2>
           <p className="mt-0.5 text-[12px] font-normal text-zinc-500">
             Adds a Scheduled row to the load board immediately.
           </p>

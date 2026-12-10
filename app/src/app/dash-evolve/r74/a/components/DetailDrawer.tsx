@@ -118,7 +118,7 @@ function DetailDrawerPanel({ flight, onClose }: { flight: Flight; onClose: () =>
                   style={{ height: `${Math.max(heightPct, 2)}%`, backgroundColor: point.amount > 0 ? ACCENT : "rgba(255,255,255,0.1)" }}
                 />
                 {flight.weekly.length <= 6 && (
-                  <span className="whitespace-nowrap text-[9px] font-normal text-zinc-500">{WEEKS[point.week - 1]?.label}</span>
+                  <span className="whitespace-nowrap text-[9px] font-normal text-zinc-400">{WEEKS[point.week - 1]?.label}</span>
                 )}
               </div>
             );

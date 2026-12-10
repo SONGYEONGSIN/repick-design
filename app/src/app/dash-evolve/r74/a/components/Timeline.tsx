@@ -13,7 +13,7 @@ import {
   type Granularity,
 } from "../lib/data";
 import { formatCurrency } from "../lib/format";
-import { PacingBadge, StatusBadge } from "./Badge";
+import { PacingBadge } from "./Badge";
 
 const ACCENT = "#F97316";
 const ROW_HEIGHT_PX = 80;
@@ -210,7 +210,7 @@ export function Timeline({
                                 <Pin className="h-3 w-3 shrink-0" style={{ color: "#FDBA74" }} aria-hidden="true" />
                               ) : (
                                 <PinOff
-                                  className="h-3 w-3 shrink-0 text-zinc-500 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                                  className="h-3 w-3 shrink-0 text-zinc-400 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                                   aria-hidden="true"
                                 />
                               )}

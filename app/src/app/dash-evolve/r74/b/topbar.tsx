@@ -47,7 +47,7 @@ export function Topbar({
       <button
         type="button"
         onClick={onOpenPalette}
-        className={`ml-0 flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-left text-zinc-500 hover:bg-zinc-100 sm:ml-2 sm:max-w-sm ${FOCUS_RING}`}
+        className={`ml-0 flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-left text-zinc-600 hover:bg-zinc-100 sm:ml-2 sm:max-w-sm ${FOCUS_RING}`}
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate text-[13px] font-normal">Search loads, shippers, carriers…</span>
