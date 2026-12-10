@@ -94,7 +94,7 @@ export function tierForSelectionCount(count: number): BundleTier | null {
   return null;
 }
 
-export type BundleQuote = {
+export type BundleOfferQuote = {
   tier: BundleTier | null;
   combinedPriceWon: number;
   bundlePriceWon: number;
@@ -107,7 +107,7 @@ function roundDownToHundred(n: number): number {
   return Math.floor(n / 100) * 100;
 }
 
-export function quoteBundle(selected: readonly OwnListing[]): BundleQuote {
+export function quoteBundle(selected: readonly OwnListing[]): BundleOfferQuote {
   const combinedPriceWon = selected.reduce((sum, item) => sum + item.priceWon, 0);
   const tier = tierForSelectionCount(selected.length);
   if (!tier) {

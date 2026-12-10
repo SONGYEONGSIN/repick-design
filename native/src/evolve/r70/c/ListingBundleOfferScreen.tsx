@@ -40,13 +40,13 @@ import {
   quoteBundle,
   wonLabel,
   type OwnListing,
-  type BundleQuote,
+  type BundleOfferQuote,
 } from "./data";
 
 type ConfirmedBundle = {
   bundleNumber: number;
   listingNames: readonly string[];
-  quote: BundleQuote;
+  quote: BundleOfferQuote;
 };
 
 export function ListingBundleOfferScreen() {
