@@ -57,6 +57,7 @@ export default function Topbar({ onOpenMobileNav, onOpenPalette, onNewExperiment
         <button
           type="button"
           onClick={onNewExperiment}
+          aria-label="New experiment"
           className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-indigo-600"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />

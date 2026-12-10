@@ -30,7 +30,7 @@ export const PinnedCard = forwardRef<HTMLButtonElement, { flight: Flight | null;
 
         {!flight ? (
           <p className="mt-4 text-sm font-normal text-zinc-400">
-            Click a flight bar on the schedule, or a flight's pin icon in the table, to keep its detail here.
+            Click a flight bar on the schedule, or a flight&rsquo;s pin icon in the table, to keep its detail here.
           </p>
         ) : (
           <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
