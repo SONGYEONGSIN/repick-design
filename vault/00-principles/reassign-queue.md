@@ -14,7 +14,14 @@
 
 ## 대기 중
 
-(현재 대기 중 항목 없음 — 28번은 2026-12-05 `auto-dash-r72/a`로 소진되어 아래 아카이브로 이동했다.)
+### 29. `auto-dash-r74/c` — "Delta" A/B experiment readout console, split/dual-comparison macro skeleton, light/indigo/no-display-face (target: dash)
+
+- **탈락 사유**: 1차 하드게이트 `a11y` 실패 2건(`button-name` 아이콘 CTA 무이름, `label-content-name-mismatch` 계정메뉴 버튼) — 1-fix에서 `button-name`은 해소됐으나 `label-content-name-mismatch`는 **잘못된 메커니즘으로 "해소"를 시도해 재게이트 동일 실패**: designer가 가시 텍스트 `"MR"`을 `<span aria-hidden="true">MR</span>`으로 감싸 접근성 트리에서 숨기는 방식을 택했으나, axe의 `label-content-name-mismatch`는 **`aria-hidden` 과 무관하게 실제 렌더된(눈에 보이는) 텍스트**를 접근 가능한 이름과 대조한다 — 시각적으로는 여전히 "MR"이 보이므로 숨김 처리는 이 감사를 통과시키지 못한다. 같은 라운드의 자매 후보 2개(`auto-dash-r74/a`·`auto-dash-r74/b`)가 **정확한 반대 방향**(aria-label에 가시 텍스트를 그대로 포함시키는 방식, 예: `"MK account menu"`, `"{initials}, account menu for {name}"`)으로 **독립적으로 같은 1-fix 라운드에서 성공**해 메커니즘이 실증됐다.
+- **배정문에 명시할 지시**: 계정메뉴 버튼의 `aria-label`을 `aria-hidden`으로 시각 텍스트를 숨기는 방식이 아니라, **가시 텍스트("MR" 또는 해당 이니셜)를 aria-label 문자열에 그대로 포함**시키는 방식으로 교체한다(예: `aria-label="MR, account menu"`). `aria-hidden`은 제거하거나 유지해도 무방하나(접근성 트리 노출 여부와 이 감사는 무관하다는 것이 이번 라운드의 실측), 핵심은 **aria-label이 가시 텍스트의 부분 문자열을 포함하는가**뿐이다.
+- 등재: 2026-12-10 · 출처 `vault/20-generations/2026-12-10-auto-dash-r74/SCORES.md`(candidate c 절)·`candidates/c.md`·소스 `app/src/app/dash-evolve/r74/c/` · 오케스트레이터 직접 진단(Lighthouse axe 리포트 노드 비교 + 자매 후보 2개와의 대조)
+
+> **같은 라운드에서 candidate a("Flightline", Gantt/timeline 미디어-플라이팅 콘솔, dark/orange/wide)도 동시에 탈락했으나 큐에 등재하지 않았다** — 1-fix가 `useMemo` 제거로 `react-hooks/refs` 린트를 해소하려 했으나 **같은 규칙·같은 지점에서 재게이트 동일 실패**(오케스트레이터 직접 특정: 원인은 메모이제이션이 아니라 `scrollTo`(ref를 읽는 콜백)를 클로저로 감싼 뒤 렌더 중 호출되는 별도 팩토리 함수 `buildNavItems`에 인자로 넘기는 **그 간접 호출 자체**다 — 그 함수가 콜백을 즉시 호출하지 않고 저장만 해도 린터는 정적으로 구분하지 못한다). 단일 디펙트·단일 지점이라 등재 자격은 있으나(이 교훈을 아래 LEARN delta로 별도 적재), 29번이 더 단순하고 같은 라운드 내 실증된 반대 사례가 있어 **먼저 배정**했다 — 큐 규약상 한 라운드 1개 한도. 소스·컨셉은 `app/src/app/dash-evolve/r74/a/`·`candidates/a.md`에 보존.
+> **candidate b("Portline", 적재 배차 데이터그리드, light/green/grotesk)도 동시에 탈락했다** — **복합 실패**(`sweep` table-overflow 1264~1366px 4건 중 1건만 소폭 축소되고 나머지 불변 + `focus` 무표시 60건이 1-fix 후 **원래 대상(체크박스·확장 버튼)에서 전체 페이지의 모든 인터랙티브 요소로 확대**)라 "가장 단일하게 진단되는" 기준에 못 미친다 — 등재하지 않는다. 소스·컨셉은 `app/src/app/dash-evolve/r74/b/`·`candidates/b.md`에 보존.
 
 > **같은 라운드(r71)에서 candidate a("Tern", trust & safety 에스컬레이션 피드, feed-centric, light/teal/wide)도 동시에 탈락했으나 큐에 등재하지 않았다** — 사유가 1-fix로 완전히 해소되지 않았다: a11y 100→88(1차)→96(1-fix 후, 재게이트 재실패)로, `aria-hidden-focus`는 해소됐으나 `color-contrast`·`label-content-name-mismatch` **최소 2건이 잔존**(원인 미특정 — 1-fix가 특정 엘리먼트를 고쳤다고 보고했으나 재측정에서 동일 감사가 그대로 재현되어, 수정자가 지목한 지점이 실제 위반 지점이 아니었거나 다른 위반이 추가로 남아있다). 2건 이상 겹친 복합 실패라 "가장 단일하게 진단되는" 기준(위 `auto-dash-r55`·`r67` 선례와 동일 처리)에 못 미친다. 소스·컨셉은 `app/src/app/dash-evolve/r71/a/`·`candidates/a.md`에 보존되어 있어 이후 Bash/게이트 접근이 있는 라운드가 Lighthouse axe 리포트를 직접 열어 어떤 엘리먼트가 걸리는지 특정할 수 있다.
 
