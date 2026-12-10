@@ -118,15 +118,14 @@ export default function Page() {
     el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }, []);
 
-  const navItems = useMemo(
-    () =>
-      buildNavItems({
-        onOverview: () => scrollTo("overview", "top"),
-        onSchedule: () => scrollTo("schedule", "schedule"),
-        onTable: () => scrollTo("flights", "table"),
-      }),
-    [scrollTo]
-  );
+  // Built inline (not memoized) on every render — a plain object literal is
+  // cheap enough, and it sidesteps any question of when the ref reads inside
+  // `scrollTo`'s closures are allowed to happen relative to a memo factory.
+  const navItems = buildNavItems({
+    onOverview: () => scrollTo("overview", "top"),
+    onSchedule: () => scrollTo("schedule", "schedule"),
+    onTable: () => scrollTo("flights", "table"),
+  });
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {

@@ -108,7 +108,7 @@ export default function Topbar({ onOpenMobileNav, onOpenPalette, onNewExperiment
             aria-label="Account menu"
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-xs font-bold text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-indigo-600"
           >
-            MR
+            <span aria-hidden="true">MR</span>
           </button>
           {avatarOpen && (
             <>

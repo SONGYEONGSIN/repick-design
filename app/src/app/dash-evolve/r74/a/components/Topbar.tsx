@@ -125,7 +125,7 @@ function AvatarMenu({
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Account menu, ${CURRENT_USER.name}`}
+        aria-label={`${CURRENT_USER.initials}, account menu for ${CURRENT_USER.name}`}
         onClick={() => setOpen((v) => !v)}
         className="flex h-11 w-11 items-center justify-center rounded-full text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
         style={{ backgroundColor: ACCENT, color: "#1c0a00", outlineColor: ACCENT }}
@@ -227,6 +227,7 @@ export function Topbar({
         <button
           type="button"
           aria-pressed={draftAdded}
+          aria-label={draftAdded ? "Remove draft flight" : "New flight"}
           onClick={onToggleDraft}
           className="flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{ backgroundColor: ACCENT, color: "#1c0a00", outlineColor: ACCENT }}
