@@ -14,11 +14,7 @@
 
 ## 대기 중
 
-### 29. `auto-dash-r74/c` — "Delta" A/B experiment readout console, split/dual-comparison macro skeleton, light/indigo/no-display-face (target: dash)
-
-- **탈락 사유**: 1차 하드게이트 `a11y` 실패 2건(`button-name` 아이콘 CTA 무이름, `label-content-name-mismatch` 계정메뉴 버튼) — 1-fix에서 `button-name`은 해소됐으나 `label-content-name-mismatch`는 **잘못된 메커니즘으로 "해소"를 시도해 재게이트 동일 실패**: designer가 가시 텍스트 `"MR"`을 `<span aria-hidden="true">MR</span>`으로 감싸 접근성 트리에서 숨기는 방식을 택했으나, axe의 `label-content-name-mismatch`는 **`aria-hidden` 과 무관하게 실제 렌더된(눈에 보이는) 텍스트**를 접근 가능한 이름과 대조한다 — 시각적으로는 여전히 "MR"이 보이므로 숨김 처리는 이 감사를 통과시키지 못한다. 같은 라운드의 자매 후보 2개(`auto-dash-r74/a`·`auto-dash-r74/b`)가 **정확한 반대 방향**(aria-label에 가시 텍스트를 그대로 포함시키는 방식, 예: `"MK account menu"`, `"{initials}, account menu for {name}"`)으로 **독립적으로 같은 1-fix 라운드에서 성공**해 메커니즘이 실증됐다.
-- **배정문에 명시할 지시**: 계정메뉴 버튼의 `aria-label`을 `aria-hidden`으로 시각 텍스트를 숨기는 방식이 아니라, **가시 텍스트("MR" 또는 해당 이니셜)를 aria-label 문자열에 그대로 포함**시키는 방식으로 교체한다(예: `aria-label="MR, account menu"`). `aria-hidden`은 제거하거나 유지해도 무방하나(접근성 트리 노출 여부와 이 감사는 무관하다는 것이 이번 라운드의 실측), 핵심은 **aria-label이 가시 텍스트의 부분 문자열을 포함하는가**뿐이다.
-- 등재: 2026-12-10 · 출처 `vault/20-generations/2026-12-10-auto-dash-r74/SCORES.md`(candidate c 절)·`candidates/c.md`·소스 `app/src/app/dash-evolve/r74/c/` · 오케스트레이터 직접 진단(Lighthouse axe 리포트 노드 비교 + 자매 후보 2개와의 대조)
+(29번은 2026-12-11 `auto-dash-r75/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
 
 > **같은 라운드에서 candidate a("Flightline", Gantt/timeline 미디어-플라이팅 콘솔, dark/orange/wide)도 동시에 탈락했으나 큐에 등재하지 않았다** — 1-fix가 `useMemo` 제거로 `react-hooks/refs` 린트를 해소하려 했으나 **같은 규칙·같은 지점에서 재게이트 동일 실패**(오케스트레이터 직접 특정: 원인은 메모이제이션이 아니라 `scrollTo`(ref를 읽는 콜백)를 클로저로 감싼 뒤 렌더 중 호출되는 별도 팩토리 함수 `buildNavItems`에 인자로 넘기는 **그 간접 호출 자체**다 — 그 함수가 콜백을 즉시 호출하지 않고 저장만 해도 린터는 정적으로 구분하지 못한다). 단일 디펙트·단일 지점이라 등재 자격은 있으나(이 교훈을 아래 LEARN delta로 별도 적재), 29번이 더 단순하고 같은 라운드 내 실증된 반대 사례가 있어 **먼저 배정**했다 — 큐 규약상 한 라운드 1개 한도. 소스·컨셉은 `app/src/app/dash-evolve/r74/a/`·`candidates/a.md`에 보존.
 > **candidate b("Portline", 적재 배차 데이터그리드, light/green/grotesk)도 동시에 탈락했다** — **복합 실패**(`sweep` table-overflow 1264~1366px 4건 중 1건만 소폭 축소되고 나머지 불변 + `focus` 무표시 60건이 1-fix 후 **원래 대상(체크박스·확장 버튼)에서 전체 페이지의 모든 인터랙티브 요소로 확대**)라 "가장 단일하게 진단되는" 기준에 못 미친다 — 등재하지 않는다. 소스·컨셉은 `app/src/app/dash-evolve/r74/b/`·`candidates/b.md`에 보존.
@@ -36,6 +32,15 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 29. `auto-dash-r74/c` — "Delta" A/B experiment readout console, split/dual-comparison macro skeleton, light/indigo/no-display-face (target: dash)
+
+- **탈락 사유(원 등재)**: 1차 하드게이트 `a11y` 실패 2건(`button-name` 아이콘 CTA 무이름, `label-content-name-mismatch` 계정메뉴 버튼) — 1-fix에서 `button-name`은 해소됐으나 `label-content-name-mismatch`는 **잘못된 메커니즘으로 "해소"를 시도해 재게이트 동일 실패**: designer가 가시 텍스트 `"MR"`을 `<span aria-hidden="true">MR</span>`으로 감싸 접근성 트리에서 숨기는 방식을 택했으나, axe의 `label-content-name-mismatch`는 **`aria-hidden` 과 무관하게 실제 렌더된(눈에 보이는) 텍스트**를 접근 가능한 이름과 대조한다 — 시각적으로는 여전히 "MR"이 보이므로 숨김 처리는 이 감사를 통과시키지 못한다. 같은 라운드의 자매 후보 2개(`auto-dash-r74/a`·`auto-dash-r74/b`)가 **정확한 반대 방향**(aria-label에 가시 텍스트를 그대로 포함시키는 방식, 예: `"MK account menu"`, `"{initials}, account menu for {name}"`)으로 **독립적으로 같은 1-fix 라운드에서 성공**해 메커니즘이 실증됐다.
+- **배정문에 명시한 지시**: 계정메뉴 버튼의 `aria-label`을 `aria-hidden`으로 시각 텍스트를 숨기는 방식이 아니라, **가시 텍스트("MR" 또는 해당 이니셜)를 aria-label 문자열에 그대로 포함**시키는 방식으로 교체한다(예: `aria-label="MR, account menu"`). `aria-hidden`은 제거하거나 유지해도 무방.
+- **소진 결과 (2026-12-11, `auto-dash-r75/a`, 동일명 "Delta")**: 지시대로 `aria-label="MR, account menu for Mina Reyes"`로 교체(가시 텍스트 부분 문자열 포함) + `aria-hidden` 제거. **1차 게이트부터 클린 통과**(a11y 100, 1-fix 불요) — 재배정 사유가 완전히 해소됐다. 디자이너가 같은 결함 클래스의 두 번째 인스턴스(실험 로그 테이블의 행-선택 버튼 안에 중첩된 `aria-hidden` 이니셜 배지)도 스스로 찾아 선제 수정했다.
+- **라운드 결과**: 하드게이트는 전원 생존(a/b/c 모두 a11y 100)했고, 판정은 **3파전 완전 동률**(렌즈1→c, 렌즈2→b, 렌즈3→a)로 갈렸다. [[curation-criteria]] tie-break 예외(archetype 렌즈가 brief 렌즈의 1위를 최하위로 명시 판정 — 렌즈3이 c를 3위/최하위에 둠)가 걸려, c를 제외하고 brief 렌즈(렌즈1)의 나머지 선호를 재적용해 **b("Harbor")가 최종 승자**가 됐다. a는 재배정 사유를 완전히 해소했고 렌즈1(브리프 준수)의 1위 표까지 받았지만, 최종 집계에서는 승격되지 않았다 — **규칙 위반이 아니라 판정 경쟁에서 진 것**이라 다시 큐에 넣지 않는다(이 큐는 형태가 아니라 규칙 위반으로 탈락한 것만 담는다).
+- **형태가 왜 살아 있었나**: split/dual-comparison A/B 리드아웃은 이 레포의 명명된 매크로 버킷(마스터-디테일·3페인 마켓·피드중심·캘린더/보드·히어로+단일시각화) 밖에 있는 형태라고 렌즈3이 확인했다 — 순수 접근성 구현 실수였을 뿐, 폼 자체의 결함이 전혀 아니었다는 판단이 이번에도 확증됐다.
+- 등재: 2026-12-10 · 소진: 2026-12-11 · 출처(원 등재) `vault/20-generations/2026-12-10-auto-dash-r74/SCORES.md`(candidate c 절)·`candidates/c.md`·소스 `app/src/app/dash-evolve/r74/c/` · 출처(소진) `vault/20-generations/2026-12-11-auto-dash-r75/DECISION.md`·`SCORES.md`·소스 `app/src/app/dash-evolve/r75/a/`
 
 ### 28. `auto-dash-r71/b` — "Pathlight" PLG 전환 퍼널 콘솔, hero+단일 funnel 시각화, dark/amber/grotesk (target: dash)
 

@@ -103,4 +103,7 @@ reasonable `img`-role element).
 
 3/3 candidates survive the hard gate (a11y 100/100/100, perf 88/98/95). a needed no 1-fix
 (reassignment resolved cleanly on the first attempt); b and c each used their one 1-fix.
-Proceeding to §4 JUDGE.
+
+**§4 JUDGE result** (see DECISION.md for full transcripts): complete 3-way tie (lens1→c,
+lens2→b, lens3→a). Resolved via curation-criteria's tie-break exception (lens3 ranked lens1's
+pick, c, dead last) → **winner: b ("Harbor")**.
