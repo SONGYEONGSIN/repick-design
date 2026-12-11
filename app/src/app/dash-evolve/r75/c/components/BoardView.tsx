@@ -46,7 +46,7 @@ export function BoardView({
               </button>
             </div>
 
-            <div className="flex min-w-0 flex-col gap-2 overflow-y-auto pr-0.5" style={{ maxHeight: 460 }}>
+            <div className="flex min-w-0 max-h-[460px] flex-col gap-2 overflow-y-auto pr-0.5">
               {columnItems.length === 0 && (
                 <p className="flex items-center gap-1.5 px-1.5 py-2 text-xs font-normal text-zinc-500">
                   <CircleDashed aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />

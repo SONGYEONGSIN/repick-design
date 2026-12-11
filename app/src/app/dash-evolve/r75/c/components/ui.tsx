@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DISCIPLINE_META, STATUS_META, type Discipline, type Status } from "../lib/data";
+import { STATUS_META, type Status } from "../lib/data";
 
 /**
  * Font-weight budget for this whole route, held to exactly three rendered weights: 400 (body copy,
@@ -15,21 +15,12 @@ import { DISCIPLINE_META, STATUS_META, type Discipline, type Status } from "../l
  * non-text minimum, so it stays visible on every one of the calendar's small day-cell buttons too.
  */
 export const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400";
-export const FOCUS_INSET = "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400";
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`min-w-0 rounded-2xl border border-white/10 bg-zinc-900 ${className}`}>{children}</div>;
-}
-
-export function DisciplineTag({ discipline, count }: { discipline: Discipline; count?: number }) {
-  const meta = DISCIPLINE_META[discipline];
-  return (
-    <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-normal text-zinc-300">
-      <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`} />
-      <span className="truncate">{meta.label}</span>
-      {count !== undefined && <span className="shrink-0 tabular-nums text-zinc-500">{count}</span>}
-    </span>
-  );
+/** The one card shell on this route: same radius, border and surface everywhere it's used (the
+ *  calendar/board hero, the detail panel, the rollup strip), with a consistent default padding
+ *  that a caller can still override via `className` when a specific section needs none. */
+export function Card({ children, className = "", padded = true }: { children: ReactNode; className?: string; padded?: boolean }) {
+  return <div className={`min-w-0 rounded-2xl border border-white/10 bg-zinc-900 ${padded ? "p-3 sm:p-4" : ""} ${className}`}>{children}</div>;
 }
 
 export function StatusBadge({ status }: { status: Status }) {
@@ -41,14 +32,20 @@ export function StatusBadge({ status }: { status: Status }) {
   );
 }
 
+/**
+ * Not `aria-hidden` — in `BoardView` and `DetailPanel`'s day list this is the only on-screen trace
+ * of who a deliverable is assigned to, so its `aria-label` (which the accessible-name computation
+ * for an enclosing `<button>` pulls in from a labelled descendant) is the one place that information
+ * reaches screen readers. The two-letter initials stay visible-but-decorative inside it.
+ */
 export function InitialsBadge({ initials, title }: { initials: string; title: string }) {
   return (
     <span
-      aria-hidden="true"
+      aria-label={`Assigned to ${title}`}
       title={title}
       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[10px] font-medium text-zinc-300"
     >
-      {initials}
+      <span aria-hidden="true">{initials}</span>
     </span>
   );
 }

@@ -27,7 +27,7 @@ import { RollupStrip } from "./components/RollupStrip";
 import { CalendarView } from "./components/CalendarView";
 import { BoardView } from "./components/BoardView";
 import { DetailPanel, type Selection } from "./components/DetailPanel";
-import { SegmentedControl } from "./components/ui";
+import { Card, SegmentedControl } from "./components/ui";
 import {
   ANCHOR_DATE,
   BASE_ITEMS,
@@ -177,7 +177,7 @@ export default function Page() {
               <h2 id="hero-heading" className="mb-3 text-sm font-semibold text-zinc-50">
                 {view === "calendar" ? `${MONTH_LABEL} calendar` : "Delivery board"}
               </h2>
-              <div className="min-w-0 rounded-2xl border border-white/10 bg-zinc-900 p-3 sm:p-4">
+              <Card>
                 {view === "calendar" ? (
                   <CalendarView
                     items={visibleItems}
@@ -195,16 +195,16 @@ export default function Page() {
                     onHoverStatus={setHoveredStatus}
                   />
                 )}
-              </div>
+              </Card>
             </section>
 
             <section aria-labelledby="detail-heading" className="min-w-0 lg:col-span-4">
               <h2 id="detail-heading" className="mb-3 text-sm font-semibold text-zinc-50">
                 Deliverable detail
               </h2>
-              <div className="min-w-0 rounded-2xl border border-white/10 bg-zinc-900 p-4 lg:sticky lg:top-24">
+              <Card className="lg:sticky lg:top-24">
                 <DetailPanel selection={selection} visibleItems={visibleItems} allItems={allItems} />
-              </div>
+              </Card>
             </section>
           </div>
         </main>

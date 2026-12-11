@@ -109,6 +109,13 @@ export function Workspace() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-zinc-950 text-zinc-50">
+      <a
+        href="#main-content"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-lg focus-visible:bg-zinc-900 focus-visible:px-4 focus-visible:py-2 focus-visible:text-[13px] focus-visible:font-medium focus-visible:text-zinc-50 focus-visible:shadow-[0_0_0_2px_#09090b,0_0_0_4px_#34d399]"
+      >
+        Skip to ticket inbox
+      </a>
+
       <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-white/10">
         <Sidebar onNavigate={handleNavigate} />
       </div>
@@ -145,7 +152,7 @@ export function Workspace() {
           onNewTicket={() => setNavMessage("Creating tickets isn't available in this preview.")}
         />
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div id="main-content" className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="shrink-0 border-b border-white/10 px-4 py-4 sm:px-6">
             <div className="flex items-center gap-2">
               <Inbox className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />

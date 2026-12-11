@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Search, Plus, Bell, Menu } from "lucide-react";
 import { TICKETS } from "./data";
 import { FOCUS_RING } from "./ui";
@@ -32,7 +32,7 @@ export function Topbar({
 }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const hasAlerts = useMemo(() => NOTIFICATIONS.length > 0, []);
+  const hasAlerts = NOTIFICATIONS.length > 0;
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-white/10 bg-zinc-950 px-4 sm:px-6">
@@ -61,7 +61,7 @@ export function Topbar({
         <button
           type="button"
           onClick={onNewTicket}
-          className={`flex h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-emerald-600 ${FOCUS_RING}`}
+          className={`flex h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-emerald-800 ${FOCUS_RING}`}
         >
           <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sr-only sm:not-sr-only">New ticket</span>

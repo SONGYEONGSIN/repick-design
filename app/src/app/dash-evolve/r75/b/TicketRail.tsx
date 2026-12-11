@@ -97,10 +97,9 @@ export function TicketRail({
                   type="button"
                   aria-current={active ? "true" : undefined}
                   onClick={() => onSelect(t.id)}
-                  className={`block w-full min-w-0 px-4 py-3 pr-10 text-left transition-colors ${FOCUS_RING} ${
-                    active ? "bg-emerald-500/10" : "hover:bg-white/5"
+                  className={`block w-full min-w-0 border-l-2 px-[14px] py-3 pr-10 text-left transition-colors ${FOCUS_RING} ${
+                    active ? "border-emerald-400 bg-emerald-500/10" : "border-transparent hover:bg-white/5"
                   }`}
-                  style={active ? { boxShadow: "inset 2px 0 0 0 #34d399" } : undefined}
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-zinc-50">{t.subject}</span>
