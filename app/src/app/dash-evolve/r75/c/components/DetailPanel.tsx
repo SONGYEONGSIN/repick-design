@@ -101,27 +101,27 @@ export function DetailPanel({
 
       <dl className="grid min-w-0 grid-cols-2 gap-3">
         <div className="min-w-0">
-          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-500">Discipline</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-400">Discipline</dt>
           <dd className="mt-1 flex min-w-0 items-center gap-1.5 text-sm font-normal text-zinc-200">
             <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${discMeta.dotClass}`} />
             <span className="truncate">{discMeta.label}</span>
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-500">Status</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-400">Status</dt>
           <dd className="mt-1">
             <StatusBadge status={item.status} />
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-500">Due</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-400">Due</dt>
           <dd className="mt-1 flex min-w-0 items-center gap-1.5 whitespace-nowrap text-sm font-normal text-zinc-200">
-            <CalendarCheck2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+            <CalendarCheck2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
             {fmtDateShort(item.dueDate)}
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-500">Est. hours</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-[0.06em] text-zinc-400">Est. hours</dt>
           <dd className="mt-1 whitespace-nowrap text-sm font-normal tabular-nums text-zinc-200">{fmtHours(item.estHours)}</dd>
         </div>
       </dl>
@@ -138,7 +138,7 @@ export function DetailPanel({
           <div className="mt-2">
             <Sparkline values={load.series} height={28} />
           </div>
-          <p className="mt-1 text-[11px] font-normal text-zinc-500">Dec 5–11 load, by due date</p>
+          <p className="mt-1 text-[11px] font-normal text-zinc-400">Dec 5–11 load, by due date</p>
         </div>
       )}
     </div>

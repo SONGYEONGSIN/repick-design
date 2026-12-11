@@ -41,6 +41,7 @@ export function StatusBadge({ status }: { status: Status }) {
 export function InitialsBadge({ initials, title }: { initials: string; title: string }) {
   return (
     <span
+      role="img"
       aria-label={`Assigned to ${title}`}
       title={title}
       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[10px] font-medium text-zinc-300"

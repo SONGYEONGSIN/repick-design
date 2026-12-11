@@ -40,7 +40,7 @@ export function BoardView({
                 onFocus={() => onHoverStatus(status)}
                 onBlur={() => onHoverStatus(null)}
                 aria-label={`${columnItems.length} deliverables in ${meta.label} — highlight this column's total in the rollup strip above`}
-                className={`${FOCUS} shrink-0 rounded-md px-1.5 py-0.5 tabular-nums text-xs font-normal text-zinc-500 hover:text-zinc-300`}
+                className={`${FOCUS} shrink-0 rounded-md px-1.5 py-0.5 tabular-nums text-xs font-normal text-zinc-400 hover:text-zinc-300`}
               >
                 {columnItems.length}
               </button>
@@ -48,7 +48,7 @@ export function BoardView({
 
             <div className="flex min-w-0 max-h-[460px] flex-col gap-2 overflow-y-auto pr-0.5">
               {columnItems.length === 0 && (
-                <p className="flex items-center gap-1.5 px-1.5 py-2 text-xs font-normal text-zinc-500">
+                <p className="flex items-center gap-1.5 px-1.5 py-2 text-xs font-normal text-zinc-400">
                   <CircleDashed aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                   No deliverables
                 </p>
@@ -75,7 +75,7 @@ export function BoardView({
                         <span className="truncate text-[11px] font-normal text-zinc-400">{discMeta.label}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1.5">
-                        <span className="whitespace-nowrap text-[11px] font-normal tabular-nums text-zinc-500">{fmtDateShort(item.dueDate)}</span>
+                        <span className="whitespace-nowrap text-[11px] font-normal tabular-nums text-zinc-400">{fmtDateShort(item.dueDate)}</span>
                         {assignee && <InitialsBadge initials={assignee.initials} title={assignee.name} />}
                       </span>
                     </span>

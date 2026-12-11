@@ -130,7 +130,7 @@ export function CalendarView({
                       <span className="min-w-0 truncate text-[10px] font-normal leading-none text-zinc-300">{it.title}</span>
                     </span>
                   ))}
-                  {extra > 0 && <span className="px-1 text-[10px] font-normal leading-none text-zinc-500">+{extra} more</span>}
+                  {extra > 0 && <span className="px-1 text-[10px] font-normal leading-none text-zinc-400">+{extra} more</span>}
                 </span>
               </button>
             );
@@ -167,7 +167,7 @@ export function CalendarView({
                 <span className="min-w-0 flex-1">
                   <span className="sr-only">{cellAriaLabel(date, day, dayItems, isToday)}</span>
                   <span aria-hidden="true" className="flex min-w-0 flex-col gap-1">
-                    {dayItems.length === 0 && <span className="text-xs font-normal text-zinc-500">No deliverables</span>}
+                    {dayItems.length === 0 && <span className="text-xs font-normal text-zinc-400">No deliverables</span>}
                     {dayItems.map((it) => (
                       <span key={it.id} className="flex min-w-0 items-center gap-1.5">
                         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DISCIPLINE_META[it.discipline].dotClass}`} />

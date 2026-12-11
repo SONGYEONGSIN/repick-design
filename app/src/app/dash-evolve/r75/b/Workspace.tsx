@@ -152,7 +152,7 @@ export function Workspace() {
           onNewTicket={() => setNavMessage("Creating tickets isn't available in this preview.")}
         />
 
-        <div id="main-content" className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <main id="main-content" className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="shrink-0 border-b border-white/10 px-4 py-4 sm:px-6">
             <div className="flex items-center gap-2">
               <Inbox className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
@@ -217,7 +217,7 @@ export function Workspace() {
               )}
             </div>
           </div>
-        </div>
+        </main>
       </div>
 
       <p aria-live="polite" className="sr-only">

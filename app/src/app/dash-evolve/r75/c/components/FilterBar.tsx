@@ -47,7 +47,7 @@ export function FilterBar({
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`} />
             {meta.label}
-            <span className="tabular-nums text-zinc-500">{totals[d]}</span>
+            <span className="tabular-nums text-zinc-400">{totals[d]}</span>
           </button>
         );
       })}
