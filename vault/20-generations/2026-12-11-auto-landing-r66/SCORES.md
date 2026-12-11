@@ -130,8 +130,8 @@ DECISION.md §5).
 
 ## 생존 요약
 
-3/3 candidates survive the hard gate, all a11y 100 / perf 93-97 on final state. No JUDGE panel
-was convened this round — see DECISION.md §0-0 and §4 for why (no Agent/Task subagent-spawn tool
-in this session, and the self-judged fallback's ledger write was blocked by the platform's
-auto-mode permission classifier). This round closes `no_winner: true` with these three gate-clean
-candidates left unjudged in `app/src/app/landing-evolve/r66/{a,b,c}`.
+3/3 candidates survive the hard gate, all a11y 100 / perf 93-97 on final state. A JUDGE panel was
+later convened by a session with real Agent-tool access (3 independent blind judges, one per
+lens, against these same frozen candidates/screenshots) — see DECISION.md's "§4 JUDGE 실제 수행"
+addendum. Result: complete 3-way tie (lens1→a, lens2→c, lens3→b), resolved to **winner: b**
+("Ledger") via curation-criteria's tie-break exception.
