@@ -52,7 +52,6 @@ export default function CompareTable({ selected, bestPick, onRemove }: CompareTa
     window.addEventListener("resize", updateFade);
     return () => window.removeEventListener("resize", updateFade);
     // selected.length changes column count, which can change overflow state.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected.length]);
 
   if (selected.length === 0) {
