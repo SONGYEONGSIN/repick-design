@@ -323,8 +323,8 @@ export default function Page() {
                         <div className="flex flex-col items-start gap-2 rounded-lg border border-dashed border-zinc-300 px-4 py-8 text-center">
                           <Bookmark className="h-5 w-5 text-zinc-400" aria-hidden="true" />
                           <p className="text-sm font-normal text-zinc-500">
-                            No saved searches yet. Use "New saved search" in the top bar to save the
-                            current query.
+                            No saved searches yet. Use &ldquo;New saved search&rdquo; in the top bar to
+                            save the current query.
                           </p>
                         </div>
                       ) : (
@@ -389,7 +389,7 @@ export default function Page() {
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
               <SquareTerminal className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="text-lg font-semibold text-zinc-900">You're signed out</h2>
+            <h2 className="text-lg font-semibold text-zinc-900">You&apos;re signed out</h2>
             <p className="text-sm font-normal text-zinc-500">
               This is a prototype sign-out — no session was actually ended.
             </p>

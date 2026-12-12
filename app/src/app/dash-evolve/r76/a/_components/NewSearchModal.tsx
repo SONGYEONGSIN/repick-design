@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { FilterToken } from "../lib/filters";
 
+/**
+ * Thin mount gate: `NewSearchModalContent` only ever mounts while `open` is true, so its `name`
+ * field starts fresh (its `useState` initial value) on every open with no reset effect needed.
+ */
 export function NewSearchModal({
   open,
   tokens,
@@ -15,21 +19,31 @@ export function NewSearchModal({
   onClose: () => void;
   onSave: (name: string) => void;
 }) {
+  if (!open) return null;
+  return <NewSearchModalContent tokens={tokens} onClose={onClose} onSave={onSave} />;
+}
+
+function NewSearchModalContent({
+  tokens,
+  onClose,
+  onSave,
+}: {
+  tokens: FilterToken[];
+  onClose: () => void;
+  onSave: (name: string) => void;
+}) {
   const [name, setName] = useState("Untitled search");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (open) {
-      setName("Untitled search");
-      const id = window.setTimeout(() => {
-        inputRef.current?.focus();
-        inputRef.current?.select();
-      }, 0);
-      return () => window.clearTimeout(id);
-    }
-  }, [open]);
-
-  if (!open) return null;
+    // This instance only ever mounts once, right when the dialog opens, so a plain mount effect
+    // (no `open`-keyed reset) is enough to focus and preselect the name field.
+    const id = window.setTimeout(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   return (
     <div

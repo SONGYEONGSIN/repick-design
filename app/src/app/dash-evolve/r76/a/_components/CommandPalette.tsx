@@ -32,6 +32,12 @@ const ACTIONS: PaletteAction[] = [
   { id: "view-error-rate", kind: "view", view: "errorRate", label: "Switch chart to Error rate view", icon: BarChart3 },
 ];
 
+/**
+ * Thin mount gate: the palette's state (query, selection) lives in `CommandPaletteContent`, which
+ * is only ever mounted while `open` is true. That gives each opening a fresh component instance
+ * with fresh `useState` initial values, so there is no need to reset state from an effect keyed
+ * on `open` (the `react-hooks/set-state-in-effect` pattern this replaces).
+ */
 export function CommandPalette({
   open,
   onClose,
@@ -41,8 +47,19 @@ export function CommandPalette({
   onClose: () => void;
   onAction: (action: PaletteAction) => void;
 }) {
+  if (!open) return null;
+  return <CommandPaletteContent onClose={onClose} onAction={onAction} />;
+}
+
+function CommandPaletteContent({
+  onClose,
+  onAction,
+}: {
+  onClose: () => void;
+  onAction: (action: PaletteAction) => void;
+}) {
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndexRaw, setSelectedIndexRaw] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -52,21 +69,16 @@ export function CommandPalette({
     return ACTIONS.filter((a) => a.label.toLowerCase().includes(q));
   }, [query]);
 
-  useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      // Focus the search field as soon as the palette mounts.
-      const id = window.setTimeout(() => inputRef.current?.focus(), 0);
-      return () => window.clearTimeout(id);
-    }
-  }, [open]);
+  // Derived at render time rather than reset via an effect when `query` changes: clamping here
+  // means a stale index from a longer result list is never used to read out of bounds.
+  const activeIndex = Math.min(selectedIndexRaw, Math.max(results.length - 1, 0));
 
   useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  if (!open) return null;
+    // Focus the search field as soon as the palette mounts (this instance only ever mounts once,
+    // right when the palette opens, so no `open`-keyed reset logic is needed here).
+    const id = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   function selectAction(a: PaletteAction) {
     onAction(a);
@@ -80,12 +92,12 @@ export function CommandPalette({
     }
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => Math.min(i + 1, Math.max(results.length - 1, 0)));
+      setSelectedIndexRaw(Math.min(activeIndex + 1, Math.max(results.length - 1, 0)));
       return;
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((i) => Math.max(i - 1, 0));
+      setSelectedIndexRaw(Math.max(activeIndex - 1, 0));
       return;
     }
     if (e.key === "Enter") {
@@ -142,7 +154,10 @@ export function CommandPalette({
             id="cmdk-input"
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndexRaw(0);
+            }}
             placeholder="Type a command…"
             className="min-w-0 flex-1 rounded text-sm font-normal text-zinc-900 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2"
           />
@@ -163,7 +178,7 @@ export function CommandPalette({
                 <li key={a.id}>
                   <button
                     type="button"
-                    onMouseEnter={() => setActiveIndex(i)}
+                    onMouseEnter={() => setSelectedIndexRaw(i)}
                     onClick={() => selectAction(a)}
                     className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-left text-sm font-normal focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 ${
                       isActive ? "bg-blue-50 text-blue-800" : "text-zinc-700 hover:bg-zinc-50"
