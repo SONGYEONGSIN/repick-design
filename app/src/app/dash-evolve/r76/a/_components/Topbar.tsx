@@ -77,7 +77,7 @@ export function Topbar({
           )}
         </button>
 
-        <div className="relative">
+        <div className="relative" onKeyDown={(e) => e.key === "Escape" && setNotifOpen(false)}>
           <button
             type="button"
             aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}
@@ -149,7 +149,7 @@ export function Topbar({
           )}
         </div>
 
-        <div className="relative">
+        <div className="relative" onKeyDown={(e) => e.key === "Escape" && setUserOpen(false)}>
           <button
             type="button"
             aria-label="Account menu"

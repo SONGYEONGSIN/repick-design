@@ -46,7 +46,7 @@ export default function Page() {
   const [workspace, setWorkspace] = useState("Production");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [tokens, setTokens] = useState<FilterToken[]>([
+  const [tokens, setTokens] = useState<FilterToken[]>(() => [
     { id: makeTokenId(), field: "level", value: "error", label: labelFor("level", "error") },
   ]);
 

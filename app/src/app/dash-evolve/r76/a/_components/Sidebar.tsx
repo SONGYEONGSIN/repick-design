@@ -57,11 +57,13 @@ export function Sidebar({
           type="button"
           aria-label="Close navigation menu"
           onClick={onCloseMobile}
+          tabIndex={-1}
           className="fixed inset-0 z-40 bg-zinc-900/40 lg:hidden"
         />
       )}
 
       <aside
+        onKeyDown={(e) => e.key === "Escape" && onCloseMobile()}
         className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-zinc-200 bg-white transition-transform duration-200 motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
@@ -89,7 +91,10 @@ export function Sidebar({
             </button>
           </div>
 
-          <div className="relative border-b border-zinc-200 px-3 py-3">
+          <div
+            className="relative border-b border-zinc-200 px-3 py-3"
+            onKeyDown={(e) => e.key === "Escape" && setWsMenuOpen(false)}
+          >
             <button
               type="button"
               onClick={() => setWsMenuOpen((v) => !v)}
@@ -162,7 +167,10 @@ export function Sidebar({
             </ul>
           </nav>
 
-          <div className="relative border-t border-zinc-200 px-3 py-3">
+          <div
+            className="relative border-t border-zinc-200 px-3 py-3"
+            onKeyDown={(e) => e.key === "Escape" && setUserMenuOpen(false)}
+          >
             <button
               type="button"
               onClick={() => setUserMenuOpen((v) => !v)}
