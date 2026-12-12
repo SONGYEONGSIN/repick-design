@@ -63,7 +63,7 @@ export function ResultsTable({ events }: { events: LogEvent[] }) {
           <col className="w-[25%] sm:w-[10.5%]" />
           <col className="w-[27%] sm:w-[9.5%]" />
           <col style={{ width: "13%" }} className="hidden sm:table-column" />
-          <col className="w-[16%] sm:w-[8%]" />
+          <col className="w-[20%] sm:w-[8%]" />
           <col style={{ width: "8.5%" }} className="hidden md:table-column" />
           <col style={{ width: "9.5%" }} className="hidden lg:table-column" />
           <col />

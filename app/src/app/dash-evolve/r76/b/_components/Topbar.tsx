@@ -63,7 +63,7 @@ export function Topbar({
           type="button"
           onClick={onNewComparison}
           aria-label="New comparison"
-          className={`${FOCUS_RING} flex h-11 items-center gap-1.5 rounded-lg bg-violet-500 px-3.5 text-sm font-medium text-white motion-safe:transition-colors motion-safe:duration-150 hover:bg-violet-400`}
+          className={`${FOCUS_RING} flex h-11 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 text-sm font-medium text-white motion-safe:transition-colors motion-safe:duration-150 hover:bg-violet-400`}
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">New comparison</span>
