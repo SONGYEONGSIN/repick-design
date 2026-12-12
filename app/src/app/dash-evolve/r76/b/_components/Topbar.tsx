@@ -62,6 +62,7 @@ export function Topbar({
         <button
           type="button"
           onClick={onNewComparison}
+          aria-label="New comparison"
           className={`${FOCUS_RING} flex h-11 items-center gap-1.5 rounded-lg bg-violet-500 px-3.5 text-sm font-medium text-white motion-safe:transition-colors motion-safe:duration-150 hover:bg-violet-400`}
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -126,12 +127,12 @@ export function Topbar({
             onClick={() => setAccountOpen((v) => !v)}
             aria-haspopup="menu"
             aria-expanded={accountOpen}
-            aria-label="Account menu"
             className={`${FOCUS_RING} flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/5`}
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-400/15 text-xs font-bold text-violet-300">
               AK
             </span>
+            <span className="sr-only">Account menu</span>
           </button>
           <Popover open={accountOpen} onClose={() => setAccountOpen(false)} anchorRef={accountRef} label="Account menu">
             <PopoverItem

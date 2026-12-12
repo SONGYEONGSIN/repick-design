@@ -90,9 +90,9 @@ export function ComparisonTable({ axes, entities }: { axes: Attribute[]; entitie
               <button
                 type="button"
                 onClick={() => toggleSort(entity.id)}
-                className={`${FOCUS_RING} ml-auto flex items-center gap-1 rounded-sm font-medium text-zinc-400 hover:text-zinc-100`}
+                className={`${FOCUS_RING} flex w-full min-w-0 items-center justify-end gap-1 rounded-sm font-medium text-zinc-400 hover:text-zinc-100`}
               >
-                {entity.shortName}
+                <span className="min-w-0 truncate">{entity.shortName}</span>
                 <SortIcon active={ariaSortFor(entity.id)} />
               </button>
             </th>

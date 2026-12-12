@@ -49,14 +49,14 @@ export function LevelBadge({ level }: { level: Level }) {
 
 export function ServiceBadge({ initials, name }: { initials: string; name: string }) {
   return (
-    <span className="inline-flex items-center gap-2 min-w-0">
+    <span className="flex w-full min-w-0 items-center gap-2">
       <span
         className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-[11px] font-medium text-zinc-700"
         aria-hidden="true"
       >
         {initials}
       </span>
-      <span className="truncate font-normal text-zinc-700">{name}</span>
+      <span className="min-w-0 flex-1 truncate font-normal text-zinc-700">{name}</span>
     </span>
   );
 }

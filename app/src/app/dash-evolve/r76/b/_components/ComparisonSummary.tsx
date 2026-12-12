@@ -81,7 +81,7 @@ export function ComparisonSummary({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${entity.accentSoftBg} text-xs font-bold ${entity.accent}`}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white"
                       aria-hidden="true"
                     >
                       {entity.initial}

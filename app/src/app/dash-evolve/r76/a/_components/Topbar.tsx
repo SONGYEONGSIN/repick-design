@@ -152,7 +152,6 @@ export function Topbar({
         <div className="relative" onKeyDown={(e) => e.key === "Escape" && setUserOpen(false)}>
           <button
             type="button"
-            aria-label="Account menu"
             aria-expanded={userOpen}
             aria-haspopup="true"
             onClick={() => setUserOpen((v) => !v)}
@@ -161,6 +160,7 @@ export function Topbar({
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-200 text-[11px] font-medium text-zinc-700">
               JK
             </span>
+            <span className="sr-only">Open account menu</span>
             <ChevronDown className="mr-1 h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           </button>
           {userOpen && (
