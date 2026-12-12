@@ -8,4 +8,3 @@ export const focusRing =
 
 export const eyebrow = "uppercase tracking-[0.28em] text-[11px] font-semibold";
 export const caption = "uppercase tracking-[0.16em] text-[10px] font-semibold";
-export const statTracking = "tracking-[0.12em] tabular-nums";

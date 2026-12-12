@@ -75,7 +75,10 @@ export default function Hero({ monthIndex, derived, onScrub }: HeroProps) {
           </p>
         </div>
 
-        <div className="mt-4">
+        {/* Fixed, real-pixel margin — not viewBox-scaled — so the price
+            label's upward overflow at the top of the chart always has room,
+            at any container width. */}
+        <div className="mt-9">
           <PriceChart index={monthIndex} />
         </div>
 

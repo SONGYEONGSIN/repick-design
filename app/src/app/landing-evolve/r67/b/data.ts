@@ -156,4 +156,3 @@ export const PRODUCTS: Product[] = [
 export const DEFAULT_SELECTED_IDS = ["lounge-chair", "dive-watch"];
 
 export const MAX_COMPARE = 4;
-export const MIN_FOR_TABLE = 2;

@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Check, ShieldCheck } from "lucide-react";
 import type { Product } from "../data";
 import { discountPercent, formatUSD } from "../lib/compare";
-import { focusRing } from "../lib/ui";
 
 interface ProductCardProps {
   product: Product;
@@ -67,7 +66,7 @@ export default function ProductCard({ product, selected, disabled, onToggle }: P
           <p className="font-normal text-xs leading-snug text-zinc-500">{product.subtitle}</p>
         </div>
 
-        <ul className="flex flex-wrap gap-1.5">
+        <ul className="flex list-none flex-wrap gap-1.5">
           {product.matchTags.slice(0, 2).map((tag) => (
             <li
               key={tag}
@@ -91,7 +90,6 @@ export default function ProductCard({ product, selected, disabled, onToggle }: P
         <label
           className={[
             "mt-1 flex items-center justify-center gap-2 rounded-sm border px-3 py-2 transition-colors",
-            focusRing,
             selected
               ? "border-amber-600 bg-amber-50 text-amber-800"
               : disabled
@@ -99,9 +97,12 @@ export default function ProductCard({ product, selected, disabled, onToggle }: P
                 : "cursor-pointer border-zinc-300 text-zinc-700 hover:border-amber-600 hover:text-amber-700",
           ].join(" ")}
         >
+          {/* The real control is this checkbox — visually hidden but focusable, so the custom
+              box below reads focus from it via the `peer` relationship rather than faking a
+              focus-visible state that native :focus-visible can't apply to an ancestor label. */}
           <input
             type="checkbox"
-            className="sr-only"
+            className="peer sr-only"
             checked={selected}
             disabled={disabled}
             onChange={() => onToggle(product.id)}
@@ -109,7 +110,8 @@ export default function ProductCard({ product, selected, disabled, onToggle }: P
           <span
             aria-hidden
             className={[
-              "flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border",
+              "flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border outline-none",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white",
               selected ? "border-amber-600 bg-amber-600" : "border-zinc-400 bg-white",
             ].join(" ")}
           >

@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Trophy, X } from "lucide-react";
 import type { Product } from "../data";
-import { bestValuePick, discountPercent, formatRating, formatUSD } from "../lib/compare";
+import { discountPercent, formatRating, formatUSD } from "../lib/compare";
 import { caption as captionClass, focusRing } from "../lib/ui";
 
 interface CompareTableProps {
   selected: Product[];
+  bestPick: Product | null;
   onRemove: (id: string) => void;
 }
 
@@ -27,11 +28,10 @@ const CORE_ROWS: RowDef[] = [
 
 const cellTransition = { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const };
 
-export default function CompareTable({ selected, onRemove }: CompareTableProps) {
+export default function CompareTable({ selected, bestPick, onRemove }: CompareTableProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState({ left: false, right: false });
   const [showDetail, setShowDetail] = useState(false);
-  const best = bestValuePick(selected);
   const prefersReducedMotion = useReducedMotion();
   const cellMotion = prefersReducedMotion
     ? { transition: { duration: 0 }, layout: false as const }
@@ -99,7 +99,7 @@ export default function CompareTable({ selected, onRemove }: CompareTableProps) 
           onScroll={updateFade}
           className="overflow-x-auto rounded-md border border-zinc-200 bg-white"
         >
-          <table className="w-full min-w-[420px] border-collapse text-left">
+          <table className="w-full border-collapse text-left">
             <caption className="sr-only relative">
               Live comparison of {selected.length} selected secondhand pieces across match
               score, condition grade, price, and price drop from retail.
@@ -120,7 +120,7 @@ export default function CompareTable({ selected, onRemove }: CompareTableProps) 
                       exit={{ opacity: 0 }}
                       className="min-w-[88px] px-2.5 py-2.5 align-top font-extrabold text-zinc-900 sm:min-w-[108px]"
                     >
-                      {best?.id === p.id && selected.length > 1 && (
+                      {bestPick?.id === p.id && selected.length > 1 && (
                         <span className="mb-1 inline-flex items-center gap-1 rounded-sm bg-amber-50 px-1.5 py-0.5 font-semibold text-[9px] uppercase tracking-[0.16em] text-amber-700">
                           <Trophy aria-hidden className="h-2.5 w-2.5" />
                           Best pick
@@ -212,37 +212,39 @@ export default function CompareTable({ selected, onRemove }: CompareTableProps) 
             className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
           >
             {selected.map((p) => (
-              <dl
+              <div
                 key={p.id}
                 className="flex flex-col gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-3"
               >
-                <dt className="font-semibold text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+                <p className="font-semibold text-[10px] uppercase tracking-[0.16em] text-zinc-600">
                   {p.name}
-                </dt>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-normal text-xs text-zinc-500">Seller</dt>
-                  <dd className="font-semibold text-xs text-zinc-700">{p.sellerName}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-normal text-xs text-zinc-500">Rating</dt>
-                  <dd className="font-semibold text-xs text-zinc-700">
-                    {formatRating(p.sellerRating)}/5 · {p.sellerReviews}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-normal text-xs text-zinc-500">Ships from</dt>
-                  <dd className="font-semibold text-xs text-zinc-700">{p.shipsFrom}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-normal text-xs text-zinc-500">Time in use</dt>
-                  <dd className="font-semibold text-xs text-zinc-700">{p.yearsInUse} yrs</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-normal text-xs text-zinc-500">Original retail</dt>
-                  <dd className="font-semibold text-xs text-zinc-700">{formatUSD(p.retailPrice)}</dd>
-                </div>
-                <p className="font-normal text-[11px] leading-snug text-zinc-500">{p.conditionNote}</p>
-              </dl>
+                </p>
+                <dl className="flex flex-col gap-1.5">
+                  <div className="flex justify-between gap-2">
+                    <dt className="font-normal text-xs text-zinc-600">Seller</dt>
+                    <dd className="font-semibold text-xs text-zinc-700">{p.sellerName}</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="font-normal text-xs text-zinc-600">Rating</dt>
+                    <dd className="font-semibold text-xs text-zinc-700">
+                      {formatRating(p.sellerRating)}/5 &middot; {p.sellerReviews}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="font-normal text-xs text-zinc-600">Ships from</dt>
+                    <dd className="font-semibold text-xs text-zinc-700">{p.shipsFrom}</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="font-normal text-xs text-zinc-600">Time in use</dt>
+                    <dd className="font-semibold text-xs text-zinc-700">{p.yearsInUse} yrs</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="font-normal text-xs text-zinc-600">Original retail</dt>
+                    <dd className="font-semibold text-xs text-zinc-700">{formatUSD(p.retailPrice)}</dd>
+                  </div>
+                </dl>
+                <p className="font-normal text-[11px] leading-snug text-zinc-600">{p.conditionNote}</p>
+              </div>
             ))}
           </motion.div>
         )}

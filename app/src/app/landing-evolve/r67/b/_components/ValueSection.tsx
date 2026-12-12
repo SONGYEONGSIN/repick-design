@@ -35,7 +35,7 @@ export default function ValueSection() {
             <Reveal key={pillar.n} delay={i * 0.08} className="relative">
               <span
                 aria-hidden
-                className="pointer-events-none absolute -top-5 left-0 font-extrabold text-5xl text-zinc-500 select-none lg:text-6xl"
+                className="pointer-events-none absolute -top-5 left-0 font-extrabold text-5xl tabular-nums tracking-[0.12em] text-zinc-500 select-none lg:text-6xl"
               >
                 {pillar.n}
               </span>

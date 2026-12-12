@@ -11,6 +11,7 @@ interface HeroProps {
   products: Product[];
   selectedIds: string[];
   selectedProducts: Product[];
+  bestPick: Product | null;
   onToggle: (id: string) => void;
   onRemove: (id: string) => void;
 }
@@ -33,7 +34,7 @@ const STEPS = [
   },
 ];
 
-export default function Hero({ products, selectedIds, selectedProducts, onToggle, onRemove }: HeroProps) {
+export default function Hero({ products, selectedIds, selectedProducts, bestPick, onToggle, onRemove }: HeroProps) {
   const atMax = selectedIds.length >= MAX_COMPARE;
 
   return (
@@ -58,12 +59,12 @@ export default function Hero({ products, selectedIds, selectedProducts, onToggle
 
           <aside className="col-span-12 rounded-md border border-zinc-200 bg-zinc-50 p-5 lg:col-span-4 lg:col-start-9">
             <p className={[eyebrow, "text-zinc-600"].join(" ")}>How the row fills in</p>
-            <ol className="mt-4 flex flex-col gap-4">
+            <ol className="mt-4 flex list-none flex-col gap-4">
               {STEPS.map((step) => (
                 <li key={step.n} className="flex gap-3">
                   <span
                     aria-hidden
-                    className="font-extrabold text-xs text-amber-700 tabular-nums"
+                    className="font-extrabold text-xs tabular-nums tracking-[0.12em] text-amber-700"
                   >
                     {step.n}
                   </span>
@@ -86,7 +87,7 @@ export default function Hero({ products, selectedIds, selectedProducts, onToggle
               {atMax && <span className="text-amber-700"> &middot; full</span>}
             </p>
           </div>
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="mt-5 grid list-none grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -106,7 +107,7 @@ export default function Hero({ products, selectedIds, selectedProducts, onToggle
             one and this recalculates immediately, nothing is pre-rendered for you.
           </p>
           <div className="mt-5">
-            <CompareTable selected={selectedProducts} onRemove={onRemove} />
+            <CompareTable selected={selectedProducts} bestPick={bestPick} onRemove={onRemove} />
           </div>
         </div>
       </div>

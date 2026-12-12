@@ -1,6 +1,4 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
+import Reveal from "./Reveal";
 
 type Quote = {
   text: string;
@@ -27,48 +25,39 @@ const QUOTES: Quote[] = [
 ];
 
 export default function SocialProof() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="proof-heading"
       className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
-      <motion.h2
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        id="proof-heading"
-        className="max-w-[38rem] text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-white lg:text-[32px]"
-      >
-        Three people who used the same handle.
-      </motion.h2>
+      <Reveal>
+        <h2
+          id="proof-heading"
+          className="max-w-[38rem] text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-white lg:text-[32px]"
+        >
+          Three people who used the same handle.
+        </h2>
+      </Reveal>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {QUOTES.map((quote, i) => (
-          <motion.figure
-            key={quote.name}
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: reduceMotion ? 0 : i * 0.08 }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-6"
-          >
-            <span aria-hidden="true" className="block text-[40px] font-extrabold leading-none text-teal-300">
-              &ldquo;
-            </span>
-            <blockquote className="mt-1">
-              <p className="max-w-[31rem] text-[15px] font-normal leading-[1.6] text-zinc-400">
-                {quote.text}
-              </p>
-            </blockquote>
-            <figcaption className="mt-4 text-[13px] font-normal text-zinc-400">
-              <span className="font-semibold text-white">{quote.name}</span>
-              {" — "}
-              {quote.detail}
-            </figcaption>
-          </motion.figure>
+          <Reveal key={quote.name} delayMs={i * 90}>
+            <figure className="h-full rounded-xl border border-white/10 bg-white/[0.03] p-6">
+              <span aria-hidden="true" className="block text-[40px] font-extrabold leading-none text-teal-300">
+                &ldquo;
+              </span>
+              <blockquote className="mt-1">
+                <p className="max-w-[31rem] text-[15px] font-normal leading-[1.6] text-zinc-400">
+                  {quote.text}
+                </p>
+              </blockquote>
+              <figcaption className="mt-4 text-[13px] font-normal text-zinc-400">
+                <span className="font-semibold text-white">{quote.name}</span>
+                {" — "}
+                {quote.detail}
+              </figcaption>
+            </figure>
+          </Reveal>
         ))}
       </div>
     </section>

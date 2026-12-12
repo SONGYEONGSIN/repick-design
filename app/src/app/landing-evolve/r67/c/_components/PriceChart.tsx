@@ -6,10 +6,11 @@ import { PRICE_HISTORY, CURRENT_MONTH_INDEX } from "../data";
 import { formatUsd } from "../lib/priceHistory";
 
 const VIEW_W = 720;
-const VIEW_H = 240;
-const PAD_X = 46; // room for the month label's rendered width at the left/right extremes
-const PAD_TOP = 38; // room for the value pill above the highest point
-const PAD_BOTTOM = 26; // room for month labels below the baseline
+const PAD_TOP = 16; // breathing room so the marker halo never clips at the top
+const PAD_BOTTOM = 12;
+const PLOT_H = 136;
+const VIEW_H = PAD_TOP + PLOT_H + PAD_BOTTOM;
+const PAD_X = 36; // horizontal inset so the first/last points sit off the edge
 
 const prices = PRICE_HISTORY.map((m) => m.price);
 const MIN_PRICE = Math.min(...prices);
@@ -22,18 +23,23 @@ function xFor(i: number) {
 
 function yFor(price: number) {
   const t = (price - MIN_PRICE) / RANGE;
-  return PAD_TOP + (1 - t) * (VIEW_H - PAD_TOP - PAD_BOTTOM);
+  return PAD_TOP + (1 - t) * PLOT_H;
 }
 
-/** "start" for the first point, "end" for the last, "middle" otherwise — so a
- * label's own rendered width grows into the reserved padding on its side
- * instead of being clipped at the SVG edge. */
-function anchorFor(i: number): "start" | "middle" | "end" {
-  if (i === 0) return "start";
-  if (i === PRICE_HISTORY.length - 1) return "end";
-  return "middle";
-}
+const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
+/**
+ * All text here is real HTML, never inside the <svg>. A `viewBox`-scaled SVG
+ * also scales any font-size given in its own user units — a label sized to
+ * read fine on a wide desktop card can shrink to a few real pixels once the
+ * identical markup renders inside a 390px-wide one. The month-tick row sits
+ * in normal document flow below the chart (so it always gets its own real,
+ * unsquashed line-height, at any width); the "today" and value labels are
+ * absolutely positioned at the same percentage offsets as the geometry,
+ * then translated outside the chart's own box — safe because nothing here
+ * clips overflow, and the caller reserves real margin above the chart for
+ * exactly this overflow to land in.
+ */
 export default function PriceChart({ index }: { index: number }) {
   const gradientId = useId();
   const reduceMotion = useReducedMotion();
@@ -57,121 +63,117 @@ export default function PriceChart({ index }: { index: number }) {
   const point = PRICE_HISTORY[index];
   const markerX = xFor(index);
   const markerY = yFor(point.price);
-  const anchor = anchorFor(index);
-  const labelDx = anchor === "start" ? 0 : anchor === "end" ? 0 : 0;
+
+  // Edge months anchor outward into the padding reserved on their side
+  // instead of centering (and risking clipping at the card's true edge).
+  const anchor: "left" | "center" | "right" =
+    index === 0 ? "left" : index === PRICE_HISTORY.length - 1 ? "right" : "center";
+  const translateX = anchor === "left" ? "0%" : anchor === "right" ? "-100%" : "-50%";
 
   const transition = reduceMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 300, damping: 30 };
 
-  return (
-    <div className="relative w-full">
-      <svg
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="w-full h-auto overflow-visible"
-        role="img"
-        aria-label={`Twelve-month price history for the steel automatic category, currently showing ${point.label} at ${formatUsd(point.price)}`}
-      >
-        <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+  const xPad = pct(PAD_X, VIEW_W);
 
-        {/* Recessive gridlines */}
-        {[0.25, 0.5, 0.75].map((t) => {
-          const y = PAD_TOP + t * (VIEW_H - PAD_TOP - PAD_BOTTOM);
-          return (
+  return (
+    <div className="w-full select-none">
+      <div className="relative">
+        {/* Pure geometry — decorative. The month, its price, and the
+            vs-today comparison are all real text (here and in the stat
+            readout below), so the shape itself is hidden from assistive
+            tech rather than guessed at with an aria-label. */}
+        <svg
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          className="h-auto w-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {[0.25, 0.5, 0.75].map((t) => (
             <line
               key={t}
               x1={PAD_X}
               x2={VIEW_W - PAD_X}
-              y1={y}
-              y2={y}
+              y1={PAD_TOP + t * PLOT_H}
+              y2={PAD_TOP + t * PLOT_H}
               stroke="#FFFFFF"
               strokeOpacity={0.06}
               strokeWidth={1}
             />
-          );
-        })}
+          ))}
 
-        {/* "today" reference line */}
-        <line
-          x1={PAD_X}
-          x2={VIEW_W - PAD_X}
-          y1={currentY}
-          y2={currentY}
-          stroke="#A1A1AA"
-          strokeOpacity={0.4}
-          strokeWidth={1}
-          strokeDasharray="3 5"
-        />
-        <text
-          x={VIEW_W - PAD_X}
-          y={currentY - 8}
-          textAnchor="end"
-          className="fill-zinc-400 text-[11px] font-normal"
-        >
-          today
-        </text>
+          <line
+            x1={PAD_X}
+            x2={VIEW_W - PAD_X}
+            y1={currentY}
+            y2={currentY}
+            stroke="#A1A1AA"
+            strokeOpacity={0.4}
+            strokeWidth={1}
+            strokeDasharray="3 5"
+          />
 
-        {/* Area + line */}
-        <path d={areaPath} fill={`url(#${gradientId})`} stroke="none" />
-        <path
-          d={linePath}
-          fill="none"
-          stroke="#2DD4BF"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+          <path d={areaPath} fill={`url(#${gradientId})`} stroke="none" />
+          <path
+            d={linePath}
+            fill="none"
+            stroke="#2DD4BF"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
 
-        {/* Month ticks */}
+          <motion.g initial={false} animate={{ x: markerX, y: markerY }} transition={transition}>
+            <circle r={12} fill="#2DD4BF" fillOpacity={0.18} />
+            <circle r={7} fill="#2DD4BF" stroke="#0B0B0F" strokeWidth={2.5} />
+          </motion.g>
+        </svg>
+
+        <div className="pointer-events-none absolute inset-0">
+          <span
+            className="absolute whitespace-nowrap text-[11px] font-normal text-zinc-400"
+            style={{
+              left: pct(VIEW_W - PAD_X, VIEW_W),
+              top: pct(currentY, VIEW_H),
+              transform: "translate(-100%, calc(-100% - 6px))",
+            }}
+          >
+            today
+          </span>
+
+          <motion.div
+            initial={false}
+            animate={{ left: pct(markerX, VIEW_W), top: pct(markerY, VIEW_H) }}
+            transition={transition}
+            className="absolute whitespace-nowrap"
+            style={{ transform: `translate(${translateX}, calc(-100% - 12px))` }}
+          >
+            <span className="text-[13px] font-semibold text-white">{formatUsd(point.price)}</span>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Month ticks, in normal flow below the chart box — a fixed, legible
+          line-height at any width, never squeezed by the SVG's own scale. */}
+      <div
+        className="mt-2 flex justify-between text-[11px]"
+        style={{ paddingLeft: xPad, paddingRight: xPad }}
+      >
         {PRICE_HISTORY.map((m, i) => (
-          <text
+          <span
             key={m.label}
-            x={xFor(i)}
-            y={VIEW_H - 6}
-            textAnchor={anchorFor(i)}
-            className={
-              i === index
-                ? "fill-white text-[11px] font-semibold"
-                : "fill-zinc-400 text-[11px] font-normal"
-            }
+            className={i === index ? "font-semibold text-white" : "font-normal text-zinc-400"}
           >
             {m.short}
-          </text>
+          </span>
         ))}
-
-        {/* Scrub guide + marker */}
-        <motion.g
-          initial={false}
-          animate={{ x: markerX, y: markerY }}
-          transition={transition}
-        >
-          <line
-            x1={0}
-            x2={0}
-            y1={0}
-            y2={VIEW_H - PAD_BOTTOM - markerY}
-            stroke="#2DD4BF"
-            strokeOpacity={0.35}
-            strokeWidth={1}
-          />
-          <circle r={9} fill="#2DD4BF" fillOpacity={0.18} />
-          <circle r={5} fill="#2DD4BF" stroke="#0B0B0F" strokeWidth={2} />
-          <g transform={`translate(${anchor === "start" ? 4 : anchor === "end" ? -4 : 0}, -16)`}>
-            <text
-              textAnchor={anchor}
-              dx={labelDx}
-              className="fill-white text-[13px] font-semibold"
-            >
-              {formatUsd(point.price)}
-            </text>
-          </g>
-        </motion.g>
-      </svg>
+      </div>
     </div>
   );
 }

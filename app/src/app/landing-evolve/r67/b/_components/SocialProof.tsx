@@ -54,7 +54,7 @@ export default function SocialProof() {
                   <dt className="max-w-[16rem] font-normal text-sm leading-snug text-zinc-600">
                     {stat.label}
                   </dt>
-                  <dd className="font-extrabold text-2xl tabular-nums text-zinc-900">{stat.value}</dd>
+                  <dd className="font-extrabold text-2xl tabular-nums tracking-[0.12em] text-zinc-900">{stat.value}</dd>
                 </div>
               ))}
             </dl>

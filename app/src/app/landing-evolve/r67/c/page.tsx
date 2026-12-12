@@ -23,6 +23,30 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-[#0B0B0F] text-white">
+      {/* Scroll-reveal CSS for every section below the hero. The hiding rule
+          is scoped under html.r67c-js, a class Reveal only ever adds client
+          side after mount — so raw server-rendered HTML (and any no-JS
+          client) never ships a hidden/opacity:0 element. */}
+      <style>{`
+        .r67c-reveal { opacity: 1; transform: none; }
+        html.r67c-js .r67c-reveal {
+          opacity: 0;
+          transform: translateY(16px);
+          transition: opacity .55s cubic-bezier(.16,.84,.44,1), transform .55s cubic-bezier(.16,.84,.44,1);
+        }
+        html.r67c-js .r67c-reveal.r67c-reveal-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html.r67c-js .r67c-reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
       <header className="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
         <span className="text-[15px] font-semibold tracking-[-0.02em] text-white">
           Dial
