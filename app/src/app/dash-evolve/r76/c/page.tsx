@@ -525,9 +525,11 @@ export default function Page() {
                 onClick={() => setAccountOpen((v) => !v)}
                 aria-haspopup="dialog"
                 aria-expanded={accountOpen}
-                aria-label="Account menu"
                 className={`flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white hover:bg-zinc-800 ${FOCUS_RING}`}
               >
+                {/* No aria-label: accessible name comes from this content, so it always contains
+                    the visible "O1" initials. */}
+                <span className="sr-only font-normal">Open account menu, </span>
                 O1
               </button>
               {accountOpen ? (
@@ -736,13 +738,18 @@ export default function Page() {
                                 onClick={() => togglePin(si, ri)}
                                 onKeyDown={(e) => handleCellKeyDown(e, si, ri)}
                                 aria-pressed={isPinned}
-                                aria-label={`${service.name}, ${region.code}: ${
-                                  cell.status === "maintenance" ? "scheduled maintenance" : `${cell.latencyMs} milliseconds`
-                                }, ${meta.label}${isPinned ? ", pinned" : ""}`}
                                 className={`relative flex w-full flex-col items-center justify-center gap-0.5 rounded-md border px-1.5 py-2 ${meta.cellClass} ${FOCUS_RING} ${
                                   isPinned ? "border-2 border-orange-500" : "border"
                                 }`}
                               >
+                                {/* No aria-label here: the accessible name is computed from this
+                                    button's own text content, so it automatically contains the
+                                    visible value below. These sr-only spans add context (service,
+                                    region, status word, pinned state) without an aria-label that
+                                    could drift out of sync with what's rendered. */}
+                                <span className="sr-only font-normal">
+                                  {service.name}, {region.code}:{" "}
+                                </span>
                                 {isPinned ? (
                                   <Pin className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-orange-600" aria-hidden="true" />
                                 ) : null}
@@ -755,6 +762,11 @@ export default function Page() {
                                     <span className="text-[9px] font-normal">ms</span>
                                   </span>
                                 )}
+                                <span className="sr-only font-normal">
+                                  {" "}
+                                  {meta.label}
+                                  {isPinned ? ", pinned" : ""}
+                                </span>
                               </button>
                             </td>
                           );

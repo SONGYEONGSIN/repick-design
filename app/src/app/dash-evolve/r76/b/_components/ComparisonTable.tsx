@@ -10,6 +10,12 @@ import { Badge } from "./ui/Badge";
 type SortKey = "attribute" | Entity["id"];
 type SortDir = "asc" | "desc";
 
+function SortIcon({ active }: { active: "ascending" | "descending" | "none" }) {
+  if (active === "ascending") return <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (active === "descending") return <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />;
+  return <ArrowUpDown className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />;
+}
+
 // Independently-scoped sort axis: `sortKey`/`sortDir` are local state owned
 // only by this table. They decide row ORDER here and are never read by the
 // chart card, the leaderboard or the page header — those widgets read the
@@ -48,12 +54,6 @@ export function ComparisonTable({ axes, entities }: { axes: Attribute[]; entitie
   function ariaSortFor(key: SortKey): "ascending" | "descending" | "none" {
     if (sortKey !== key) return "none";
     return sortDir === "asc" ? "ascending" : "descending";
-  }
-
-  function SortIcon({ active }: { active: "ascending" | "descending" | "none" }) {
-    if (active === "ascending") return <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />;
-    if (active === "descending") return <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />;
-    return <ArrowUpDown className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />;
   }
 
   return (
