@@ -123,14 +123,14 @@ export function Hero({ range, onRangeChange, filtered, buckets }: HeroProps) {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA]">
+              <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA]">
                 Matches in range, best fit first
-              </p>
+              </h2>
               {rail.length > 0 ? (
                 <div
                   role="group"
                   aria-label="Listings matching the selected price band"
-                  className="flex gap-3 overflow-x-auto overscroll-x-contain pb-2"
+                  className="flex flex-nowrap gap-3 overflow-x-auto overscroll-x-contain pb-2 lg:flex-wrap lg:overflow-x-visible lg:pb-0"
                 >
                   {rail.map((l) => (
                     <Card key={l.id} listing={l} variant="compact" />
