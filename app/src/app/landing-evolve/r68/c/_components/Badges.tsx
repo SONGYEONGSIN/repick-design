@@ -1,5 +1,5 @@
 import { BadgeCheck, Bike, Mountain, Percent } from "lucide-react";
-import type { Category, Grade } from "../data";
+import { formatUsd, type Category, type Grade } from "../data";
 
 /**
  * The four proof primitives every card on this route shares (hero rail, product-preview grid):
@@ -20,7 +20,7 @@ const TINT = "#34D399"; // emerald-400 — small text/icons/focus rings directly
 export function MatchBadge({ value }: { value: number }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[12px] font-semibold tracking-[0.02em] text-white">
-      <span aria-hidden className="font-mono text-[12px] font-semibold" style={{ color: TINT }}>
+      <span className="font-mono text-[12px] font-semibold" style={{ color: TINT }}>
         {value}%
       </span>
       match
@@ -61,7 +61,7 @@ export function DiscountBadge({ price, retailPrice, discount }: { price: number;
       <Percent aria-hidden className="h-3 w-3" />
       {discount}% off retail
       <span className="sr-only">
-        , now {price} down from {retailPrice}
+        , now {formatUsd(price)} down from {formatUsd(retailPrice)}
       </span>
     </span>
   );
@@ -77,11 +77,7 @@ export function CategoryTile({ category, className = "" }: { category: Category;
       aria-hidden
       className={`flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-white/10 bg-[#111117] ${className}`}
     >
-      <Icon className="h-10 w-10 text-zinc-600" strokeWidth={1.5} />
+      <Icon className="h-10 w-10 text-white/30" strokeWidth={1.5} />
     </div>
   );
 }
-
-export const RADAR_FILL = FILL;
-export const RADAR_INK_ON_FILL = INK_ON_FILL;
-export const RADAR_TINT = TINT;

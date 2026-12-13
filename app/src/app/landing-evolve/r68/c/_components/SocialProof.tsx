@@ -30,6 +30,7 @@ export function SocialProof() {
                 ref={(el) => {
                   tabRefs.current[i] = el;
                 }}
+                type="button"
                 role="tab"
                 id={`proof-tab-${i}`}
                 aria-selected={selected}

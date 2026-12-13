@@ -49,16 +49,18 @@ export function ProductCard({ listing }: { listing: Listing }) {
         Why this match
         <ChevronDown aria-hidden className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <ul id={panelId} className="flex list-none flex-col gap-1.5 pl-0 text-[13px] font-normal leading-[1.5] text-zinc-300">
-          {listing.matchReasons.map((reason) => (
-            <li key={reason} className="flex gap-2">
-              <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#34D399]" />
-              {reason}
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul
+        id={panelId}
+        hidden={!open}
+        className="flex list-none flex-col gap-1.5 pl-0 text-[13px] font-normal leading-[1.5] text-zinc-300"
+      >
+        {listing.matchReasons.map((reason) => (
+          <li key={reason} className="flex gap-2">
+            <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#34D399]" />
+            {reason}
+          </li>
+        ))}
+      </ul>
       <p className="text-[13px] font-normal leading-[1.5] text-zinc-400">{listing.blurb}</p>
     </div>
   );

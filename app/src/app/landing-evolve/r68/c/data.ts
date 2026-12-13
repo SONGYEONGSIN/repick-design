@@ -315,7 +315,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Marcus D.",
     role: "Bought a Domane SL 6",
     quote:
-      "I set my floor to Showroom-adjacent and the three bikes left were genuinely clean. No surprise scuffs when it showed up four days later.",
+      "I set my floor to Showroom-adjacent and the six bikes left were genuinely clean. No surprise scuffs when it showed up four days later.",
   },
   {
     name: "Elena R.",
