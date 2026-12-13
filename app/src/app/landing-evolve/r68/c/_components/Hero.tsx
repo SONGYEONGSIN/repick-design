@@ -95,7 +95,7 @@ export function Hero({ tierIndex, onTierChange, filtered, aggregate }: HeroProps
                 already-tall blocks on mobile is exactly the vertical-budget failure the brief
                 warns about, so this grid stays two columns down to 390px and only widens. */}
             <div className="rounded-2xl border border-white/10 bg-[#111117] p-4 sm:p-6">
-              <div className="grid grid-cols-[128px_1fr] gap-3 sm:grid-cols-[180px_1fr] sm:gap-5">
+              <div className="grid grid-cols-[128px_minmax(0,1fr)] gap-3 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-5">
                 <div className="min-w-0">
                   <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400 sm:mb-3 sm:text-[11px]">
                     Condition floor
@@ -106,7 +106,7 @@ export function Hero({ tierIndex, onTierChange, filtered, aggregate }: HeroProps
                   <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400 sm:mb-3 sm:text-[11px]">
                     This floor vs. full fleet
                   </p>
-                  <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                     <div className="aspect-square w-16 shrink-0 sm:w-[140px] lg:w-[160px]">
                       <RadarChart current={aggregate} baseline={BASELINE_AGGREGATE} />
                     </div>

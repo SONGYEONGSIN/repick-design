@@ -16,7 +16,7 @@ const AXIS_ICON: Record<RadarAxisKey, typeof Gauge> = {
  */
 export function RadarLegend({ current, baseline }: { current: Aggregate; baseline: Aggregate }) {
   return (
-    <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1.5 sm:gap-x-3 sm:gap-y-3">
+    <dl className="grid min-w-0 grid-cols-1 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-3 sm:gap-y-3">
       {RADAR_AXES.map((axis) => {
         const Icon = AXIS_ICON[axis.key];
         const curVal = current[axis.key];
@@ -29,11 +29,11 @@ export function RadarLegend({ current, baseline }: { current: Aggregate; baselin
               <Icon aria-hidden className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: "#34D399" }} />
               {axis.label}
             </dt>
-            <dd className="flex items-center gap-1 whitespace-nowrap font-mono text-[11px] tabular-nums text-zinc-400 sm:gap-1.5 sm:text-[12px]">
-              <span className="text-[13px] font-semibold text-white sm:text-[14px]">{curVal}%</span>
+            <dd className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 font-mono text-[11px] tabular-nums text-zinc-400 sm:gap-x-1.5 sm:text-[12px]">
+              <span className="shrink-0 text-[13px] font-semibold text-white sm:text-[14px]">{curVal}%</span>
               <Trend aria-hidden className="h-3 w-3 shrink-0 text-zinc-400" />
-              <span className="hidden sm:inline">{baseVal}% full fleet</span>
-              <span className="sm:hidden">{baseVal}%</span>
+              <span className="hidden min-w-0 sm:inline">{baseVal}% full fleet</span>
+              <span className="min-w-0 sm:hidden">{baseVal}%</span>
             </dd>
           </Fragment>
         );
