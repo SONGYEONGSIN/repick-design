@@ -1,4 +1,13 @@
 {
+  "evolve-r71-a": {
+    "check": "Make a Payment Plan"
+  },
+  "evolve-r71-b": {
+    "check": "AI-assisted listing descriptions"
+  },
+  "evolve-r71-c": {
+    "check": "Merge duplicate accounts"
+  },
   "evolve-r68-a": {
     "check": "Counter This Trade-In Quote"
   },
