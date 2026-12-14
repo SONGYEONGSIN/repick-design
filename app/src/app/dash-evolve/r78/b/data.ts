@@ -53,7 +53,7 @@ export const HOUR_COLUMNS: Column[] = Array.from({ length: 24 }, (_, h) => ({
 }));
 
 const WEEKDAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-export const WEEK_COLUMNS: Column[] = WEEKDAY_NAMES.map((name, i) => ({
+export const WEEK_COLUMNS: Column[] = WEEKDAY_NAMES.map((name) => ({
   id: name.toLowerCase(),
   label: name,
   shortLabel: name,

@@ -86,16 +86,19 @@ export default function Page() {
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
 
   // Rule #2 from the doctrine above: prune only the half of the selection
-  // that no longer exists in the new axis.
-  useEffect(() => {
-    const columns = getColumns(timeRange);
+  // that no longer exists in the new axis. Computed in the same transition
+  // that changes `timeRange` (not as a reactive effect afterward), so every
+  // call site that changes the range goes through this single function.
+  function changeTimeRange(next: TimeRange) {
+    setTimeRange(next);
     setSelection((prev) => {
-      if (prev.columnId && !columns.some((c) => c.id === prev.columnId)) {
+      const nextColumns = getColumns(next);
+      if (prev.columnId && !nextColumns.some((c) => c.id === prev.columnId)) {
         return { clusterId: prev.clusterId, columnId: null };
       }
       return prev;
     });
-  }, [timeRange]);
+  }
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {

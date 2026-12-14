@@ -13,10 +13,20 @@ export interface Command {
 export function CommandPalette({ open, onClose, commands }: { open: boolean; onClose: () => void; commands: Command[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const [wasOpen, setWasOpen] = useState(open);
+
+  // Reset the query as part of the same render that flips `open` to true,
+  // rather than reacting to it afterward in an Effect (avoids a
+  // setState-in-effect on mount/prop-change).
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery("");
+    }
+  }
 
   useEffect(() => {
     if (open) {
-      setQuery("");
       inputRef.current?.focus();
     }
   }, [open]);
