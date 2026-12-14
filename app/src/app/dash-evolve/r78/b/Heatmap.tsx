@@ -136,7 +136,7 @@ export function Heatmap({
           aria-rowcount={clusters.length + 1}
           aria-colcount={columns.length + 1}
           className="grid min-w-max"
-          style={{ gridTemplateColumns: `9.5rem repeat(${columns.length}, minmax(2.25rem, 1fr))` }}
+          style={{ gridTemplateColumns: `8rem repeat(${columns.length}, minmax(1.85rem, 1fr))` }}
         >
           {/* header row */}
           <div role="row" className="contents">
@@ -155,7 +155,7 @@ export function Heatmap({
                   role="columnheader"
                   aria-selected={selection.columnId === col.id}
                   onClick={() => onSelectColumn(col.id)}
-                  className={`${FOCUS_RING} flex h-9 items-center justify-center border-b border-white/10 text-[11px] font-medium tabular-nums motion-safe:transition-colors motion-safe:duration-150 ${
+                  className={`${FOCUS_RING} relative flex h-9 items-center justify-center border-b border-white/10 text-[11px] font-medium tabular-nums motion-safe:transition-colors motion-safe:duration-150 ${
                     selection.columnId === col.id
                       ? "bg-amber-500/15 text-amber-200"
                       : isCrosshair

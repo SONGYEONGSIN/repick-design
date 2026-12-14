@@ -14,6 +14,7 @@ import {
 } from "./data";
 import type { Selection } from "./Heatmap";
 import { Sparkline } from "./Sparkline";
+import { Card } from "./components";
 import { formatPct1, getBucket } from "./lib";
 
 /**
@@ -109,7 +110,7 @@ export function DrilldownPanel({
           const bucket = getBucket(r.value);
           return (
             <li key={r.clusterId} className="flex min-w-0 items-center gap-2 text-xs">
-              <span className="w-4 shrink-0 text-right tabular-nums text-zinc-500">{i + 1}</span>
+              <span className="w-4 shrink-0 text-right tabular-nums text-zinc-400">{i + 1}</span>
               <span className="min-w-0 flex-1 truncate text-zinc-200">{r.clusterLabel}</span>
               <span className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-zinc-800">
                 <span className={`block h-full rounded-full ${bucket.bg}`} style={{ width: `${r.value}%` }} />
@@ -133,7 +134,7 @@ export function DrilldownPanel({
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-white/10 bg-zinc-950 p-4">
+    <Card className="flex min-w-0 flex-col gap-3 p-4">
       <div className="flex min-w-0 items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="truncate text-sm font-bold text-zinc-50">{title}</h3>
@@ -155,18 +156,18 @@ export function DrilldownPanel({
 
       <div>
         <Sparkline values={series} highlightIndex={highlightIndex} />
-        <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-500">
+        <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-400">
           <span>{columns[0]?.shortLabel || columns[0]?.label}</span>
           <span>{columns[columns.length - 1]?.shortLabel || columns[columns.length - 1]?.label}</span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-2">
+    <div className="min-w-0 rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-2">
       <p className="truncate text-[10px] font-medium uppercase tracking-wide text-zinc-400">{label}</p>
       <p className="mt-0.5 truncate text-sm font-bold tabular-nums text-zinc-50">{value}</p>
     </div>

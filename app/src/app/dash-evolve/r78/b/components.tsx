@@ -398,7 +398,7 @@ export function CommandPalette({ onClose, actions }: { onClose: () => void; acti
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            className={`${FOCUS_RING} w-full min-w-0 rounded-md border-none bg-transparent text-sm text-zinc-100 outline-none placeholder:text-zinc-400`}
+            className={`${FOCUS_RING} w-full min-w-0 rounded-md border-none bg-transparent text-sm text-zinc-100 placeholder:text-zinc-400`}
             placeholder="Jump to a cluster, metric or view…"
             aria-label="Command palette input"
           />

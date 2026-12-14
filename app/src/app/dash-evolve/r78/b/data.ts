@@ -95,7 +95,6 @@ const CURVES: Record<Metric, Record<TimeRange, number[]>> = {
 const METRIC_BASE: Record<Metric, number> = { cpu: 92, memory: 86, disk: 78 };
 
 export const METRIC_LABEL: Record<Metric, string> = { cpu: "CPU", memory: "Memory", disk: "Disk I/O" };
-export const METRIC_UNIT: Record<Metric, string> = { cpu: "% vCPU", memory: "% RSS", disk: "% busy" };
 
 /** matrix[clusterIndex][columnIndex] — rounded integer percent, clamped 0–100. */
 export function buildMatrix(metric: Metric, timeRange: TimeRange): number[][] {

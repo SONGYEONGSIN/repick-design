@@ -23,7 +23,7 @@
  *   half-open confirm step can never survive being switched away from.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GeneralSection, type GeneralState } from "./sections/GeneralSection";
 import { MembersSection } from "./sections/MembersSection";
 import { BillingSection } from "./sections/BillingSection";
@@ -33,6 +33,7 @@ import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { SettingsNav, type SectionId } from "./SettingsNav";
 import { INITIAL_INTEGRATIONS, INITIAL_MEMBERS, INITIAL_SESSIONS, type Member } from "./data";
+import { Skeleton } from "./ui";
 
 export default function SettingsClient() {
   const [activeSection, setActiveSection] = useState<SectionId>("general");
@@ -48,6 +49,14 @@ export default function SettingsClient() {
   const [integrations, setIntegrations] = useState(INITIAL_INTEGRATIONS);
   const [sessions, setSessions] = useState(INITIAL_SESSIONS);
   const [ssoEnabled, setSsoEnabled] = useState(false);
+
+  // Brief, fixed-delay skeleton for the settings content on first paint — mirrors how a real
+  // settings page loads workspace data from the server before rendering it.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 360);
+    return () => clearTimeout(t);
+  }, []);
 
   function handleInviteFromTopbar() {
     setActiveSection("members");
@@ -69,37 +78,54 @@ export default function SettingsClient() {
             <p className="mt-1.5 text-sm text-zinc-500">Manage your workspace profile, members, billing and security.</p>
           </div>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <SettingsNav active={activeSection} onChange={setActiveSection} />
+          {ready ? (
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+              <SettingsNav active={activeSection} onChange={setActiveSection} />
 
-            <div key={activeSection} className="min-w-0 flex-1 motion-safe:animate-[settle_220ms_ease-out]">
-              {activeSection === "general" ? <GeneralSection state={general} onChange={setGeneral} /> : null}
-              {activeSection === "members" ? (
-                <MembersSection
-                  members={members}
-                  onAddMember={(m) => setMembers((prev) => [...prev, m])}
-                  onRemoveMember={(id) => setMembers((prev) => prev.filter((m) => m.id !== id))}
-                  invitePanelOpen={invitePanelOpen}
-                  onSetInvitePanelOpen={setInvitePanelOpen}
-                />
-              ) : null}
-              {activeSection === "billing" ? <BillingSection seatsUsed={members.length} /> : null}
-              {activeSection === "integrations" ? (
-                <IntegrationsSection
-                  integrations={integrations}
-                  onToggle={(id, connected) => setIntegrations((prev) => prev.map((i) => (i.id === id ? { ...i, connected } : i)))}
-                />
-              ) : null}
-              {activeSection === "security" ? (
-                <SecuritySection
-                  sessions={sessions}
-                  onRevoke={(id) => setSessions((prev) => prev.filter((s) => s.id !== id))}
-                  ssoEnabled={ssoEnabled}
-                  onSsoChange={setSsoEnabled}
-                />
-              ) : null}
+              <div key={activeSection} className="min-w-0 flex-1 motion-safe:animate-[rise_200ms_ease-out]">
+                {activeSection === "general" ? <GeneralSection state={general} onChange={setGeneral} /> : null}
+                {activeSection === "members" ? (
+                  <MembersSection
+                    members={members}
+                    onAddMember={(m) => setMembers((prev) => [...prev, m])}
+                    onRemoveMember={(id) => setMembers((prev) => prev.filter((m) => m.id !== id))}
+                    invitePanelOpen={invitePanelOpen}
+                    onSetInvitePanelOpen={setInvitePanelOpen}
+                  />
+                ) : null}
+                {activeSection === "billing" ? <BillingSection seatsUsed={members.length} /> : null}
+                {activeSection === "integrations" ? (
+                  <IntegrationsSection
+                    integrations={integrations}
+                    onToggle={(id, connected) => setIntegrations((prev) => prev.map((i) => (i.id === id ? { ...i, connected } : i)))}
+                  />
+                ) : null}
+                {activeSection === "security" ? (
+                  <SecuritySection
+                    sessions={sessions}
+                    onRevoke={(id) => setSessions((prev) => prev.filter((s) => s.id !== id))}
+                    ssoEnabled={ssoEnabled}
+                    onSsoChange={setSsoEnabled}
+                  />
+                ) : null}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div aria-hidden="true" className="flex flex-col gap-6 lg:flex-row lg:items-start">
+              <div className="w-full space-y-2 lg:w-56">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Skeleton key={i} className="h-9 w-full" />
+                ))}
+              </div>
+              <div className="min-w-0 flex-1 space-y-5">
+                <Skeleton className="h-40 w-full" />
+                <Skeleton className="h-48 w-full" />
+              </div>
+            </div>
+          )}
+          <p role="status" className="sr-only">
+            {ready ? "Settings loaded." : "Loading settings…"}
+          </p>
         </main>
       </div>
     </div>

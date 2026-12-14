@@ -165,7 +165,11 @@ export function MembersSection({
               id="role-filter"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as Role | "All")}
-              className={cx(INPUT_CLASS, "h-9 w-44 bg-white py-1.5")}
+              className={cx(
+                "block w-44 rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900",
+                "h-9 focus-visible:border-rose-500",
+                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600",
+              )}
             >
               <option value="All">All roles</option>
               {ROLE_OPTIONS.map((r) => (

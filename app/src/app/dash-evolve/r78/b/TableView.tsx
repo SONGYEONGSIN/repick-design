@@ -80,13 +80,13 @@ export function TableView({
       <div className="flex min-w-0 flex-wrap items-center gap-2.5">
         <label className="relative flex min-w-0 flex-1 items-center sm:max-w-xs">
           <span className="sr-only">Search clusters or regions</span>
-          <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search cluster or region…"
-            className={`${FOCUS_RING} h-9 w-full min-w-0 rounded-lg border border-white/10 bg-zinc-950 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500`}
+            className={`${FOCUS_RING} h-9 w-full min-w-0 rounded-lg border border-white/10 bg-zinc-950 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-400`}
           />
         </label>
         <label className="flex min-w-0 shrink-0 items-center gap-1.5">
@@ -144,7 +144,7 @@ export function TableView({
                 </td>
               </tr>
             ) : (
-              sorted.slice(0, 120).map((row) => {
+              sorted.map((row) => {
                 const bucket = getBucket(row.value);
                 const isSelected = selection.clusterId === row.clusterId && selection.columnId === row.columnId;
                 return (
@@ -179,7 +179,7 @@ export function TableView({
         {sorted.length === 0 ? (
           <p className="py-6 text-center text-sm text-zinc-400">No rows match this filter.</p>
         ) : (
-          sorted.slice(0, 120).map((row) => {
+          sorted.map((row) => {
             const bucket = getBucket(row.value);
             const isSelected = selection.clusterId === row.clusterId && selection.columnId === row.columnId;
             return (
