@@ -177,6 +177,7 @@ export function Topbar({
           type="button"
           onClick={onToggleDraftPlaybook}
           aria-pressed={draftPlaybook}
+          aria-label={draftPlaybook ? "Discard draft playbook" : "New playbook"}
           className={`flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-white hover:bg-blue-700 ${FOCUS_RING} ${
             draftPlaybook ? "bg-blue-800" : "bg-blue-600"
           }`}

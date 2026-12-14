@@ -26,14 +26,18 @@ export function GeneralSection({
   onChange: (next: GeneralState) => void;
 }) {
   const [draft, setDraft] = useState(state);
+  const [prevState, setPrevState] = useState(state);
   const [saved, setSaved] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep the local draft in sync if the lifted state changes from elsewhere (e.g. first mount).
-  useEffect(() => {
+  // Adjusting state during render (not in an effect) avoids an extra render + the
+  // react-hooks/set-state-in-effect anti-pattern for derived/mirrored state.
+  if (state !== prevState) {
+    setPrevState(state);
     setDraft(state);
-  }, [state]);
+  }
 
   useEffect(() => {
     return () => {

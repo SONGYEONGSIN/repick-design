@@ -16,7 +16,8 @@
  * 2. `timeRange` (Today / Last 7 days) swaps which axis the grid's columns
  *    represent (hours vs weekdays) — read by `getColumns`/`buildMatrix` for
  *    `Heatmap`, `TableView` and `DrilldownPanel`. Because the two axes use
- *    disjoint column ids ("0".."23" vs "mon".."sun"), the effect below
+ *    disjoint column ids ("0".."23" vs "mon".."sun"), `changeTimeRange`
+ *    (the single function every call site uses to change `timeRange`)
  *    prunes `selection.columnId` ONLY when it no longer exists in the new
  *    column set, while leaving `selection.clusterId` untouched — a row-only
  *    selection survives a timeRange flip; a cell selection loses its column
@@ -34,9 +35,10 @@
  *    It is never read or written by the hover/focus "crosshair" readout
  *    inside `Heatmap` — that state is local to `Heatmap` and documented
  *    there; hovering a cell narrows nothing here.
- * 5. The command palette's actions call the exact same setters as the UI
- *    controls (`setMetric`, `setTimeRange`, `setViewMode`, `clearSelection`)
- *    — it is a second entry point onto the same state, not a parallel path.
+ * 5. The command palette's actions call the exact same setters/functions as
+ *    the UI controls (`setMetric`, `changeTimeRange`, `setViewMode`,
+ *    `clearSelection`) — it is a second entry point onto the same state,
+ *    not a parallel path.
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -136,8 +138,8 @@ export default function Page() {
     { id: "metric-cpu", label: "Show CPU utilization", hint: "Metric", onRun: () => setMetric("cpu") },
     { id: "metric-memory", label: "Show Memory utilization", hint: "Metric", onRun: () => setMetric("memory") },
     { id: "metric-disk", label: "Show Disk I/O utilization", hint: "Metric", onRun: () => setMetric("disk") },
-    { id: "range-today", label: "Switch to Today (hourly)", hint: "Range", onRun: () => setTimeRange("today") },
-    { id: "range-week", label: "Switch to Last 7 days (daily)", hint: "Range", onRun: () => setTimeRange("week") },
+    { id: "range-today", label: "Switch to Today (hourly)", hint: "Range", onRun: () => changeTimeRange("today") },
+    { id: "range-week", label: "Switch to Last 7 days (daily)", hint: "Range", onRun: () => changeTimeRange("week") },
     { id: "view-grid", label: "Switch to Grid view", hint: "View", onRun: () => setViewMode("grid") },
     { id: "view-table", label: "Switch to Table view", hint: "View", onRun: () => setViewMode("table") },
     { id: "clear-selection", label: "Clear current selection", hint: "Selection", onRun: clearSelection },
@@ -175,7 +177,7 @@ export default function Page() {
               </div>
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <SegmentedControl ariaLabel="Metric" options={METRIC_OPTIONS} value={metric} onChange={setMetric} />
-                <SegmentedControl ariaLabel="Time range" options={TIME_OPTIONS} value={timeRange} onChange={setTimeRange} />
+                <SegmentedControl ariaLabel="Time range" options={TIME_OPTIONS} value={timeRange} onChange={changeTimeRange} />
               </div>
             </div>
 
