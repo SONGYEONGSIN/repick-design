@@ -1,4 +1,13 @@
 {
+  "evolve-r72-a": {
+    "check": "Address Verification Mismatch"
+  },
+  "evolve-r72-b": {
+    "check": "Refund an Unused Label"
+  },
+  "evolve-r72-c": {
+    "check": "Review Updated Seller Terms"
+  },
   "evolve-r71-a": {
     "check": "Make a Payment Plan"
   },
