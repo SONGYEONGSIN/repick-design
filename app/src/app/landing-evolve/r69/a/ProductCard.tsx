@@ -38,9 +38,9 @@ export function ProductCard({ product, categoryKey }: { product: Product; catego
         <Icon aria-hidden="true" className="h-12 w-12 text-blue-700" strokeWidth={1.5} />
       </div>
 
-      <h3 className="mt-3 text-[15px] font-semibold leading-snug text-zinc-900">
+      <h2 className="mt-3 text-[15px] font-semibold leading-snug text-zinc-900">
         {product.brand} {product.model}
-      </h3>
+      </h2>
       <p className="mt-0.5 flex items-baseline gap-2 text-[13px] text-zinc-600">
         <span className="font-semibold tabular-nums text-zinc-900">${product.priceResale}</span>
         <span className="tabular-nums line-through decoration-zinc-400">${product.priceOriginal}</span>
