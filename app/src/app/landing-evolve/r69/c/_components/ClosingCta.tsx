@@ -52,14 +52,14 @@ export default function ClosingCta({ estimatedPrice, percentile, gradedCount }: 
         </div>
 
         <div className="min-w-0 rounded-xl border border-[#10b981]/40 bg-[#10b981]/5 p-5">
-          <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+          <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
             Your estimate right now
           </p>
           <p className="mt-2 truncate text-4xl font-extrabold tabular-nums tracking-[0.12em] text-zinc-50">
             ${estimatedPrice.toLocaleString("en-US")}
           </p>
           <p className="mt-1 text-sm font-semibold text-[#10b981]">{percentile}th percentile of batch {BATCH_ID}</p>
-          <p className="mt-3 text-xs font-normal text-zinc-500">
+          <p className="mt-3 text-xs font-normal text-zinc-400">
             Based on {gradedCount} of 4 checks completed above.
           </p>
         </div>

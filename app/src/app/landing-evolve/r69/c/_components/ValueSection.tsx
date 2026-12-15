@@ -35,19 +35,22 @@ export default function ValueSection({
 
   return (
     <section className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
-      <p
-        aria-hidden
-        className="pointer-events-none absolute -right-4 top-6 select-none text-[7rem] font-extrabold leading-none tracking-[-0.02em] text-zinc-400 sm:text-[9rem]"
-      >
-        {BATCH_ID}
-      </p>
-
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto flex max-w-6xl items-start justify-between gap-6">
         <h2 className="max-w-xl text-2xl font-extrabold tracking-[-0.02em] text-zinc-50 sm:text-3xl">
           What moves when you move the stepper
         </h2>
+        {/* Ghost figure number — editorial flourish, hidden below sm so it never has to share
+            cramped vertical space with the headline on a 390px column. */}
+        <p
+          aria-hidden
+          className="hidden shrink-0 select-none text-[6rem] font-extrabold leading-none tracking-[-0.02em] text-zinc-400 sm:block sm:text-[7rem]"
+        >
+          {BATCH_ID}
+        </p>
+      </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="relative mx-auto mt-10 max-w-6xl">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {CARDS.map((card, index) => (
             <motion.div
               key={card.title}

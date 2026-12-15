@@ -56,7 +56,7 @@ export default function ProductPreview() {
           </div>
 
           <div className="min-w-0">
-            <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+            <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
               {PRODUCT.brand}
             </p>
             <h3 className="mt-1 truncate text-xl font-extrabold tracking-[-0.01em] text-zinc-50">
@@ -79,24 +79,24 @@ export default function ProductPreview() {
 
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-zinc-800 pt-5">
               <div className="min-w-0">
-                <dt className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+                <dt className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
                   Clears at
                 </dt>
                 <dd className="truncate text-2xl font-extrabold tabular-nums tracking-[0.12em] text-zinc-50">
                   ${BASELINE_PRICE.toLocaleString("en-US")}
                 </dd>
-                <dd className="text-xs font-normal text-zinc-500">
+                <dd className="text-xs font-normal text-zinc-400">
                   {clearPct}% of clean-ceiling value
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+                <dt className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
                   Below retail
                 </dt>
                 <dd className="truncate text-2xl font-extrabold tabular-nums tracking-[0.12em] text-zinc-50">
                   {discountPct}%
                 </dd>
-                <dd className="text-xs font-normal text-zinc-500">
+                <dd className="text-xs font-normal text-zinc-400">
                   vs. ${RETAIL_MSRP.toLocaleString("en-US")} new
                 </dd>
               </div>

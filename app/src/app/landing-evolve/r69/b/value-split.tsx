@@ -1,8 +1,7 @@
 "use client";
 
-import type { ComponentType } from "react";
 import { motion } from "framer-motion";
-import { Leaf, PiggyBank, Wallet } from "lucide-react";
+import { Leaf, PiggyBank, Wallet, type LucideIcon } from "lucide-react";
 import { AnimatedNumber } from "./animated-number";
 import { formatKg, formatUSD } from "./format";
 import type { DerivedTotals } from "./data";
@@ -20,7 +19,7 @@ interface ValueSplitProps {
 
 interface PillarConfig {
   label: string;
-  Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  Icon: LucideIcon;
   value: number;
   format: (n: number) => string;
   context: string;
@@ -117,7 +116,7 @@ function Pillar({
       </span>
 
       <div className="relative sm:py-10">
-        <Icon className="h-5 w-5 text-[#0C7C72]" aria-hidden={true} />
+        <Icon className="h-5 w-5 text-[#0C7C72]" aria-hidden="true" />
         <p className={`mt-3 ${STAT_LABEL} text-zinc-600`}>{label}</p>
         <AnimatedNumber
           value={value}

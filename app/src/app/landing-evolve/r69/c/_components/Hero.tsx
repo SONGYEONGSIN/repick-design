@@ -79,7 +79,7 @@ export default function Hero({
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-300">
               Grade this unit
             </h2>
-            <p className="mt-1 text-xs font-normal text-zinc-500">
+            <p className="mt-1 text-xs font-normal text-zinc-400">
               {gradedCount} of 4 checks complete
             </p>
             <div className="mt-4">
@@ -105,7 +105,7 @@ export default function Hero({
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="min-w-0 rounded-xl border border-zinc-800 px-3 py-3">
-                <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+                <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
                   Estimated resale
                 </p>
                 <p className="mt-1 truncate text-2xl font-extrabold tabular-nums tracking-[0.12em] text-zinc-50">
@@ -113,14 +113,14 @@ export default function Hero({
                 </p>
               </div>
               <div className="min-w-0 rounded-xl border border-zinc-800 px-3 py-3">
-                <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-500">
+                <p className="text-xs font-normal uppercase tracking-[0.16em] text-zinc-400">
                   Vs. batch average
                 </p>
                 <p className="mt-1 truncate text-2xl font-extrabold tabular-nums tracking-[0.12em] text-[#10b981]">
                   {deltaPct >= 0 ? "+" : ""}
                   {deltaPct}%
                 </p>
-                <p className="text-xs font-normal text-zinc-500">{percentile}th percentile</p>
+                <p className="text-xs font-normal text-zinc-400">{percentile}th percentile</p>
               </div>
             </div>
           </div>

@@ -42,7 +42,7 @@ export default function ProofLedger() {
         >
           <blockquote>
             <span aria-hidden className="text-3xl font-extrabold leading-none text-[#10b981]">
-              "
+              &ldquo;
             </span>
             <p className="mt-1 text-lg font-normal leading-relaxed text-zinc-200">
               {PULL_QUOTE.quote}
