@@ -14,11 +14,7 @@
 
 ## 대기 중
 
-### 30. `auto-landing-r68/c` — "Fleet Floor" 조건등급 4단 수직 스테퍼 + 2중 레이더차트(현재 등급 vs 전체 함대 베이스라인), dark/emerald/no-display-face (target: landing)
-
-- **탈락 사유**: §3 하드게이트 `sweep` 1차 실패 3건(390px page-overflow 166px · 1264px 42px · 1280px 34px). 1-fix에서 `RadarLegend.tsx`(1fr 안전장치 없는 `grid-cols-[auto_1fr]` + `min-w-0` 누락)와 `Hero.tsx` 패널 그리드(`grid-cols-[128px_1fr]`→`minmax(0,1fr)`)를 고쳐 **1264px·1280px 2건은 해소**됐으나, **390px 1건이 수정 전후 완전히 동일한 수치(166px)로 재실패** — designer의 진단(레전드 내부 줄바꿈)이 실제 390px 오버플로의 원인이 아니었다는 뜻이다. 레전드가 세로로 쌓여도 패널 자체(스테퍼 128px 고정 1열 + 레이더 1열)가 390px에서 여전히 2열 그리드로 유지되고 있어 그 바깥 그리드가 원인일 가능성이 높다 — designer 본인도 "다음에 볼 곳"으로 `ConditionDial`의 고정 128px/180px 첫 열을 지목했다.
-- **재배정 시 지시할 것**: Hero 디바이스 패널 자체(스테퍼|레이더 2열)를 `sm:` 미만에서 `grid-cols-1`(세로 스택: 스테퍼 위, 레이더 아래)로 바꾸고 `sm:` 이상에서만 2열로 복귀시킨다 — 레전드 내부만 고치지 말고 **바깥 패널 그리드 자체를 모바일에서 1열로 만들 것**. 레이더 SVG 자체도 390px 폭에서 실측 필요(고정 `px` 크기라면 뷰포트에 비례하는 값으로 교체).
-- 소스·컨셉은 `app/src/app/landing-evolve/r68/c/`·`candidates/c.md`에 보존.
+(30번은 2026-12-15 `auto-landing-r69/c`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(390px sweep overflow) 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
 
 (29번은 2026-12-11 `auto-dash-r75/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
 
@@ -38,6 +34,14 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 30. `auto-landing-r68/c` — "Fleet Floor" 조건등급 4단 수직 스테퍼 + 2중 레이더차트(현재 등급 vs 전체 함대 베이스라인), dark/emerald/no-display-face (target: landing)
+
+- **탈락 사유(원 등재)**: §3 하드게이트 `sweep` 1차 실패 3건(390px page-overflow 166px · 1264px 42px · 1280px 34px). 1-fix에서 `RadarLegend.tsx`(1fr 안전장치 없는 `grid-cols-[auto_1fr]` + `min-w-0` 누락)와 `Hero.tsx` 패널 그리드(`grid-cols-[128px_1fr]`→`minmax(0,1fr)`)를 고쳐 **1264px·1280px 2건은 해소**됐으나, **390px 1건이 수정 전후 완전히 동일한 수치(166px)로 재실패** — designer의 진단(레전드 내부 줄바꿈)이 실제 390px 오버플로의 원인이 아니었다.
+- **배정문에 명시한 지시**: Hero 디바이스 패널 자체(스테퍼|레이더 2열)를 `sm:` 미만에서 `grid-cols-1`(세로 스택)로 바꾸고 `sm:` 이상에서만 2열로 복귀시킨다 — 레전드 내부만 고치지 말고 바깥 패널 그리드 자체를 모바일에서 1열로. 레이더 SVG도 390px에서 실측(고정 `px`면 뷰포트 비례 값으로).
+- **소진 결과 (2026-12-15, `auto-landing-r69/c`, "Union Cycles CB-3")**: 지시대로 Hero 패널 그리드를 `grid grid-cols-1 ... sm:grid-cols-2`로 교체 + 레이더 SVG를 `viewBox`+`preserveAspectRatio` 기반으로 재구현(고정 px 제거). **sweep 재검증 — 390/1264/1280/1920px 전수 클린**, 원 실패 폭 전부 해소. 재배정 사유가 완전히 해소됐다.
+- **라운드 결과**: 하드게이트는 전원 생존(a/b/c 모두 재게이트 후 클린)했고, 판정은 **3파전 완전 동률**(렌즈1→b, 렌즈2→a, 렌즈3→c)로 갈렸다. tie-break 예외(archetype 렌즈가 brief 렌즈의 1위를 최하위로 명시 판정 — 렌즈3이 b를 3위/최하위에 둠)가 걸려, b를 제외하고 brief 렌즈(렌즈1)의 나머지 선호를 재적용해 **a("Switchback")가 최종 승자**가 됐다. c(이 재배정 후보)는 사유를 완전히 해소하고 렌즈3(차별성)의 1위 표까지 받았지만, 최종 집계에서는 승격되지 않았다 — 이번엔 **새로운, 다른 규칙 위반**(hero-fold: 제품+증명이 히어로 컴포넌트 밖 별도 섹션에 있음, 렌즈1이 적발)이 함께 있었다. 다만 이 새 위반은 하드게이트가 아니라 judge 가 post-gate 로 찾은 것이라 이 큐의 등재 대상이 아니다(큐는 게이트-기계적 탈락만 담는다 — 이 레포의 네이티브 라운드들이 반복 확립한 구분과 동일).
+- 등재: 2026-12-13(`auto-landing-r68`) · 소진: 2026-12-15(`auto-landing-r69`) · 출처(원 등재) `vault/20-generations/2026-12-13-auto-landing-r68/SCORES.md`·`candidates/c.md`·소스 `app/src/app/landing-evolve/r68/c/` · 출처(소진) `vault/20-generations/2026-12-15-auto-landing-r69/DECISION.md`·`SCORES.md`·소스 `app/src/app/landing-evolve/r69/c/`
 
 ### 29. `auto-dash-r74/c` — "Delta" A/B experiment readout console, split/dual-comparison macro skeleton, light/indigo/no-display-face (target: dash)
 
