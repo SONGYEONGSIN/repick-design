@@ -23,7 +23,7 @@ export function ValueSection({ summary, answeredCount }: ValueSectionProps) {
         </h2>
         <p className={`${PROSE_WIDTH} mt-3 text-[15px] leading-[1.6] text-[#A1A1AA]`}>
           None of this is a reveal at the end. Each card below reads straight from whatever
-          you've answered in the intake so far — change an answer up there and watch these follow.
+          you&apos;ve answered in the intake so far — change an answer up there and watch these follow.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -48,7 +48,7 @@ export function ProductPreview({ summary }: ProductPreviewProps) {
         </div>
 
         <p className={`mt-6 text-[12.5px] ${MUTED_TEXT}`}>
-          {summary.count} of {TOTAL_LISTINGS} currently match every answer you've given above.
+          {summary.count} of {TOTAL_LISTINGS} currently match every answer you&apos;ve given above.
         </p>
       </div>
     </section>

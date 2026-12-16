@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Copy } from "lucide-react";
 import type { Answers, MatchSummary } from "./data";
 import { TOTAL_LISTINGS } from "./data";
-import { ACCENT_FILL, CTA_LINE_WIDTH, DISPLAY_FONT, FOCUS_RING, MUTED_TEXT, ON_ACCENT_FILL_TEXT } from "./tokens";
+import { ACCENT_FILL, CTA_LINE_WIDTH, FOCUS_RING, MUTED_TEXT, ON_ACCENT_FILL_TEXT } from "./tokens";
 
 function formatUsd(value: number): string {
   return `$${value.toLocaleString("en-US")}`;
@@ -54,7 +54,7 @@ export function ClosingCTA({ summary, answeredCount }: ClosingCTAProps) {
       <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-6">
         <h2
           id="closing-heading"
-          style={{ fontFamily: DISPLAY_FONT }}
+          style={{ fontFamily: "var(--font-display-mono)" }}
           className="text-[clamp(1.9rem,6.5vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white lg:text-[clamp(2.6rem,3.4vw,3.6rem)]"
         >
           {headline}

@@ -12,7 +12,6 @@ import { ANSWERED_STEP_COUNT, TOTAL_LISTINGS, summarize, type Answers } from "./
 import {
   ACCENT_FILL,
   ACCENT_TEXT,
-  DISPLAY_FONT,
   EYEBROW,
   FOCUS_RING,
   GHOST_TEXT,
@@ -67,7 +66,7 @@ export default function Client() {
               <p className={`${EYEBROW} text-[#9A95FF]`}>repick · camera intake</p>
               <h1
                 id="hero-heading"
-                style={{ fontFamily: DISPLAY_FONT }}
+                style={{ fontFamily: "var(--font-display-mono)" }}
                 className="text-[clamp(2.1rem,8vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-white lg:text-[clamp(2.5rem,3.4vw,3.6rem)] lg:leading-[1.05]"
               >
                 Eight cameras. Four questions. One left standing.
