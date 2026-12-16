@@ -176,14 +176,16 @@ function ProductCard({
 
 function MiniStat({ icon, label, value, emphasize }: { icon: ReactNode; label: string; value: string; emphasize?: boolean }) {
   return (
-    <div className="flex items-center gap-1.5">
-      <span className="flex h-5 w-5 items-center justify-center rounded-md bg-zinc-50 text-zinc-500">{icon}</span>
-      <div className="leading-tight">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-zinc-500">{label}</p>
-        <p className="text-[12px] font-extrabold" style={{ color: emphasize ? ACCENT : INK }}>
-          {value}
-        </p>
-      </div>
+    <div className="leading-tight">
+      {/* Icon lives inside `dt` itself — no wrapper div between this outer div and `dt`/`dd`.
+          `dd` aligns under the label text via `pl-[26px]` (icon box 20px + 6px gap). */}
+      <dt className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-zinc-500">
+        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-zinc-50 text-zinc-500">{icon}</span>
+        <span>{label}</span>
+      </dt>
+      <dd className="pl-[26px] text-[12px] font-extrabold" style={{ color: emphasize ? ACCENT : INK }}>
+        {value}
+      </dd>
     </div>
   );
 }

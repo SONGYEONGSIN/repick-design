@@ -44,8 +44,8 @@ export function ValueSplit({ totals }: ValueSplitProps) {
           <Pillar index="02" label="Shipping, if you skip it" delay={0.08}>
             <StatValue hubKey={hub.id}>{`${maxShippingDays}-day worst case`}</StatValue>
             <p className={`mt-2 max-w-[280px] text-[14px] font-normal leading-[1.6] ${MUTED_TEXT}`}>
-              That's the slowest of the four pieces below if {hub.name} ships them. Pick up
-              in person and it's zero.
+              That&apos;s the slowest of the four pieces below if {hub.name} ships them. Pick up
+              in person and it&apos;s zero.
             </p>
           </Pillar>
 

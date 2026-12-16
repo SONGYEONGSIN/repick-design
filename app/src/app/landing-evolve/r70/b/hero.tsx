@@ -139,11 +139,14 @@ export function Hero({ selectedHub, onSelectHub }: HeroProps) {
 function Stat({ icon, label, value, emphasize }: { icon: ReactNode; label: string; value: string; emphasize?: boolean }) {
   return (
     <div className="rounded-lg bg-white/70 px-3 py-2.5">
-      <div className="flex items-center gap-1.5">
+      {/* Icon lives inside `dt` itself — no wrapper div between this outer div and `dt`/`dd`,
+          so they stay valid, direct `dl` descendants. `dd` aligns under the label text via
+          `pl-[22px]` (icon width 14px + 8px gap) instead of a shared flex wrapper. */}
+      <dt className={`flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] ${MUTED_TEXT_ON_TINT}`}>
         {icon}
-        <dt className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${MUTED_TEXT_ON_TINT}`}>{label}</dt>
-      </div>
-      <dd className="mt-1 text-[15px] font-extrabold" style={{ color: emphasize ? ACCENT : INK }}>
+        <span>{label}</span>
+      </dt>
+      <dd className="mt-1 pl-[22px] text-[15px] font-extrabold" style={{ color: emphasize ? ACCENT : INK }}>
         {value}
       </dd>
     </div>

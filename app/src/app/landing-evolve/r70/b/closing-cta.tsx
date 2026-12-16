@@ -41,7 +41,7 @@ export function ClosingCta({ totals }: ClosingCtaProps) {
           </AnimatePresence>
 
           <p className={`mt-4 text-[16px] font-normal leading-[1.6] text-zinc-600 ${PROSE_WIDTH_CTA}`}>
-            That number is this page's live total for {hub.name}, not a fixed figure — pick a
+            That number is this page&apos;s live total for {hub.name}, not a fixed figure — pick a
             different hub above and this line, and the four cards above it, update with it.
           </p>
 
