@@ -42,7 +42,6 @@ export default function CommandPalette({
   }
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[12vh]" onKeyDown={onBackdropKey}>
       <button aria-label="Close command palette" onClick={onClose} className={cx("absolute inset-0 cursor-default", FOCUS)} />
       <div role="dialog" aria-modal="true" aria-label={mode === "search" ? "Search" : "Declare incident"} className={cx("relative w-full max-w-lg rounded-2xl border", BORDER, PANEL_BG, "shadow-2xl shadow-black/60")}>

@@ -1,4 +1,8 @@
 import type { IncidentStatus, Severity } from "./tokens";
+// Re-exported so DetailPane/MusterClient/etc. can keep importing these from
+// "./data" (where the rest of the Incident-shaped types live) without also
+// reaching into "./tokens" directly.
+export type { IncidentStatus, Severity };
 
 export const BRAND = { name: "Muster", tagline: "Incident Command" };
 
