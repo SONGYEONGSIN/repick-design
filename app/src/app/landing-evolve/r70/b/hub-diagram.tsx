@@ -10,6 +10,10 @@ interface HubDiagramProps {
   hubs: Hub[];
   selectedId: string;
   onSelect: (id: string) => void;
+  // Caps this diagram's mobile (`<sm`) rendered size so the whole hero proof card fits above the
+  // 390px fold without scrolling. `sm:`/`lg:` are unaffected either way — same 440px cap as
+  // before this prop existed.
+  compact?: boolean;
 }
 
 // A generative, deterministic stylized diagram — invented hub names on an invented layout, not a
@@ -21,11 +25,13 @@ interface HubDiagramProps {
 // Every muted caption in here is zinc-600, not the usual zinc-500, because this diagram is only
 // ever rendered inside hero.tsx's teal-tinted result panel — the one surface on this route where
 // the secondary-text contrast floor steps up.
-export function HubDiagram({ hubs, selectedId, onSelect }: HubDiagramProps) {
+export function HubDiagram({ hubs, selectedId, onSelect, compact }: HubDiagramProps) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[440px] select-none">
+    <div
+      className={`relative mx-auto aspect-square w-full select-none ${compact ? "max-w-[190px] sm:max-w-[440px]" : "max-w-[440px]"}`}
+    >
       <svg
         viewBox="0 0 100 100"
         aria-hidden="true"
