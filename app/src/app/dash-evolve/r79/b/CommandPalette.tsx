@@ -34,9 +34,13 @@ export default function CommandPalette({ onClose, onSelectNode }: { onClose: () 
     inputRef.current?.focus();
   }, []);
 
-  useEffect(() => {
+  function handleQueryChange(next: string) {
+    // Reset the active row in the same handler that changes the query, instead of a separate
+    // effect keyed on [query] — that effect called setState synchronously whenever its own
+    // dependency changed, which is exactly the pattern that triggers cascading renders.
+    setQuery(next);
     setActiveIndex(0);
-  }, [query]);
+  }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -69,7 +73,7 @@ export default function CommandPalette({ onClose, onSelectNode }: { onClose: () 
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Jump to a channel, campaign, stage or tier…"
             aria-label="Search channels, campaigns, stages and revenue tiers"
             className={cx("h-full min-w-0 flex-1 rounded-md bg-transparent text-sm font-normal", TEXT_PRIMARY, "placeholder:text-zinc-500", FOCUS_INSET)}

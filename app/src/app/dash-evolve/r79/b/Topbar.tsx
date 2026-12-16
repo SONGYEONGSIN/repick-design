@@ -4,7 +4,7 @@ import { Bell, Download, Menu, Search } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { CURRENT_USER, NOTIFICATIONS } from "./data";
-import { ACCENT_BG, ACCENT_BG_HOVER, BORDER, cx, FOCUS, HOVER_BG, PANEL_BG, TEXT_PRIMARY, TEXT_SECONDARY, TRANSITION } from "./tokens";
+import { BORDER, cx, FOCUS, HOVER_BG, PANEL_BG, TEXT_PRIMARY, TEXT_SECONDARY, TRANSITION } from "./tokens";
 import { useOutsideClose } from "./ui";
 
 export default function Topbar({
@@ -54,11 +54,13 @@ export default function Topbar({
           type="button"
           onClick={onExport}
           className={cx(
-            "hidden h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-medium text-white sm:flex",
-            ACCENT_BG,
-            ACCENT_BG_HOVER,
+            // White text on teal-600 (the shared ACCENT_BG token, used elsewhere only for
+            // icon-only chips where the 3:1 non-text threshold applies) measures ~3.74:1 — below
+            // the 4.5:1 normal-text floor this button's visible label needs. teal-700 clears it
+            // at ~5.47:1, so this button uses that directly instead of the shared token.
+            "hidden h-11 items-center gap-2 rounded-xl bg-teal-700 px-3.5 text-sm font-medium text-white hover:bg-teal-800 sm:flex",
             TRANSITION,
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-900",
           )}
         >
           <Download size={16} aria-hidden="true" />
