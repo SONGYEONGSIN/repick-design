@@ -17,7 +17,7 @@ export function ValueSection({ summary, answeredCount }: ValueSectionProps) {
   return (
     <section aria-labelledby="value-heading" className="border-t border-[#1C1C24] px-4 py-24 sm:px-6 sm:py-28 lg:px-10">
       <div className="mx-auto max-w-[1320px]">
-        <p className={`${EYEBROW} text-[#9A95FF]`}>What moves, not what's fixed</p>
+        <p className={`${EYEBROW} text-[#9A95FF]`}>What moves, not what&rsquo;s fixed</p>
         <h2 id="value-heading" className="mt-2 max-w-[640px] text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[32px]">
           Three numbers that recompute on every answer
         </h2>

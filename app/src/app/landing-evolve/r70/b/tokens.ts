@@ -33,7 +33,6 @@
 //   wash (#EFF4F3) so its secondary text steps up to zinc-600 (#52525B, 6.745:1 on that surface)
 //   per the rule that a tinted surface raises the muted-text floor.
 
-export const BG = "#FFFFFF";
 export const SURFACE = "#FAFAFA"; // zinc-50 — alternating section background, still true-light
 export const SURFACE_TEAL = "#EFF4F3"; // the one tinted surface on this route: the hub result panel
 export const INK = "#111827";
@@ -56,8 +55,6 @@ export const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70] focus-visible:rounded-md";
 
 export const EYEBROW = "text-[11px] font-semibold uppercase tracking-[0.28em]";
-export const CAPTION = "text-[10px] font-semibold uppercase tracking-[0.16em]";
-export const STAT_LABEL = "text-[11px] font-semibold uppercase tracking-[0.12em]";
 
 // Exactly 3 rendered font weights for the whole route: 400 (font-normal — body copy, captions,
 // muted notes, table cells), 600 (font-semibold — eyebrows, badges, stat labels, the h1) and 800
