@@ -213,13 +213,6 @@ export const CHANNEL_OWNERS: Record<ChannelId, { name: string; avatarId: string 
   "partner-referral": { name: "Ava Chen", avatarId: "1573496359142-b8d87734a5a2" },
 };
 
-export const CHANNEL_DEALS: Record<ChannelId, number> = {
-  "paid-search": 128,
-  "organic-social": 94,
-  "content-seo": 101,
-  "partner-referral": 52,
-};
-
 export type NavItem = { id: string; label: string; iconKey: string; active?: boolean; disabled?: boolean };
 export type NavSection = { id: string; title: string; items: NavItem[] };
 

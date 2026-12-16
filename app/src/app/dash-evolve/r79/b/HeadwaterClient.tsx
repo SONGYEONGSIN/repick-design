@@ -9,7 +9,7 @@ import PinnedNodePanel from "./PinnedNodePanel";
 import SankeyDiagram, { type HoverTarget } from "./SankeyDiagram";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
-import { CHANNELS, CLOSED_WON_TOTAL, GRAND_TOTAL, MODEL_OPTIONS, type Model, pct, topChannel, usd, WIN_RATE } from "./data";
+import { allFlowRows, CHANNELS, CLOSED_WON_TOTAL, GRAND_TOTAL, MODEL_OPTIONS, type Model, pct, topChannel, usd, WIN_RATE } from "./data";
 import { cx, DISPLAY_FONT, TEXT_PRIMARY, TEXT_SECONDARY, TEXT_SECONDARY_TINT } from "./tokens";
 import { Card, CardHead, Eyebrow, Segmented } from "./ui";
 
@@ -31,6 +31,28 @@ export default function HeadwaterClient() {
 
   function togglePin(nodeId: string) {
     setPinnedId((prev) => (prev === nodeId ? null : nodeId));
+  }
+
+  // A real export, not a decorative button: builds the exact same rows the "Flow data" table
+  // shows for the current model and saves them as a .csv the browser downloads immediately.
+  function exportSnapshot() {
+    const rows = allFlowRows(model);
+    const header = ["layer", "source", "target", "value_usd", "share"];
+    const lines = [header.join(",")];
+    for (const row of rows) {
+      lines.push(
+        [row.layer, `"${row.source.replace(/"/g, '""')}"`, `"${row.target.replace(/"/g, '""')}"`, row.value, (row.share * 100).toFixed(1) + "%"].join(","),
+      );
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `headwater-attribution-${model}-touch.csv`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    URL.revokeObjectURL(url);
   }
 
   useEffect(() => {
@@ -58,7 +80,7 @@ export default function HeadwaterClient() {
       <Sidebar mobileOpen={mobileNavOpen} onCloseMobile={() => setMobileNavOpen(false)} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onOpenPalette={() => setPaletteOpen(true)} onOpenMobileNav={() => setMobileNavOpen(true)} />
+        <Topbar onOpenPalette={() => setPaletteOpen(true)} onOpenMobileNav={() => setMobileNavOpen(true)} onExport={exportSnapshot} />
 
         <main id="main-content" className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 2xl:px-10 lg:py-7">
           <div className="mx-auto w-full max-w-[1680px]">

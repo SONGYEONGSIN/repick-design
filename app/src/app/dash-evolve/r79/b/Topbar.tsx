@@ -7,7 +7,15 @@ import { CURRENT_USER, NOTIFICATIONS } from "./data";
 import { ACCENT_BG, ACCENT_BG_HOVER, BORDER, cx, FOCUS, HOVER_BG, PANEL_BG, TEXT_PRIMARY, TEXT_SECONDARY, TRANSITION } from "./tokens";
 import { useOutsideClose } from "./ui";
 
-export default function Topbar({ onOpenPalette, onOpenMobileNav }: { onOpenPalette: () => void; onOpenMobileNav: () => void }) {
+export default function Topbar({
+  onOpenPalette,
+  onOpenMobileNav,
+  onExport,
+}: {
+  onOpenPalette: () => void;
+  onOpenMobileNav: () => void;
+  onExport: () => void;
+}) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const notifRef = useOutsideClose(notifOpen, () => setNotifOpen(false));
@@ -44,6 +52,7 @@ export default function Topbar({ onOpenPalette, onOpenMobileNav }: { onOpenPalet
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <button
           type="button"
+          onClick={onExport}
           className={cx(
             "hidden h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-medium text-white sm:flex",
             ACCENT_BG,
@@ -72,11 +81,17 @@ export default function Topbar({ onOpenPalette, onOpenMobileNav }: { onOpenPalet
             <div role="menu" aria-label="Notifications" className={cx("absolute right-0 top-full z-40 mt-2 w-80 max-w-[85vw] rounded-xl border p-1.5", BORDER, PANEL_BG, "shadow-xl shadow-zinc-900/10")}>
               <p className={cx("px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em]", TEXT_SECONDARY)}>Recent activity</p>
               {NOTIFICATIONS.map((n) => (
-                <div key={n.id} role="menuitem" tabIndex={0} className={cx("rounded-lg px-2.5 py-2", FOCUS, HOVER_BG, TRANSITION)}>
+                <button
+                  key={n.id}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => setNotifOpen(false)}
+                  className={cx("block w-full rounded-lg px-2.5 py-2 text-left", FOCUS, HOVER_BG, TRANSITION)}
+                >
                   <p className={cx("text-[13px] font-medium", TEXT_PRIMARY)}>{n.title}</p>
                   <p className={cx("mt-0.5 text-xs font-normal leading-relaxed", TEXT_SECONDARY)}>{n.detail}</p>
                   <p className={cx("mt-1 text-[11px] font-normal", TEXT_SECONDARY)}>{n.time}</p>
-                </div>
+                </button>
               ))}
             </div>
           ) : null}
@@ -106,10 +121,20 @@ export default function Topbar({ onOpenPalette, onOpenMobileNav }: { onOpenPalet
                 <p className={cx("text-xs font-normal", TEXT_SECONDARY)}>{CURRENT_USER.role}</p>
               </div>
               <div className={cx("my-1 border-t", BORDER)} />
-              <button type="button" role="menuitem" className={cx("flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-normal", TEXT_PRIMARY, HOVER_BG, TRANSITION, FOCUS)}>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => setAccountOpen(false)}
+                className={cx("flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-normal", TEXT_PRIMARY, HOVER_BG, TRANSITION, FOCUS)}
+              >
                 Profile settings
               </button>
-              <button type="button" role="menuitem" className={cx("flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-normal", TEXT_PRIMARY, HOVER_BG, TRANSITION, FOCUS)}>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => setAccountOpen(false)}
+                className={cx("flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-normal", TEXT_PRIMARY, HOVER_BG, TRANSITION, FOCUS)}
+              >
                 Sign out
               </button>
             </div>

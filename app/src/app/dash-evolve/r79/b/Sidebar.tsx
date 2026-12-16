@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronsUpDown, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { BRAND, CURRENT_USER, NAV_SECTIONS, WORKSPACES } from "./data";
@@ -130,9 +130,6 @@ function SidebarBody() {
             <p className={cx("truncate text-xs font-medium", TEXT_PRIMARY)}>{CURRENT_USER.name}</p>
             <p className={cx("truncate text-[11px] font-normal", TEXT_SECONDARY)}>{CURRENT_USER.role}</p>
           </div>
-          <button type="button" aria-label="Account preferences" className={cx("rounded-md p-1.5", TRANSITION, FOCUS, HOVER_BG)}>
-            <SlidersHorizontal size={15} aria-hidden="true" className={TEXT_SECONDARY} />
-          </button>
         </div>
       </div>
     </div>
