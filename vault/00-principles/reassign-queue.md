@@ -14,6 +14,13 @@
 
 ## 대기 중
 
+### 31. `auto-landing-r70/a` — "True Frame" 드래그 비포/애프터 사진 와이프(실시간 신뢰도%·가격·등급 재계산), dark/rose/`--font-display-wide` (target: landing)
+
+- **탈락 사유**: §3 하드게이트 `focus` 1차 실패 12/12(페이지의 거의 모든 인터랙티브 요소가 포커스해도 보이는 변화가 없음). 1-fix에서 공유 `focusRing` 상수(`data.ts`)에 걸려 있던 `transition-[outline-color]`를 제거해 **12건 중 4건**(로고 링크, 드래그 핸들, 정렬 pill 일부, 인풋)은 해소됐으나, **나머지 8건이 재실패**(`NAV_LINK`·`CTA_PRIMARY`·`CTA_GHOST` 세 상수가 쓰는 요소 전부) — designer의 1차 진단(포커스 상수 자체의 트랜지션)이 부분적으로만 맞았다.
+  **오케스트레이터가 직접 Tailwind v4를 컴파일해 근본 원인을 확정**: `NAV_LINK`/`CTA_PRIMARY`/`CTA_GHOST` 세 상수는 (이미 고쳐진) `focusRing`을 문자열로 이어 붙이면서, 각자 **호버 색 전환용으로 별도의 `transition-colors duration-150`**을 자기 클래스에 추가로 걸어 뒀다. 이 레포에 설치된 Tailwind v4의 `transition-colors` 유틸리티는 `transition-property: color, background-color, border-color, **outline-color**, text-decoration-color, fill, stroke, ...`로 **outline-color를 포함한다**(`.probe { @apply transition-colors; }`를 직접 빌드해 확인) — 그래서 포커스 링 자체의 트랜지션을 지워도, 그 링을 쓰는 요소가 호버 효과를 위해 건 **완전히 무관해 보이는 `transition-colors`**가 같은 결함을 그대로 재도입한다.
+- **배정문에 명시할 지시**: 포커스-링 유틸리티(`focus-visible:outline-*`)를 쓰는 모든 요소에서, 호버용 색 전환은 `transition-colors` 대신 `transition-[color,background-color,border-color]`처럼 **outline-color를 명시적으로 제외**한 속성 목록을 쓴다 — 또는 애초에 포커스 링이 걸리는 상수 전체(이 라운드의 `focusRing`뿐 아니라 그것을 이어 붙이는 `NAV_LINK`/`CTA_PRIMARY`/`CTA_GHOST` 류 모든 파생 상수)에서 outline-color에 영향을 줄 수 있는 트랜지션 클래스를 전부 감사한다. 파생 상수가 여럿이면 **전부**를 확인해야 한다 — 하나만 고치고 "해결됐다"고 가정하지 않는다.
+- 등재: 2026-12-16(`auto-landing-r70`) · 출처 `vault/20-generations/2026-12-16-auto-landing-r70/SCORES.md`·`candidates/a.md` · 소스 `app/src/app/landing-evolve/r70/a/`
+
 (30번은 2026-12-15 `auto-landing-r69/c`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(390px sweep overflow) 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
 
 (29번은 2026-12-11 `auto-dash-r75/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
