@@ -27,8 +27,16 @@ export const INK_SURFACE = "#131318";
 // outline-style permanently "solid" and only swapping the *color* on
 // focus-visible sidesteps both failure modes — the style declaration is never
 // toggled, so there is nothing for a later rule to cancel.
+//
+// No `transition-[outline-color]` here on purpose: measured against the
+// compiled CSS, a transitioned outline-color is still mid-fade (closer to
+// transparent than to the focus color) at the instant a "press Tab, then
+// read computed style" check samples it, which reads as invisible even
+// though it visibly finishes painting ~150ms later. Snapping instantly is
+// what actually guarantees the very first post-focus frame already shows
+// the change.
 export const focusRing =
-  "[outline-style:solid] outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-150 focus-visible:outline-[#FDA4AF]";
+  "[outline-style:solid] outline-2 outline-offset-2 outline-transparent focus-visible:outline-[#FDA4AF]";
 
 export const eyebrow = "text-[0.7rem] font-semibold uppercase tracking-[0.28em]";
 export const caption = "text-[0.72rem] font-semibold uppercase tracking-[0.16em]";

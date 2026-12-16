@@ -74,7 +74,7 @@ export default function RevealWipe({ value, onChange }: Props) {
           repick inspection photo
         </span>
         <span className={cx(!inspectionRevealed ? "text-[#FDA4AF]" : "text-[#A1A1AA]")}>
-          seller's listing photo
+          seller&apos;s listing photo
         </span>
       </div>
 

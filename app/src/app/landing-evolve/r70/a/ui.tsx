@@ -146,7 +146,7 @@ export default function LandingClient() {
             >
               Listings flatter.
               <br />
-              Our camera doesn't.
+              Our camera doesn&apos;t.
             </motion.h1>
           </motion.div>
 
@@ -185,7 +185,7 @@ export default function LandingClient() {
               </div>
 
               <p className="mt-4 text-xs leading-[1.6] text-[#A1A1AA]">
-                {HERO_ITEM.name} · listed at {dollars(HERO_ITEM.sellerPrice)}, repick's floor
+                {HERO_ITEM.name} · listed at {dollars(HERO_ITEM.sellerPrice)}, repick&apos;s floor
                 once fully inspected is {dollars(HERO_ITEM.verifiedPrice)}.
               </p>
             </div>
@@ -202,15 +202,15 @@ export default function LandingClient() {
               variants={fadeUp(reduced)}
               className="max-w-[30rem] text-base leading-[1.6] text-[#A1A1AA]"
             >
-              Drag the frame above from the seller's photo toward repick's
+              Drag the frame above from the seller&apos;s photo toward repick&apos;s
               own inspection shot of the same camera. The grade and the
-              price move with it, in real time, because they're read off
+              price move with it, in real time, because they&apos;re read off
               whatever the lens actually shows.
             </motion.p>
 
             <motion.div variants={fadeUp(reduced)} className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#preview" className={CTA_PRIMARY}>
-                See today's inspections
+                See today&apos;s inspections
                 <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />
               </a>
               <span className="text-xs text-[#A1A1AA]">
@@ -321,7 +321,7 @@ export default function LandingClient() {
               </h3>
               <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.6] text-[#A1A1AA]">
                 Our inspectors photograph the base plate, the hot shoe, the
-                glass under raking light — the spots a seller's listing photo
+                glass under raking light — the spots a seller&apos;s listing photo
                 is cropped to avoid.
               </p>
             </motion.div>
@@ -333,7 +333,7 @@ export default function LandingClient() {
               </h3>
               <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.6] text-[#A1A1AA]">
                 The grade shown is read off the inspection photo set, not the
-                seller's own description. Drag far enough and watch it step
+                seller&apos;s own description. Drag far enough and watch it step
                 down a notch, live.
               </p>
             </motion.div>
@@ -411,7 +411,7 @@ export default function LandingClient() {
               <p className="mt-5 max-w-[30rem] text-base leading-[1.6] text-[#A1A1AA]">
                 Drag it the rest of the way and the price will keep moving
                 with it. Nothing on this page is a screenshot of a number —
-                it's the same {confidence}% reading from the top of the page.
+                it&apos;s the same {confidence}% reading from the top of the page.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -441,7 +441,7 @@ export default function LandingClient() {
                     role="status"
                     className="mt-5 rounded-lg border border-[#E11D48]/40 bg-[#E11D48]/10 px-4 py-3 text-sm text-white"
                   >
-                    You're on the list — next inspection lands in your inbox.
+                    You&apos;re on the list — next inspection lands in your inbox.
                   </p>
                 ) : (
                   <form onSubmit={onSubmitEmail} className="mt-5" noValidate>
@@ -484,7 +484,7 @@ export default function LandingClient() {
       <footer className="border-t border-white/10 py-10">
         <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-2 px-5 text-xs text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>repick</span>
-          <span>Every grade shown is read off an inspection photo, not a seller's description.</span>
+          <span>Every grade shown is read off an inspection photo, not a seller&apos;s description.</span>
         </div>
       </footer>
     </main>
