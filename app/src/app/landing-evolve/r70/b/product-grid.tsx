@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ShieldCheck, Truck, Package, MapPin } from "lucide-react";
 import { PRODUCTS, hubListing, formatUsd, type Hub, type Product } from "./data";
-import { ACCENT, FOCUS_RING, INK, MUTED_TEXT } from "./tokens";
+import { ACCENT, FOCUS_RING, INK, MUTED_TEXT, ON_ACCENT_TEXT } from "./tokens";
 
 interface ProductGridProps {
   selectedHub: Hub;
@@ -75,7 +75,7 @@ function SortButton({ active, onClick, children }: { active: boolean; onClick: (
       className={`${FOCUS_RING} rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors`}
       style={{
         backgroundColor: active ? ACCENT : "transparent",
-        color: active ? "#FFFFFF" : "#52525B",
+        color: active ? ON_ACCENT_TEXT : "#52525B",
       }}
     >
       {children}

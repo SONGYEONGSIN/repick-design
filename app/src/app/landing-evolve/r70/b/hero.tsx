@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Truck, Package, MapPin } from "lucide-react";
 import { HubDiagram } from "./hub-diagram";
 import { HUBS, PRODUCTS, hubListing, formatUsd, type Hub } from "./data";
-import { ACCENT, EYEBROW, FOCUS_RING, INK, MUTED_TEXT_ON_TINT, PROSE_WIDTH_HERO, SURFACE_TEAL } from "./tokens";
+import { ACCENT, EYEBROW, FOCUS_RING, INK, MUTED_TEXT_ON_TINT, ON_ACCENT_TEXT, PROSE_WIDTH_HERO, SURFACE_TEAL } from "./tokens";
 
 interface HeroProps {
   selectedHub: Hub;
@@ -23,7 +23,7 @@ export function Hero({ selectedHub, onSelectHub }: HeroProps) {
   const listing = hubListing(selectedHub, proofProduct);
 
   return (
-    <section className="relative overflow-hidden bg-white px-4 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:px-14 lg:pt-28">
+    <section className="relative overflow-hidden bg-white px-4 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:px-14 lg:pb-28 lg:pt-28">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <p className={`${EYEBROW}`} style={{ color: ACCENT }}>
@@ -56,8 +56,8 @@ export function Hero({ selectedHub, onSelectHub }: HeroProps) {
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="#product-grid"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold text-white ${FOCUS_RING}`}
-              style={{ backgroundColor: ACCENT }}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold ${FOCUS_RING}`}
+              style={{ backgroundColor: ACCENT, color: ON_ACCENT_TEXT }}
             >
               Browse today&apos;s graded pieces
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import type { HubTotals } from "./data";
 import { formatUsd } from "./data";
 import { Reveal } from "./reveal";
-import { ACCENT, EYEBROW, FOCUS_RING, INK, PROSE_WIDTH_CTA } from "./tokens";
+import { ACCENT, EYEBROW, FOCUS_RING, INK, ON_ACCENT_TEXT, PROSE_WIDTH_CTA } from "./tokens";
 
 interface ClosingCtaProps {
   totals: HubTotals;
@@ -48,8 +48,8 @@ export function ClosingCta({ totals }: ClosingCtaProps) {
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="#product-grid"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold text-white ${FOCUS_RING}`}
-              style={{ backgroundColor: ACCENT }}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold ${FOCUS_RING}`}
+              style={{ backgroundColor: ACCENT, color: ON_ACCENT_TEXT }}
             >
               Reserve a pickup slot at {hub.name}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

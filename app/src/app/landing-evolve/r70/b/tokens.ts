@@ -79,7 +79,8 @@ export const EYEBROW = "text-[11px] font-semibold uppercase tracking-[0.28em]";
 //   Value pillar body, 14px:    0.44*14 = 6.16 px/char. Explicit max-w-[280px] on that paragraph
 //     -> 280/6.16 = 45.5 chars. Mobile stacks the 3-up grid to full width, but the max-w stays,
 //     so the column never widens past this even on a narrow phone.
-//   Social-proof quote, 18px:   0.44*18 = 7.92 px/char. Container 460px -> 460/7.92 = 58.1 chars.
+//   Social-proof quote, 15px:   0.44*15 = 6.6 px/char. Container 460px -> 460/6.6 = 69.7 chars.
+//     75-char ceiling is 511px; 460px sits 51px (7.7 chars) under it — closest to target on purpose.
 //   Closing CTA subhead, 16px:  460/7.04 = 65.3 chars. Ceiling 528px; 68px (9.7 chars) of margin.
 //   Footer line, 12px:          0.44*12 = 5.28 px/char. Container 340px -> 340/5.28 = 64.4 chars.
 export const PROSE_WIDTH_HERO = "max-w-[440px]";
