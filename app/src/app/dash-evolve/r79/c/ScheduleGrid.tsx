@@ -126,13 +126,15 @@ function ScheduleBlock({ job, pinned, onSelect }: { job: Job; pinned: boolean; o
   const top = ((job.startMin - START_MIN) / 60) * ROW_H;
   const height = Math.max((job.durationMin / 60) * ROW_H - 3, 22);
   const StatusIcon = STATUS_ICON[job.status];
-  const label = `${job.customer}, ${job.service}, ${timeLabel(job.startMin)} for ${durationLabel(job.durationMin)}, ${STATUS_LABEL[job.status]}${job.priority === "urgent" ? `, ${PRIORITY_LABEL.urgent} priority` : ""}`;
+  // No custom aria-label here: the accessible name is the button's own visible
+  // (plus sr-only) text content, so it can never mismatch what's rendered. The
+  // sr-only span only adds what isn't already visible — it never repeats the
+  // customer name or time that the sighted spans below already show.
   return (
     <button
       type="button"
       onClick={() => onSelect(job.id)}
       aria-pressed={pinned}
-      aria-label={label}
       className={cx(
         "absolute inset-x-0.5 overflow-hidden rounded-md border px-1.5 py-1 text-left",
         STATUS_TONE[job.status],
@@ -149,6 +151,12 @@ function ScheduleBlock({ job, pinned, onSelect }: { job: Job; pinned: boolean; o
         <span className="block min-w-0 flex-1 truncate text-[11px] font-semibold leading-tight">{job.customer}</span>
       </span>
       {height > 34 ? <span className={cx(NUM, "block truncate text-[10px] font-normal leading-tight opacity-90")}>{timeLabel(job.startMin)}</span> : null}
+      <span className="sr-only">
+        {" "}
+        {job.service}, {height > 34 ? null : `${timeLabel(job.startMin)} for `}
+        {durationLabel(job.durationMin)}, {STATUS_LABEL[job.status]}
+        {job.priority === "urgent" ? `, ${PRIORITY_LABEL.urgent} priority` : ""}
+      </span>
     </button>
   );
 }
