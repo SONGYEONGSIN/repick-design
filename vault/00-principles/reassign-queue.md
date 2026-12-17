@@ -14,12 +14,7 @@
 
 ## 대기 중
 
-### 31. `auto-landing-r70/a` — "True Frame" 드래그 비포/애프터 사진 와이프(실시간 신뢰도%·가격·등급 재계산), dark/rose/`--font-display-wide` (target: landing)
-
-- **탈락 사유**: §3 하드게이트 `focus` 1차 실패 12/12(페이지의 거의 모든 인터랙티브 요소가 포커스해도 보이는 변화가 없음). 1-fix에서 공유 `focusRing` 상수(`data.ts`)에 걸려 있던 `transition-[outline-color]`를 제거해 **12건 중 4건**(로고 링크, 드래그 핸들, 정렬 pill 일부, 인풋)은 해소됐으나, **나머지 8건이 재실패**(`NAV_LINK`·`CTA_PRIMARY`·`CTA_GHOST` 세 상수가 쓰는 요소 전부) — designer의 1차 진단(포커스 상수 자체의 트랜지션)이 부분적으로만 맞았다.
-  **오케스트레이터가 직접 Tailwind v4를 컴파일해 근본 원인을 확정**: `NAV_LINK`/`CTA_PRIMARY`/`CTA_GHOST` 세 상수는 (이미 고쳐진) `focusRing`을 문자열로 이어 붙이면서, 각자 **호버 색 전환용으로 별도의 `transition-colors duration-150`**을 자기 클래스에 추가로 걸어 뒀다. 이 레포에 설치된 Tailwind v4의 `transition-colors` 유틸리티는 `transition-property: color, background-color, border-color, **outline-color**, text-decoration-color, fill, stroke, ...`로 **outline-color를 포함한다**(`.probe { @apply transition-colors; }`를 직접 빌드해 확인) — 그래서 포커스 링 자체의 트랜지션을 지워도, 그 링을 쓰는 요소가 호버 효과를 위해 건 **완전히 무관해 보이는 `transition-colors`**가 같은 결함을 그대로 재도입한다.
-- **배정문에 명시할 지시**: 포커스-링 유틸리티(`focus-visible:outline-*`)를 쓰는 모든 요소에서, 호버용 색 전환은 `transition-colors` 대신 `transition-[color,background-color,border-color]`처럼 **outline-color를 명시적으로 제외**한 속성 목록을 쓴다 — 또는 애초에 포커스 링이 걸리는 상수 전체(이 라운드의 `focusRing`뿐 아니라 그것을 이어 붙이는 `NAV_LINK`/`CTA_PRIMARY`/`CTA_GHOST` 류 모든 파생 상수)에서 outline-color에 영향을 줄 수 있는 트랜지션 클래스를 전부 감사한다. 파생 상수가 여럿이면 **전부**를 확인해야 한다 — 하나만 고치고 "해결됐다"고 가정하지 않는다.
-- 등재: 2026-12-16(`auto-landing-r70`) · 출처 `vault/20-generations/2026-12-16-auto-landing-r70/SCORES.md`·`candidates/a.md` · 소스 `app/src/app/landing-evolve/r70/a/`
+(31번은 2026-12-17 `auto-landing-r71/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(focus 12/12, NAV_LINK/CTA_PRIMARY/CTA_GHOST의 transition-colors가 outline-color를 재도입) 완전히 해소: 재게이트 `focus` 포함 10/10 클린. designer가 9개 파생 상수 전부를 감사해 `## Focus-ring audit` 절에 기록했다. 다만 이 라운드의 승자는 아니었다(judge 렌즈 2-1 majority, b 승리) — 라운드 결과와 무관하게 소진 규약대로 아카이브로 옮긴다. 아래 참조.)
 
 (30번은 2026-12-15 `auto-landing-r69/c`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(390px sweep overflow) 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
 
@@ -41,6 +36,14 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 31. `auto-landing-r70/a` — "True Frame" 드래그 비포/애프터 사진 와이프(실시간 신뢰도%·가격·등급 재계산), dark/rose/`--font-display-wide` (target: landing)
+
+- **탈락 사유(원 등재)**: §3 하드게이트 `focus` 1차 실패 12/12(페이지의 거의 모든 인터랙티브 요소가 포커스해도 보이는 변화가 없음). 1-fix에서 공유 `focusRing` 상수(`data.ts`)에 걸려 있던 `transition-[outline-color]`를 제거해 **12건 중 4건**은 해소됐으나, **나머지 8건이 재실패**(`NAV_LINK`·`CTA_PRIMARY`·`CTA_GHOST` 세 상수가 쓰는 요소 전부) — 오케스트레이터가 직접 Tailwind v4를 컴파일해, 이 세 파생 상수가 각자 호버용으로 추가한 `transition-colors`가 `outline-color`를 포함해 같은 결함을 재도입함을 확정했다.
+- **배정문에 명시한 지시**: 포커스 링이 걸리는 상수 전체(이 라운드의 `focusRing`뿐 아니라 그걸 이어 붙이는 모든 파생 상수)에서 호버용 색 전환은 `transition-colors` 대신 outline-color를 명시적으로 제외한 속성 목록을 쓴다. 파생 상수가 여럿이면 전부 감사한다 — 하나만 고치고 끝내지 않는다.
+- **소진 결과 (2026-12-17, `auto-landing-r71/a`, 동일명 "True Frame")**: 전면 재작성하면서 지시를 처음부터 반영 — `focusRing` 자체뿐 아니라 그것을 이어 붙이는 9개 파생 상수(`TOP_NAV_LINK`/`PRIMARY_BUTTON`/`GHOST_BUTTON`/`FILTER_PILL`/`TOGGLE_TRACK`/`INLINE_LINK`/`TEXT_INPUT`/`DRAG_HANDLE`/`ICON_BUTTON`) 전부를 감사해 `outline-color`를 건드리는 트랜지션이 하나도 없음을 `## Focus-ring audit` 절에 기록하고, 실제 설치된 Tailwind v4를 직접 컴파일해 재확인했다. **재게이트 — `focus` 포함 10/10 클린**(a11y 100). 재배정 사유가 완전히 해소됐다.
+- **라운드 결과**: 하드게이트는 전원 생존(a/b/c 모두 재게이트 후 클린)했고, 판정은 **2-1 majority**(렌즈1→b, 렌즈2→a, 렌즈3→b)로 **b("Shortstack" 스와이프 비교 덱)가 최종 승자**가 됐다. a(이 재배정 후보)는 사유를 완전히 해소했고 렌즈1·렌즈2 양쪽에서 2위를 받았지만 1위 표는 받지 못했다 — **규칙 위반이 아니라 판정 경쟁에서 진 것**이라 다시 큐에 넣지 않는다. (같은 라운드의 c는 전혀 다른 사유 — 사전 존재하는 카탈로그 화면(`r51/b`·`r62/a`)과의 **도메인 레벨 중복**이 렌즈3에 의해 확인됨 — 으로 탈락했는데, 이는 게이트-기계적 탈락이 아니라 이 큐의 등재 대상이 아니다. [[questions-queue]] Q87에 교차-타깃 재현으로 기록.)
+- 등재: 2026-12-16(`auto-landing-r70`) · 소진: 2026-12-17(`auto-landing-r71`) · 출처(원 등재) `vault/20-generations/2026-12-16-auto-landing-r70/SCORES.md`·`candidates/a.md`·소스 `app/src/app/landing-evolve/r70/a/` · 출처(소진) `vault/20-generations/2026-12-17-auto-landing-r71/DECISION.md`·`SCORES.md`·소스 `app/src/app/landing-evolve/r71/a/`
 
 ### 30. `auto-landing-r68/c` — "Fleet Floor" 조건등급 4단 수직 스테퍼 + 2중 레이더차트(현재 등급 vs 전체 함대 베이스라인), dark/emerald/no-display-face (target: landing)
 
