@@ -1,4 +1,13 @@
 {
+  "evolve-r73-a": {
+    "check": "Appeal Authenticity Decision"
+  },
+  "evolve-r73-b": {
+    "check": "Mark Sold Elsewhere"
+  },
+  "evolve-r73-c": {
+    "check": "Payout Statements"
+  },
   "evolve-r72-a": {
     "check": "Address Verification Mismatch"
   },

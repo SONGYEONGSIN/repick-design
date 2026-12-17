@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import AuthenticityAppealScreen from "./evolve/r73/a/AuthenticityAppealScreen";
+import { MarkSoldElsewhereScreen } from "./evolve/r73/b/MarkSoldElsewhereScreen";
+import { PayoutStatementsScreen } from "./evolve/r73/c/PayoutStatementsScreen";
 import ConfirmShippingAddressScreen from "./evolve/r72/a/ConfirmShippingAddressScreen";
 import ShippingLabelRefundScreen from "./evolve/r72/b/ShippingLabelRefundScreen";
 import { SellerTermsUpdateScreen } from "./evolve/r72/c/SellerTermsUpdateScreen";
@@ -170,6 +173,9 @@ import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
 import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
 
 const COMPONENTS = {
+  "evolve-r73-a": AuthenticityAppealScreen,
+  "evolve-r73-b": MarkSoldElsewhereScreen,
+  "evolve-r73-c": PayoutStatementsScreen,
   "evolve-r72-a": ConfirmShippingAddressScreen,
   "evolve-r72-b": ShippingLabelRefundScreen,
   "evolve-r72-c": SellerTermsUpdateScreen,
