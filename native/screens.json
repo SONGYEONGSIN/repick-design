@@ -1,4 +1,13 @@
 {
+  "evolve-r74-a": {
+    "check": "Appeal a Condition-Grade Downgrade"
+  },
+  "evolve-r74-b": {
+    "check": "Track Your Carbon-Offset Impact"
+  },
+  "evolve-r74-c": {
+    "check": "Merge Saved Search Alerts"
+  },
   "evolve-r73-a": {
     "check": "Appeal Authenticity Decision"
   },
