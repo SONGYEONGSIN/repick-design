@@ -14,6 +14,16 @@
 
 ## 대기 중
 
+### 32. `auto-dash-r80/a` — "Arbiter" ML match-scoring model monitoring console, 3-pane market (watchlist rail + calibration chart + decision feed), dark/rose/`--font-display-mono` (target: dash)
+
+- **탈락 사유(원 등재)**: 1차 하드게이트 `sweep` `table-overflow` 12건(1264~1920px, `decision-panel.tsx`의 결정 테이블 `table#0`, 25px→13px로 폭에 따라 감소). 오케스트레이터의 1-fix가 colgroup 퍼센트를 재배분(18/42/20/20 → 14/38/16/32, Outcome 열에 폭을 더 줌)했으나 **재게이트에서 다른 결함으로 재실패**(`cell-overlap`, "Score"↔"Outcome", 4px) — 폭을 늘렸지만 여전히 부족했다.
+- **진짜 원인(오케스트레이터가 `OutcomeBadge`/`BadgeShell` 소스를 직접 읽어 확정)**: `ui/badge.tsx`의 `BadgeShell`이 아이콘(size-3)+`gap-1`+`px-2`+11px 텍스트("Disputed" 등 최대 8자)를 `inline-flex`로 렌더하는데, 이 배지의 실제 최소 폭(~74~82px)이 Outcome 열에 배정 가능한 어떤 퍼센트에도 좀처럼 안 들어간다 — 열 폭을 올리면 다른 열(Score)이 좁아져 그쪽이 다시 겹친다. **colgroup 퍼센트 재배분만으로는 못 푼다.**
+- **배정문에 명시한 지시**: 열 폭을 더 손대지 말고 `OutcomeBadge` 자신을 좁은 폭에서 변형한다 — 예: 아이콘만 남기고 텍스트를 `sr-only`로 숨기거나(색+아이콘 이중 신호는 유지되므로 "색만으로 의미 전달 금지" 위반 아님), 배지 폰트/패딩을 `px-1.5`+10px로 축소하거나, Outcome 열 자체를 아이콘 전용 폭(예: 1.5rem)으로 재설계한다. 코드 자체는 처음부터 다시 작성해도 되고(파일 재사용 금지는 아니다), 다만 **Score·Time·Listing 세 열의 퍼센트를 더 손대는 방향은 이미 한 번 시도해서 실패했음을 알고 접근한다.**
+- 소스·컨셉은 `app/src/app/dash-evolve/r80/a/`·`vault/20-generations/2026-12-19-auto-dash-r80/candidates/a.md`에 보존.
+
+> **같은 라운드에서 candidate c("Gradeline", bento-grid 모자이크 운영 콘솔, dark/sky/grotesk)도 동시에 탈락했으나 큐에 등재하지 않았다** — 1차 하드게이트가 `sweep`(390px `cell-overlap` "Queue"↔"Min/item" 6px + `page-overflow` 10px) + `a11y`(`button-name`, 헤더 CTA 라벨이 `hidden sm:inline`이라 390px 아래에서 아이콘만 남아 접근 이름이 빔) 복합 실패였다. 오케스트레이터의 1-fix가 `button-name`과 `cell-overlap`은 정확히 해소했으나(각각 `sr-only sm:not-sr-only` 치환, `AuthQueueCard.tsx`의 colgroup·패딩 재배분), **`page-overflow` 10px는 수정 전후 완전히 동일한 수치로 재실패**했다 — 오케스트레이터가 그 테이블이 원인이라고 추정하고 고쳤으나 실측 결과 그 추정이 틀렸고, **진짜 원인은 특정되지 않았다**. 단일 결함으로 좁혀지지 않아 "가장 단일하게 진단되는" 등재 기준(32번 참조)에 못 미친다. 다음에 이 형태를 재배정한다면 **Playwright 로 390px 에서 바이너리 서치해 진짜 오버플로 요소부터 특정한 뒤** 고쳐야 한다(이번 라운드처럼 테이블을 추정만으로 고치면 또 틀릴 수 있다). 소스·컨셉은 `app/src/app/dash-evolve/r80/c/`·`candidates/c.md`에 보존.
+
+
 (31번은 2026-12-17 `auto-landing-r71/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(focus 12/12, NAV_LINK/CTA_PRIMARY/CTA_GHOST의 transition-colors가 outline-color를 재도입) 완전히 해소: 재게이트 `focus` 포함 10/10 클린. designer가 9개 파생 상수 전부를 감사해 `## Focus-ring audit` 절에 기록했다. 다만 이 라운드의 승자는 아니었다(judge 렌즈 2-1 majority, b 승리) — 라운드 결과와 무관하게 소진 규약대로 아카이브로 옮긴다. 아래 참조.)
 
 (30번은 2026-12-15 `auto-landing-r69/c`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(390px sweep overflow) 완전히 해소, 라운드 자체는 다른 후보가 승격됐다. 아래 참조.)
