@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import PresaleVerificationRequestScreen from "./evolve/r75/a/PresaleVerificationRequestScreen";
+import { InstantPayoutAdvanceScreen } from "./evolve/r75/b/InstantPayoutAdvanceScreen";
+import TransferListingOwnershipScreen from "./evolve/r75/c/TransferListingOwnershipScreen";
 import ConditionGradeAppealScreen from "./evolve/r74/a/ConditionGradeAppealScreen";
 import CarbonOffsetImpactScreen from "./evolve/r74/b/CarbonOffsetImpactScreen";
 import MergeSavedSearchesScreen from "./evolve/r74/c/MergeSavedSearchesScreen";
@@ -176,6 +179,9 @@ import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
 import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
 
 const COMPONENTS = {
+  "evolve-r75-a": PresaleVerificationRequestScreen,
+  "evolve-r75-b": InstantPayoutAdvanceScreen,
+  "evolve-r75-c": TransferListingOwnershipScreen,
   "evolve-r74-a": ConditionGradeAppealScreen,
   "evolve-r74-b": CarbonOffsetImpactScreen,
   "evolve-r74-c": MergeSavedSearchesScreen,

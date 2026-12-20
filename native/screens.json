@@ -1,4 +1,13 @@
 {
+  "evolve-r75-a": {
+    "check": "Request extra verification before you buy"
+  },
+  "evolve-r75-b": {
+    "check": "Instant Payout Advance"
+  },
+  "evolve-r75-c": {
+    "check": "Transfer listing ownership"
+  },
   "evolve-r74-a": {
     "check": "Appeal a Condition-Grade Downgrade"
   },
