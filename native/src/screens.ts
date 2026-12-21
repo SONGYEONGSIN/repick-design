@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import SellerTaxWithholdingCertificationScreen from "./evolve/r76/a/SellerTaxWithholdingCertificationScreen";
+import RecoverPayoutTransferScreen from "./evolve/r76/b/RecoverPayoutTransferScreen";
+import PurchaseRoundUpForCharityScreen from "./evolve/r76/c/PurchaseRoundUpForCharityScreen";
 import PresaleVerificationRequestScreen from "./evolve/r75/a/PresaleVerificationRequestScreen";
 import { InstantPayoutAdvanceScreen } from "./evolve/r75/b/InstantPayoutAdvanceScreen";
 import TransferListingOwnershipScreen from "./evolve/r75/c/TransferListingOwnershipScreen";
@@ -357,6 +360,9 @@ const COMPONENTS = {
   "evolve-r71-a": InstallmentPaymentPlanScreen,
   "evolve-r71-b": SellerBetaProgramOptInScreen,
   "evolve-r71-c": MergeDuplicateAccountsScreen,
+  "evolve-r76-a": SellerTaxWithholdingCertificationScreen,
+  "evolve-r76-b": RecoverPayoutTransferScreen,
+  "evolve-r76-c": PurchaseRoundUpForCharityScreen,
 } as const satisfies Record<string, ComponentType>;
 
 export type ScreenSlug = keyof typeof COMPONENTS;

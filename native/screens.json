@@ -1,4 +1,13 @@
 {
+  "evolve-r76-a": {
+    "check": "Submit Seller Tax Withholding Information"
+  },
+  "evolve-r76-b": {
+    "check": "Recover payout transfer"
+  },
+  "evolve-r76-c": {
+    "check": "Purchase Round-Up for Charity"
+  },
   "evolve-r75-a": {
     "check": "Request extra verification before you buy"
   },
