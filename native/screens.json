@@ -1,4 +1,13 @@
 {
+  "evolve-r77-a": {
+    "check": "Request Early Escrow Release"
+  },
+  "evolve-r77-b": {
+    "check": "Multi-Currency Pricing Preview"
+  },
+  "evolve-r77-c": {
+    "check": "Co-List & Split Revenue"
+  },
   "evolve-r76-a": {
     "check": "Submit Seller Tax Withholding Information"
   },
