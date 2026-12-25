@@ -14,7 +14,7 @@
 
 ## 대기 중
 
-**33번 (2026-12-24, `auto-dash-r82/a`, "Routehive" — map-centric field-ops console, light/indigo/grotesk).** 탈락 사유: `target-size` 하드페일. 1차 시도에서 hex-grid 지도 위 vehicle marker 버튼 여러 개(RH-101/105/108 포함)가 "partially obscured" — 24×24px 미만의 비차단 공간. 1-fix가 각 마커 버튼 자체를 `size-6 -m-1`(마진 상쇄로 시각적 위치는 그대로, 실제 hit-box는 24×24)로 키우고, 겹침의 원인이던 장식용 id/상태 라벨 칩을 `aria-hidden`+`pointer-events-none`으로 비차단 처리해 대부분(RH-101/105/108 포함 다수) 해소했으나, **재게이트에서 vehicle marker RH-103("Elena Cho")이 24×12.6px로 여전히 재실패** — 이번엔 버튼 자체 크기 문제가 아니라 **두 마커의 24×24 영역이 `geo.ts`가 배치한 실제 좌표에서 진짜로 겹치는 위치 밀집 문제**다. 재배정 시 사유를 배정문에 명시한다 — "마커 버튼 자체를 24×24로 키우는 것(이미 해결됨)이 아니라, `geo.ts`의 좌표 배치 알고리즘 자체에 최소 분리 거리(예: 인접 좌표가 렌더된 24px 반경보다 가까우면 재배치/클러스터링)를 넣어야 한다." 형태(map-centric field-ops console, Routehive 컨셉)는 보존한다. 소스·컨셉: `app/src/app/dash-evolve/r82/a/`·`candidates/a.md`.
+(33번은 2026-12-25 `auto-dash-r83/a`로 소진되어 아래 아카이브로 이동했다 — 아래 참조.)
 
 (32번은 2026-12-22 `auto-dash-r81/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(OutcomeBadge/decision-panel 컬럼폭·겹침) 완전히 해소: `VerdictMark`를 아이콘전용+`sr-only` 텍스트로 재설계해 Outcome 열 최소폭 자체를 낮췄고, colgroup을 `<table>`에 `min-w` 안전장치와 함께 재배분(Time 16%/Listing 44%/Score 22%/Verdict 18%), 1264~1920px 전 구간 재게이트 클린(`dash-sweep.mjs` 직접 실행으로 orchestrator가 재확인). 브랜드명은 "Calibrate"로 교체(동일 후보로 오인 방지, 재배정 규약 그대로). 이 라운드의 승자는 아니었다(judge 렌즈 2-1 majority, b "Sendrail" 승리) — 라운드 결과와 무관하게 소진 규약대로 아카이브로 이동한다. 아래 참조.)
 
@@ -43,6 +43,15 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 33. `auto-dash-r82/a` — "Routehive" map-centric field-ops console, light/indigo/grotesk (target: dash)
+
+- **탈락 사유(원 등재)**: `target-size` 하드페일. 1차 시도에서 hex-grid 지도 위 vehicle marker 버튼 여러 개가 "partially obscured". 1-fix가 각 마커 버튼을 `size-6 -m-1`로 키우고 장식 라벨 칩을 `aria-hidden`+`pointer-events-none` 처리해 대부분 해소했으나, **재게이트에서 vehicle marker RH-103("Elena Cho")이 여전히 재실패** — `geo.ts`의 좌표 배치 알고리즘 자체의 위치 밀집 문제.
+- **배정문에 명시한 지시**: 버튼 크기가 아니라 `geo.ts`의 좌표 배치 알고리즘에 최소 분리 거리를 넣을 것.
+- **소진 결과 (2026-12-25, `auto-dash-r83/a`, 동일명 "Routehive")**: designer가 유클리드 거리(center-to-center) 기반 `MARKER_MIN_SEPARATION=30`으로 `enforceMinSeparation` 함수를 작성해 1차 재게이트를 시도했으나 **여전히 같은 감사(`target-size`)로 재실패**했다 — axe의 `target-size`가 재는 것은 유클리드 거리가 아니라 **축별(AABB) 겹침**이라, 두 24×24 박스는 유클리드 거리 31.5px여도 dx·dy가 둘 다 24px 미만이면 겹친다는 것을 designer도, 1차 1-fix 시도도 놓쳤다. **오케스트레이터가 직접 Playwright로 390/412/1280px 실제 렌더 좌표를 측정해 원인을 재확정**(Lighthouse "mobile" 프리셋이 390이 아니라 **412px**라는 점도 함께 확인)하고, `MARKER_MIN_SEPARATION`을 30→44 유닛(45도 최악각에서도 각 축 24px+ 확보하도록 `24/scale×√2` 역산)으로 직접 수정 — 재측정으로 전 쌍 축별 겹침 0 확인, 재게이트 전 항목 통과(+ 미사용 변수 lint 위반도 함께 제거).
+- **중대 발견 (판정 단계)**: 하드게이트는 전원 생존했고 판정까지 정상 진입했으나, **렌즈3(차별성)이 카탈로그 전체 교차검증에서 이 형태가 10주 전 `auto-dash-r33/b`("Routeline" — hex-grid 지도+rail+디테일패널, 동일 배송 도메인)와 매크로-골격 수준 근접중복임을 확인**했다. 재배정 배정문은 접근성 결함 하나만 좁게 지시했고 전체 카탈로그 매크로-골격 재점검은 지시하지 않았다 — [[questions-queue]] Q87(오케스트레이터 GENERATE 배정 단계가 최근 라운드만 보고 전체 아카이브를 안 보는 패턴)의 4번째 재현으로 기록.
+- **라운드 결과**: 판정 2:1 다수결(렌즈2·렌즈3→c, 렌즈1→b)로 c("Quantile")가 최종 승자. a(이 재배정 후보)는 재배정 사유(target-size)는 완전히 해소했으나 **브리프 렌즈(렌즈1)가 선택 파급 안티패턴(`selectedVehicleId` 3형제 동일 threading)으로 최하위, 차별성 렌즈도 구조적 근접중복으로 최하위**로 매겨 3렌즈 전원 꼴찌 — 순수 판정 경쟁 패배(규칙 위반은 해소됐으나 그 위에 새로 드러난 중복·안티패턴이 있다). 이 형태를 세 번째로 재배정할지는 향후 판단에 맡기되, 시도한다면 `r33/b`와의 매크로-골격 중복 해소(지도 구성을 구조적으로 다르게)와 선택 파급 분리(`r83/b`·`r83/c`가 검증한 "원시id→하이라이트만, 해석객체→단일 패널만" 3-tier 패턴)를 함께 지시해야 한다.
+- 등재: 2026-12-24 · 출처 `vault/20-generations/2026-12-24-auto-dash-r82/SCORES.md`·`candidates/a.md`·소스 `app/src/app/dash-evolve/r82/a/` · 소진: 2026-12-25 · 출처 `vault/20-generations/2026-12-25-auto-dash-r83/DECISION.md`·`SCORES.md`·소스 `app/src/app/dash-evolve/r83/a/`
 
 ### 32. `auto-dash-r80/a` — "Arbiter" ML match-scoring model monitoring console, 3-pane market (watchlist rail + calibration chart + decision feed), dark/rose/`--font-display-mono` (target: dash)
 
