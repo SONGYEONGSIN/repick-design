@@ -1,4 +1,10 @@
 {
+  "evolve-r78-c": {
+    "check": "Your Trust & Safety Score"
+  },
+  "evolve-r78-b": {
+    "check": "Profile Visibility & Discovery"
+  },
   "evolve-r77-a": {
     "check": "Request Early Escrow Release"
   },
@@ -550,5 +556,8 @@
   },
   "evolve-r70-c": {
     "check": "Build a Bundle Offer"
+  },
+  "evolve-r78-a": {
+    "check": "Request a Takedown Fee Waiver"
   }
 }

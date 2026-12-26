@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
+import TakedownFeeWaiverRequestScreen from "./evolve/r78/a/TakedownFeeWaiverRequestScreen";
 import RequestEarlyEscrowReleaseScreen from "./evolve/r77/a/RequestEarlyEscrowReleaseScreen";
 import SellerMultiCurrencyPricingPreviewScreen from "./evolve/r77/b/SellerMultiCurrencyPricingPreviewScreen";
+import ProfileVisibilityScreen from "./evolve/r78/b/ProfileVisibilityScreen";
 import CoListingRevenueSplitScreen from "./evolve/r77/c/CoListingRevenueSplitScreen";
 import SellerTaxWithholdingCertificationScreen from "./evolve/r76/a/SellerTaxWithholdingCertificationScreen";
 import RecoverPayoutTransferScreen from "./evolve/r76/b/RecoverPayoutTransferScreen";
@@ -183,8 +185,10 @@ import EvolveR43A from "./evolve/r43/a/GroupBuyRosterScreen";
 import EvolveR43B from "./evolve/r43/b/ReturnWindowExtensionScreen";
 import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
 import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
+import TrustSafetyScoreScreen from "./evolve/r78/c/TrustSafetyScoreScreen";
 
 const COMPONENTS = {
+  "evolve-r78-c": TrustSafetyScoreScreen,
   "evolve-r75-a": PresaleVerificationRequestScreen,
   "evolve-r75-b": InstantPayoutAdvanceScreen,
   "evolve-r75-c": TransferListingOwnershipScreen,
@@ -369,6 +373,8 @@ const COMPONENTS = {
   "evolve-r77-a": RequestEarlyEscrowReleaseScreen,
   "evolve-r77-b": SellerMultiCurrencyPricingPreviewScreen,
   "evolve-r77-c": CoListingRevenueSplitScreen,
+  "evolve-r78-b": ProfileVisibilityScreen,
+  "evolve-r78-a": TakedownFeeWaiverRequestScreen,
 } as const satisfies Record<string, ComponentType>;
 
 export type ScreenSlug = keyof typeof COMPONENTS;
