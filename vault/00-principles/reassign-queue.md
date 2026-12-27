@@ -14,6 +14,13 @@
 
 ## 대기 중
 
+### 34. `auto-dash-r84/b` — "Benchlight" photography/grading/QA 인력 배치 월간 캘린더 콘솔, dark/rose/`--font-display-grotesk` (target: dash)
+
+- **탈락 사유**: 1차 하드게이트 복합 실패 — `lint` `react-hooks/refs`(`hooks.ts:38`, `handler.current = onTrigger`를 렌더 중 직접 대입) + `sweep` `table-overflow`(1280~1440px, RosterTable — "Authentication"/"Photography" 스테이지 라벨·"Afternoon" 교대 라벨이 `colgroup` 퍼센트 폭에 실제로 안 들어감) + `a11y` `label-content-name-mismatch`(Topbar 계정메뉴, 가시 텍스트 "JL" vs `aria-label="Account menu, Jordan Lee"`). 1-fix로 세 가지 모두 정확한 지점을 고쳤으나(ref 대입을 `useEffect`로 이동, 짧은 라벨+`sr-only`+colgroup 재배분, aria-label에 "JL" 리터럴 포함), **재게이트에서 같은 감사(`label-content-name-mismatch`)가 전혀 다른, 더 광범위한 지점에서 재실패**했다 — `StatusChip`의 `· {STATUS_META[status].label}`(`md:` 이상에서만 보이는 "·" 글머리 기호)가 `DayCell`의 `aria-label` 문자열에 리터럴로 없어 31개 날짜 셀 거의 전부가 데스크톱 프리셋에서 실패, 더불어 Topbar 검색 버튼의 `aria-label="Search or jump to a day…"`도 가시 `⌘K` kbd 힌트를 안 담고 있어 같은 감사에 독립적으로 또 걸렸다.
+- **배정문에 명시할 지시**: ① `DayCell`의 `ariaLabel` 문자열에 "·" 글머리 기호를 포함하는 서술(예: `"... of target · {STATUS_META[status].label}"` 식으로 같은 구분자 리터럴을 쓰거나, `StatusChip`에서 `· ` 접두사 자체를 `aria-hidden` 처리하고 뒤따르는 라벨 텍스트만 가시로 남길 것 — 가시 텍스트와 aria-label 양쪽에서 "·" 유무를 반드시 맞출 것) ② Topbar 검색 버튼의 `aria-label`에 "⌘K"를 리터럴로 포함(예: `"Search or jump to a day… (⌘K)"`) ③ 재배정 라운드는 이 두 지점을 모두 고친 뒤 **반드시 데스크톱 프리셋으로 직접 Lighthouse를 재실행해 날짜 셀 31개 전부와 검색 버튼을 재확인**할 것 — 이번 실패가 모바일 프리셋에서는 한 번도 재현되지 않아(그 폭에서는 `· label` 스팬 자체가 `hidden`) 모바일만 보면 통과로 오판하기 쉽다.
+- **형태가 왜 살아 있나**: 달력 그리드(7×5, 고정 2026년 10월) 자체가 지배 요소인 CALENDAR-GRID 매크로버킷은 이 라운드 직전 몇 라운드(3-페인 마켓·맵-센트릭·박스플롯·칸반·벤토·모듈그리드·마법사 트라이어드·히어로+인라인스탯·연속스크롤) 어디에도 없던 신규 골격이었고, 선택 파급도 3축 독립 분리(원시 selectedDate→캘린더 자기 하이라이트만 / 완전 재해석 DayPlan 객체→day-detail 패널만 / stage 필터→완전 독립)로 이 카탈로그의 확립된 모범 패턴을 정확히 따랐다 — 순수 접근성 구현 실수였을 뿐, 폼 자체의 결함이 아니다.
+- 등재: 2026-12-27 · 출처 `vault/20-generations/2026-12-27-auto-dash-r84/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r84/b/`
+
 (33번은 2026-12-25 `auto-dash-r83/a`로 소진되어 아래 아카이브로 이동했다 — 아래 참조.)
 
 (32번은 2026-12-22 `auto-dash-r81/a`로 소진되어 아래 아카이브로 이동했다 — 재배정 사유(OutcomeBadge/decision-panel 컬럼폭·겹침) 완전히 해소: `VerdictMark`를 아이콘전용+`sr-only` 텍스트로 재설계해 Outcome 열 최소폭 자체를 낮췄고, colgroup을 `<table>`에 `min-w` 안전장치와 함께 재배분(Time 16%/Listing 44%/Score 22%/Verdict 18%), 1264~1920px 전 구간 재게이트 클린(`dash-sweep.mjs` 직접 실행으로 orchestrator가 재확인). 브랜드명은 "Calibrate"로 교체(동일 후보로 오인 방지, 재배정 규약 그대로). 이 라운드의 승자는 아니었다(judge 렌즈 2-1 majority, b "Sendrail" 승리) — 라운드 결과와 무관하게 소진 규약대로 아카이브로 이동한다. 아래 참조.)
