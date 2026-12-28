@@ -14,12 +14,7 @@
 
 ## 대기 중
 
-### 34. `auto-dash-r84/b` — "Benchlight" photography/grading/QA 인력 배치 월간 캘린더 콘솔, dark/rose/`--font-display-grotesk` (target: dash)
-
-- **탈락 사유**: 1차 하드게이트 복합 실패 — `lint` `react-hooks/refs`(`hooks.ts:38`, `handler.current = onTrigger`를 렌더 중 직접 대입) + `sweep` `table-overflow`(1280~1440px, RosterTable — "Authentication"/"Photography" 스테이지 라벨·"Afternoon" 교대 라벨이 `colgroup` 퍼센트 폭에 실제로 안 들어감) + `a11y` `label-content-name-mismatch`(Topbar 계정메뉴, 가시 텍스트 "JL" vs `aria-label="Account menu, Jordan Lee"`). 1-fix로 세 가지 모두 정확한 지점을 고쳤으나(ref 대입을 `useEffect`로 이동, 짧은 라벨+`sr-only`+colgroup 재배분, aria-label에 "JL" 리터럴 포함), **재게이트에서 같은 감사(`label-content-name-mismatch`)가 전혀 다른, 더 광범위한 지점에서 재실패**했다 — `StatusChip`의 `· {STATUS_META[status].label}`(`md:` 이상에서만 보이는 "·" 글머리 기호)가 `DayCell`의 `aria-label` 문자열에 리터럴로 없어 31개 날짜 셀 거의 전부가 데스크톱 프리셋에서 실패, 더불어 Topbar 검색 버튼의 `aria-label="Search or jump to a day…"`도 가시 `⌘K` kbd 힌트를 안 담고 있어 같은 감사에 독립적으로 또 걸렸다.
-- **배정문에 명시할 지시**: ① `DayCell`의 `ariaLabel` 문자열에 "·" 글머리 기호를 포함하는 서술(예: `"... of target · {STATUS_META[status].label}"` 식으로 같은 구분자 리터럴을 쓰거나, `StatusChip`에서 `· ` 접두사 자체를 `aria-hidden` 처리하고 뒤따르는 라벨 텍스트만 가시로 남길 것 — 가시 텍스트와 aria-label 양쪽에서 "·" 유무를 반드시 맞출 것) ② Topbar 검색 버튼의 `aria-label`에 "⌘K"를 리터럴로 포함(예: `"Search or jump to a day… (⌘K)"`) ③ 재배정 라운드는 이 두 지점을 모두 고친 뒤 **반드시 데스크톱 프리셋으로 직접 Lighthouse를 재실행해 날짜 셀 31개 전부와 검색 버튼을 재확인**할 것 — 이번 실패가 모바일 프리셋에서는 한 번도 재현되지 않아(그 폭에서는 `· label` 스팬 자체가 `hidden`) 모바일만 보면 통과로 오판하기 쉽다.
-- **형태가 왜 살아 있나**: 달력 그리드(7×5, 고정 2026년 10월) 자체가 지배 요소인 CALENDAR-GRID 매크로버킷은 이 라운드 직전 몇 라운드(3-페인 마켓·맵-센트릭·박스플롯·칸반·벤토·모듈그리드·마법사 트라이어드·히어로+인라인스탯·연속스크롤) 어디에도 없던 신규 골격이었고, 선택 파급도 3축 독립 분리(원시 selectedDate→캘린더 자기 하이라이트만 / 완전 재해석 DayPlan 객체→day-detail 패널만 / stage 필터→완전 독립)로 이 카탈로그의 확립된 모범 패턴을 정확히 따랐다 — 순수 접근성 구현 실수였을 뿐, 폼 자체의 결함이 아니다.
-- 등재: 2026-12-27 · 출처 `vault/20-generations/2026-12-27-auto-dash-r84/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r84/b/`
+(34번은 2026-12-28 `auto-dash-r85/a`로 소진되어 아래 아카이브로 이동했다 — 아래 참조.)
 
 (33번은 2026-12-25 `auto-dash-r83/a`로 소진되어 아래 아카이브로 이동했다 — 아래 참조.)
 
@@ -50,6 +45,14 @@
 > **한 라운드에 2개가 동시에 들어왔다** (11번은 2026-10-15 `auto-dash-r40/a`로 소진 — 아래 아카이브 #14 참조) — 다음 라운드는 이 중 **하나만** 배정한다(큐 규약). 어느 쪽을 먼저 돌릴지는 다음 라운드의 판단에 맡긴다. 나머지 탈락분은 넣지 않았다 — `dash r22/b`·`r22/c`·`r23/c`·`r25/b`·`landing r17/c`·`dash r28/c`(Trestle, 고정레일+간트 — 상시마운트 툴팁 div 가 화면 우측 바 근처에서 뷰포트를 넘는 page-overflow 로 1-fix 재실패)는 사유가 규칙 위반이라 등재 자격은 있으나, 큐는 **한 라운드에 1개만** 배정하므로 전부 넣으면 7라운드+치 백로그가 된다. `dash r28/b`(Ridgeline)는 2026-09-26 `auto-dash-r30/a`로 재배정 완료, 아래 5번 항목으로 소진됐다. 이전에 먼저 돌리기로 한 다른 항목들도 소진되어 아래 아카이브에 있다 — 다음 배정은 남은 백로그 중에서 판단한다. (전부 `candidates/<v>.md` 에 컨셉이 남아 있어 언제든 등재할 수 있다.)
 
 ## 아카이브
+
+### 34. `auto-dash-r84/b` — "Benchlight" photography/grading/QA 인력 배치 월간 캘린더 콘솔, dark/rose/`--font-display-grotesk` (target: dash)
+
+- **탈락 사유(원 등재)**: 1차 하드게이트 복합 실패 후 1-fix로 일부 해소됐으나, 재게이트에서 같은 감사(`label-content-name-mismatch`)가 전혀 다른, 더 광범위한 지점(31개 날짜 셀 + 검색 버튼)에서 재실패. 상세는 위 원 등재 사유(이동 전 텍스트) 또는 `auto-dash-r84/SCORES.md` 참조.
+- **배정문에 명시한 지시**: ① `DayCell` aria-label에 "·" 리터럴 포함 ② 검색 버튼 aria-label에 "⌘K" 리터럴 포함 ③ 데스크톱 프리셋으로 직접 재검증.
+- **소진 결과 (2026-12-28, `auto-dash-r85/a`, 동일명 "Benchlight")**: designer가 지시대로 "·"/"⌘K" 리터럴을 추가했으나 **재게이트에서 세 번째로 같은 감사가 재실패**(동일 24개 요소 — 31개 중 pad 셀 제외 실질 셀 + 검색 버튼). 오케스트레이터가 직접 데스크톱 Lighthouse로 3회 반복 진단: (1차) 리터럴 문자 추가는 "한 글자가 빠졌다"는 가설 자체가 틀렸음을 재확인(가시 텍스트와 아예 다른 문장 구조인 `aria-label`은 어떤 리터럴을 추가해도 부분합치 못함) → (2차) `aria-hidden`으로 가시 콘텐츠를 숨기면 비교 대상에서 빠질 것이라는 가설도 틀림(`label-content-name-mismatch`는 Voice Control 사용자 관점이라 `aria-hidden`을 면제하지 않음) → (3차, 최종) `aria-label` 덮어쓰기를 버리고 **실제 가시 DOM 노드를 `aria-labelledby`로 참조**하도록 재설계(날짜 숫자+`StatusChip`+`sr-only` 보강 텍스트) → 그런데도 재실패, 원인은 **인접 JSX 요소 사이에 실제 공백 문자가 없어서**(`aria-labelledby` 결합 알고리즘은 공백을 넣지만 렌더링된 가시 텍스트엔 없음) — 명시적 `{" "}` 텍스트 노드를 두 지점에 추가해 **최종 해소**(데스크톱·모바일 양 프리셋 a11y 100, 0 위반, 재게이트 확인).
+- **라운드 결과**: 재배정 사유는 완전히 해소됐으나(§3-1 범위의 1-fix, 코드 수정 없이 랭킹에 영향 안 줌), 판정은 **2-1 다수결**(렌즈1·렌즈3 → c, 렌즈2 → b)로 **c("Signalhouse")가 최종 승자**가 됐다. a(이 재배정 후보)는 3개 렌즈 전부에서 최하위 — 폰트웨이트 4종(렌즈1)·매크로쉘 수렴(렌즈1·렌즈3, `r62/a`·`r63/a` "Stagebook"과 구조적 근접)·캘린더 그리드 내부 `StatusChip` 텍스트 겹침(렌즈2, 결정적 사유) 복합. **규칙 위반이 아니라 판정 경쟁에서 진 것**이라 다시 큐에 넣지 않는다. 이번에 새로 드러난 겹침 결함은 하드게이트가 아니라 judge 가 발견한 것이라(게이트는 클린 통과) 신규 재배정 사유로 등재하지 않고 `dash-deltas-provisional.jsonl`(L1)·`questions-queue` Q90에 기록했다.
+- 등재: 2026-12-27 · 출처 `vault/20-generations/2026-12-27-auto-dash-r84/SCORES.md`(candidate b 절)·`candidates/b.md`·소스 `app/src/app/dash-evolve/r84/b/` · 소진: 2026-12-28 · 출처 `vault/20-generations/2026-12-28-auto-dash-r85/DECISION.md`·`SCORES.md`·소스 `app/src/app/dash-evolve/r85/a/`
 
 ### 33. `auto-dash-r82/a` — "Routehive" map-centric field-ops console, light/indigo/grotesk (target: dash)
 
