@@ -1,4 +1,10 @@
 {
+  "evolve-r79-c": {
+    "check": "Convert to a Business Seller Account"
+  },
+  "evolve-r79-b": {
+    "check": "Pair Your Barcode Scanner"
+  },
   "evolve-r78-c": {
     "check": "Your Trust & Safety Score"
   },
@@ -559,5 +565,8 @@
   },
   "evolve-r78-a": {
     "check": "Request a Takedown Fee Waiver"
+  },
+  "evolve-r79-a": {
+    "check": "Request a Replacement Part"
   }
 }

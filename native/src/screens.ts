@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import ConvertToBusinessSellerScreen from "./evolve/r79/c/ConvertToBusinessSellerScreen";
 import TakedownFeeWaiverRequestScreen from "./evolve/r78/a/TakedownFeeWaiverRequestScreen";
 import RequestEarlyEscrowReleaseScreen from "./evolve/r77/a/RequestEarlyEscrowReleaseScreen";
 import SellerMultiCurrencyPricingPreviewScreen from "./evolve/r77/b/SellerMultiCurrencyPricingPreviewScreen";
@@ -186,8 +187,12 @@ import EvolveR43B from "./evolve/r43/b/ReturnWindowExtensionScreen";
 import EvolveR43C from "./evolve/r43/c/CollectionShareScreen";
 import SustainabilityImpactScreen from "./evolve/r65/c/SustainabilityImpactScreen";
 import TrustSafetyScoreScreen from "./evolve/r78/c/TrustSafetyScoreScreen";
+import ReplacementPartRequestScreen from "./evolve/r79/a/ReplacementPartRequestScreen";
+import PairBarcodeScannerScreen from "./evolve/r79/b/PairBarcodeScannerScreen";
 
 const COMPONENTS = {
+  "evolve-r79-c": ConvertToBusinessSellerScreen,
+  "evolve-r79-b": PairBarcodeScannerScreen,
   "evolve-r78-c": TrustSafetyScoreScreen,
   "evolve-r75-a": PresaleVerificationRequestScreen,
   "evolve-r75-b": InstantPayoutAdvanceScreen,
@@ -375,6 +380,7 @@ const COMPONENTS = {
   "evolve-r77-c": CoListingRevenueSplitScreen,
   "evolve-r78-b": ProfileVisibilityScreen,
   "evolve-r78-a": TakedownFeeWaiverRequestScreen,
+  "evolve-r79-a": ReplacementPartRequestScreen,
 } as const satisfies Record<string, ComponentType>;
 
 export type ScreenSlug = keyof typeof COMPONENTS;
