@@ -568,5 +568,14 @@
   },
   "evolve-r79-a": {
     "check": "Request a Replacement Part"
+  },
+  "evolve-r80-a": {
+    "check": "Import Listings"
+  },
+  "evolve-r80-b": {
+    "check": "Lock your exchange rate"
+  },
+  "evolve-r80-c": {
+    "check": "Pending Offers"
   }
 }
