@@ -1,4 +1,13 @@
 {
+  "evolve-r81-a": {
+    "check": "Schedule a Live Video Authentication Call"
+  },
+  "evolve-r81-b": {
+    "check": "Listing Approval Queue"
+  },
+  "evolve-r81-c": {
+    "check": "Schedule a White-Glove Pickup"
+  },
   "evolve-r79-c": {
     "check": "Convert to a Business Seller Account"
   },
