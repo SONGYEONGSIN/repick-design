@@ -1,4 +1,13 @@
 {
+  "evolve-r82-a": {
+    "check": "Claim Timeline"
+  },
+  "evolve-r82-b": {
+    "check": "Connected Apps & Access"
+  },
+  "evolve-r82-c": {
+    "check": "Bulk Archive Listings"
+  },
   "evolve-r81-a": {
     "check": "Schedule a Live Video Authentication Call"
   },

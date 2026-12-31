@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import ClaimTimelineScreen from "./evolve/r82/a/ClaimTimelineScreen";
+import ConnectedAppsAccessScreen from "./evolve/r82/b/ConnectedAppsAccessScreen";
+import BulkArchiveListingsScreen from "./evolve/r82/c/BulkArchiveListingsScreen";
 import VideoAuthenticationCallScreen from "./evolve/r81/a/VideoAuthenticationCallScreen";
 import { CoSellerListingApprovalScreen } from "./evolve/r81/b/CoSellerListingApprovalScreen";
 import { BulkyItemPickupScreen } from "./evolve/r81/c/BulkyItemPickupScreen";
@@ -197,6 +200,9 @@ import ReplacementPartRequestScreen from "./evolve/r79/a/ReplacementPartRequestS
 import PairBarcodeScannerScreen from "./evolve/r79/b/PairBarcodeScannerScreen";
 
 const COMPONENTS = {
+  "evolve-r82-a": ClaimTimelineScreen,
+  "evolve-r82-b": ConnectedAppsAccessScreen,
+  "evolve-r82-c": BulkArchiveListingsScreen,
   "evolve-r81-a": VideoAuthenticationCallScreen,
   "evolve-r81-b": CoSellerListingApprovalScreen,
   "evolve-r81-c": BulkyItemPickupScreen,
