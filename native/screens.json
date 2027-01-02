@@ -1,4 +1,13 @@
 {
+  "evolve-r83-a": {
+    "check": "Pause Your Shop"
+  },
+  "evolve-r83-b": {
+    "check": "Report transit damage"
+  },
+  "evolve-r83-c": {
+    "check": "Customs Paperwork"
+  },
   "evolve-r82-a": {
     "check": "Claim Timeline"
   },

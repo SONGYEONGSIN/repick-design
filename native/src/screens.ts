@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import ShopPauseSchedulerScreen from "./evolve/r83/a/ShopPauseSchedulerScreen";
+import TransitDamageClaimScreen from "./evolve/r83/b/TransitDamageClaimScreen";
+import CustomsDocumentStatusScreen from "./evolve/r83/c/CustomsDocumentStatusScreen";
 import ClaimTimelineScreen from "./evolve/r82/a/ClaimTimelineScreen";
 import ConnectedAppsAccessScreen from "./evolve/r82/b/ConnectedAppsAccessScreen";
 import BulkArchiveListingsScreen from "./evolve/r82/c/BulkArchiveListingsScreen";
@@ -200,6 +203,9 @@ import ReplacementPartRequestScreen from "./evolve/r79/a/ReplacementPartRequestS
 import PairBarcodeScannerScreen from "./evolve/r79/b/PairBarcodeScannerScreen";
 
 const COMPONENTS = {
+  "evolve-r83-a": ShopPauseSchedulerScreen,
+  "evolve-r83-b": TransitDamageClaimScreen,
+  "evolve-r83-c": CustomsDocumentStatusScreen,
   "evolve-r82-a": ClaimTimelineScreen,
   "evolve-r82-b": ConnectedAppsAccessScreen,
   "evolve-r82-c": BulkArchiveListingsScreen,
