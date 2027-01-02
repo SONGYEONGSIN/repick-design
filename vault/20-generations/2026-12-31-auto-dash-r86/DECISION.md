@@ -1,0 +1,61 @@
+# DECISION — auto-dash-r86
+
+## §0 deviations (read first)
+
+- **Round budget forced to N=1.** `node scripts/round-budget.mjs "2"` → `1` — explain: *"미채움 0종 — N≥2 의 근거(커버리지)가 없다"*. All 18 `PAGE_TYPES` in `app/src/lib/works.ts` are currently filled, so per the skill's 2026-09-12 policy this invocation runs exactly one round regardless of the requested argument. The scheduled task's outer prompt asked for 2 consecutive rounds; per that prompt's own instruction ("타깃 결정 로직을 이 프롬프트에 적지 않는다... 스킬이 바뀌면 이 프롬프트는 그대로 두면 된다"), the skill's round-budget script is authoritative here, not the outer prompt's "2". This is run 1 of 2 *invocations* of the full `/dash-evolve` cycle for today; a second, independent invocation follows with its own fresh round-budget check and its own target pick, excluding `dash` (this run's target) from its own candidate pool per the "이미 생성한 타입은 제외" rule.
+- **No `designer`/`comparator` custom agent types exist in this environment** (checked `.claude/agents/` at both repo root and `$HOME` — neither exists). Substituted the generic `general-purpose` agent type for all 3 designers and all 3 judges, with explicit "no Bash, no gates, read-only for judges" instructions baked into each prompt. This is an environment-level substitution, not a reduction in independence: each of the 6 agents was spawned separately with its own isolated prompt, no shared context, and no visibility into its siblings' output — the blind/independent-judging precondition the skill requires before starting a round is satisfied. Not marking `self_judged: true` in the ledger, since that flag is specifically for "no Agent tool available at all" (§0-0), which is not the case here.
+- **Agent-tool availability**: confirmed present and used (6 independent subagent calls this round). No no-round condition triggered.
+- **Native-day check**: today is UTC Thursday (`getUTCDay()===4`), not Monday — no forced native round.
+- **Reassign-queue**: `vault/00-principles/reassign-queue.md` §대기 중 has zero live entries for any target right now (all 34 historical entries have been resolved/archived) — no candidate in this round was assigned a reassignment slot.
+
+## §0 target & round id
+- Target: **dash** (unfilled-PAGE_TYPES queue is empty → uniform-random fallback among dash/landing/native via the skill's own script, result: `dash`).
+- Round: **auto-dash-r86** (max existing dash round + 1, from `auto-ledger.jsonl`).
+- Run dir: `vault/20-generations/2026-12-31-auto-dash-r86/`.
+- Variety ban-list computed from the last 3 dash rounds (r83/r84/r85): `{theme: [], accent: [], face: ["wide"]}` — `--font-display-wide` banned this round (used by 2 of the last 3 winners). All 3 candidates were assigned a different, non-wide display-face treatment (mono / grotesk / none).
+
+## §2 GENERATE — assignments
+| Candidate | Product | Archetype | Theme/Accent/Face |
+|---|---|---|---|
+| a | "Compline" — pricing/comps desk | 3-pane market (rail + scatter + inspector) | light / indigo / mono |
+| b | "Driftwork" — refurb workflow board | board/kanban-centric + inspector | dark / amber / grotesk |
+| c | "Floodmark" — payout anomaly console | hero + single dominant visualization + docked queue | dark / rose / none (pretendard) |
+
+Each was given the fully assembled brief text (core rules + dash profile + catalog excerpts + recent deltas + fixed archetype/variety/selection-architecture assignment), not bare document paths, per the skill's explicit "designer reads the assembled brief, not links" instruction.
+
+## §3 HARD GATE
+See `SCORES.md` for full detail. Summary:
+- **a ("Compline") — ELIMINATED.** 1st gate: lint error (`set-state-in-effect`), focus-invisible (search input), a11y `label-content-name-mismatch` (initials-avatar account button). 1-fix applied (render-time state reset instead of effect; real `focus-visible` style; `aria-hidden` on the initials glyph). Re-gate: lint/focus fixed, but **a11y failed the same audit again** — confirmed via direct Lighthouse that the failing node (account-menu button, visible "PD" not contained in its `aria-label`) was unchanged. Per the one-fix rule, eliminated before reaching the judge panel. (Root cause understood only after fixing b/c's identical bug: `aria-hidden` does **not** exempt an element from `label-content-name-mismatch` — this is a Voice-Control-user check, and the existing r84 "Benchlight" delta already established this for a different trigger. A corrective edit, prepared for the record only, was not re-gated or admitted.)
+- **b ("Driftwork") — survived.** 1st gate: 2 lint errors (`react-hooks/immutability` mutable accumulator in `CostChart.tsx`; `react-hooks/set-state-in-effect` in `useMediaQuery.ts`), 12 `sweep` `table-overflow` failures across every desktop test width (fixed `sm:w-72` columns × 5 + gaps exceeded available width), the same a11y `label-content-name-mismatch` initials-avatar bug. 1-fix: immutable `reduce` for the running total; `useSyncExternalStore` for the media query; columns changed to `sm:flex-1 sm:basis-0` so 5 columns divide available width exactly; `aria-label` rewritten to literally include the visible initials. Re-gate: **pass, 0 violations** (a11y 100, perf 89).
+- **c ("Floodmark") — survived.** 1st gate: a11y `label-content-name-mismatch`, two distinct nodes (initials-avatar account button; a sort-toggle button whose visible text showed the *current* state while its `aria-label` described the *next* state — disjoint strings). 1-fix: both `aria-label`s rewritten to literally contain their element's visible text. Re-gate: **pass, 0 violations** (a11y 100, perf 88).
+- Freeze hashes: b=`7aecc69d738aa3cbd1c2348064c5db09bd8841b2`, c=`3541f79b591392a1986fd3ba046f96629f622c06` (unchanged through judging).
+- Screenshot capture: both candidates are fully viewport-locked app shells with no page-level scroll (document height == viewport height), so the capture script correctly collapsed its 4 scroll-point plan to 1 frame per width — this is expected behavior for this shell shape, not a capture gap. No blank frames on either candidate.
+
+## §4 JUDGE PANEL — blind, 3 independent lenses, candidates labeled "Candidate 1" (=b) / "Candidate 2" (=c), 3 frames each (1440/1920/390), concept writeups withheld
+
+**Lens 1 (brief/DNA compliance): Candidate 2 (c) 1st, Candidate 1 (b) 2nd.**
+Both pass the written rule checklist (selection architecture, flagged-shell avoidance, font discipline, color+icon pairing, English-only, contrast floors) almost identically — the decisive difference is a *rendered* defect lint/gate can't see: at 1440px, b's `whitespace-nowrap` overdue badges overflow their card's right edge and are clipped mid-word by the column border ("overc"/"overd"), and nearly every brand/technician/column-title label is truncated unreadably at that width. c has a milder, localized defect (chart-annotation collision at 390px only, values still readable in the queue as fallback). Lens 1 also flagged, as inference from source (not confirmed live): b's board columns may be unreachable below a few cards because the page wrapper (`page.tsx:157`, plain block + `overflow-hidden`) isn't itself a flex container, so the nested `flex-1`/`overflow-y-auto` chain inside `Board.tsx` never gets a bounded height to scroll within.
+
+**Lens 2 (commercial completeness): Candidate 2 (c) 1st, Candidate 1 (b) 2nd.**
+Independently reproduces the same two b-specific findings: severe text-bleed/truncation at 1440 ("the page's most important signal" — the overdue badges — unreadable), and the same flex-parent-chain analysis concluding board cards are likely unreachable past the fold. Also found b's "New intake" button has no `onClick` (dead CTA) and one data-consistency nit (a card dated Dec 30 already in QA with 0 days-in-stage). For c: real dominant visualization with persistent value labels, reconciling figures throughout (hero total = sum of open+investigating deltas, resolution-average arithmetic checks out), but flagged a dead search input, the same chart-label-collision defect lens 1 found, and the case-detail panel sitting below the fold even at 1920×900.
+
+**Lens 3 (structural differentiation): Candidate 1 (b) 1st, Candidate 2 (c) 2nd.**
+The dissenting lens. Judges b closer to its nearest catalog relative (`/dash/d33` "Keel") but with real structural deltas (an inspector Keel's page never had, per-column sort vs. Keel's global sort, and — per lens 3's own source read — functioning drag/keyboard-move where Keel's catalog blurb claims drag but lens 3 found no actual drag/drop handlers in `d33`'s source). Judges c closer to the flagged recurring shell in spirit (stats → dominant chart → side pane, just restyled, with the trailing table's job absorbed into the docked queue) and structurally close to an earlier *unpromoted* round (`r41/c` "Pulsegrid") that already explored an anomaly-annotated line chart with a selectable list. Lens 3 explicitly flagged the same functional risk in b (unreachable board content below the fold) as "outside my lens" and did not let it change the ranking, but noted it should be checked before any promotion. Lens 3 also surfaced a cross-candidate convergence: both candidates independently arrived at an almost identical selection-wiring shape (one nullable pinned-id, raw id to the overview, `useMemo(find) ?? null` resolved once, object to exactly one inspector) — assessed as lowering both equally, not affecting the ranking, but logged as a recurrence of this catalog's known convergence pattern.
+
+**Aggregate: 2 (lens1, lens2) vs 1 (lens3) → Candidate 2 (c, "Floodmark") wins, 2-1 majority.** No no-winner votes from any lens; not a tie.
+
+## Judgment on the unreachable-board-content concern (lens 1 + lens 2 + lens 3, all independently, from source inference only — not confirmed by a live scroll test)
+This is treated as evidence feeding the majority decision (already reached independently by 2 of 3 lenses before/alongside this specific point) and as LEARN material (below), not as grounds to reopen hard-gating: b already went through its one allowed fix-and-regate cycle and passed every machine gate cleanly, including `sweep`, which does not probe per-element internal-scroll reachability — only `document.scrollWidth`/table geometry. Re-opening the gate for a defect no gate is designed to catch would retroactively apply a check that doesn't exist yet; the correct path is the delta below, not a second fix cycle for the loser of an already-decided round.
+
+## §5 LEARN — delta appended
+See `dash-deltas-provisional.jsonl` tail (appended below, in §7 commit). Summary: a nested-flex scroll container only engages if *every* ancestor in its flex chain actually participates in flex layout with a bounded height — a plain block wrapper anywhere in that chain (even one with `overflow-hidden`) silently breaks every descendant's `flex-1`/`min-h-0`/`overflow-y-auto` contract, producing content that is visually present in the DOM, gate-clean (no `scrollWidth` overflow, since it's a *vertical* clipping issue a horizontal-overflow sweep can't see), but unreachable to a real user. Independently flagged by all 3 blind judges from source + screenshots in a single round.
+
+## §6 Refinement gate
+- No L1→L2/L3 promotion this round (the new delta is a first observation — needs reproduction or a machine-verifiable check before promotion, per `curation-criteria`'s L2 bar).
+- No conflicting delta pairs this round requiring a `questions-queue` entry — the convergent-selection-wiring observation (lens 3) restates, rather than conflicts with, the already-established multi-axis-independent-scoping principle in `dash-brief-v3` (the selection *architecture* converged, which the brief's existing guidance doesn't yet address — only the *fan-out shape* is covered). Not opening a new question for this; flagging it here is sufficient per "관측을 배정으로 못 막는다" precedent (Q22/Q30) — this is a known, accepted, unaddressed convergence class, not a new conflict.
+
+## §7 Outcome
+- Winner: **c ("Floodmark")**.
+- No-winner: false.
+- Candidate a: eliminated at hard gate (not judged).
+- Promotion of the winning route to the `/dash` gallery catalog happens at `/dash-falsify apply`, not here — this round's job ends at ledger + delta + commit to `evolve/dash`.

@@ -1,0 +1,9 @@
+# Candidate a — Schedule a Live Video Authentication Call
+
+A buyer or seller picks an open slot from a short list of live-video authentication call times (each tagged with a remaining-capacity pill), which instantly confirms the call; the fixed-bottom status band is the blocked→ready→done state machine for this flow — "pick a slot to continue" while nothing is chosen, the confirmed date/time plus a join-ready note and Reschedule/Cancel once a slot is booked, and a "Join call" primary action once the (simulated, non-real-time) clock says the call window has opened — and pressing Cancel turns that same band in place into a Keep booking / Cancel call row rather than opening a native Alert, all inside the screen's one `accessibilityLiveRegion="polite"` container, with `accessibilityRole="alert"` firing only on the four real phase crossings (awaiting-slot / confirmed / open / cancel-prompt).
+
+## 브리프에 없던 것
+- ① 브리프는 "고정 시뮬레이션 클록"만 요구하고 그 값을 어떻게 셀지는 정하지 않았다. ② `new Date(...)`를 아예 쓰지 않고, 매 슬롯을 "지금부터 몇 분 후 시작"이라는 순정수(`startOffsetMinutes`)로만 표현해 클록 자체를 상수 `JOIN_WINDOW_MINUTES`(=5) 와 직접 비교했다. ③ 근거: 이 레포의 기존 `data.ts`들이 `new Date()`를 아예 피하고 고정 라벨 문자열만 쓰는 관용구를 이미 세워뒀다(`r79/a`, `r79/c` 주석 참조) — Date 객체를 전혀 안 만들면 "인자 없는 new Date() 금지" 조항과의 경계 자체가 사라진다.
+- ② "join-ready 안내 문구"(활성화 5분 전)와 실제 "open" 전환 임계값이 서로 다른 숫자면 카피가 거짓이 된다. ③ 그래서 `callPhaseFor`의 전환 임계값을 안내 문구가 말하는 바로 그 `JOIN_WINDOW_MINUTES` 상수 하나로 묶어, 코드와 카피가 절대 어긋나지 않게 했다 — GENERATION.md §가 요구하는 "확인 카피는 실제 상태 갱신 코드와 일치해야 한다"는 레포 델타를 역산해 결정했다.
+- ③(세 번째 항목) 브리프는 "한 슬롯이 이미 도착한 상태"를 만들라고는 안 했지만, 그걸 보여줄 경로가 없으면 "done" 밴드가 영원히 도달 불가능한 코드로 남는다. 그래서 슬롯 목록에 `startOffsetMinutes=3`(join window 5분 안쪽)인 슬롯을 하나 넣어, 그걸 고르면 즉시 confirmed를 건너뛰고 open 상태로 들어가게 했다 — 임의 선택이지만, 세 상태 모두가 사용자 조작만으로 실제 도달 가능해야 한다는 걸 더 중요하게 봤다.
+- ④ Reschedule 버튼을 "open"(통화창 열림) 단계에서는 빼고 Cancel만 남겼다 — 브리프가 명시하지 않은 부분. 통화 시작 직전/직후에 "다시 일정 잡기"는 제품적으로 의미가 옅다고 보고 임의로 생략했고, Cancel은 그 단계에서도 여전히 유효한 탈출구로 남겼다.
